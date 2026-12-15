@@ -359,40 +359,40 @@ func (e ContentEnum) Valid() bool {
 
 // Defines values for DataTypeEnum.
 const (
-	Boolean      DataTypeEnum = "boolean"
-	Date         DataTypeEnum = "date"
-	Documentlink DataTypeEnum = "documentlink"
-	Float        DataTypeEnum = "float"
-	Integer      DataTypeEnum = "integer"
-	Longtext     DataTypeEnum = "longtext"
-	Monetary     DataTypeEnum = "monetary"
-	Select       DataTypeEnum = "select"
-	String       DataTypeEnum = "string"
-	Url          DataTypeEnum = "url"
+	DataTypeEnumBoolean      DataTypeEnum = "boolean"
+	DataTypeEnumDate         DataTypeEnum = "date"
+	DataTypeEnumDocumentlink DataTypeEnum = "documentlink"
+	DataTypeEnumFloat        DataTypeEnum = "float"
+	DataTypeEnumInteger      DataTypeEnum = "integer"
+	DataTypeEnumLongtext     DataTypeEnum = "longtext"
+	DataTypeEnumMonetary     DataTypeEnum = "monetary"
+	DataTypeEnumSelect       DataTypeEnum = "select"
+	DataTypeEnumString       DataTypeEnum = "string"
+	DataTypeEnumUrl          DataTypeEnum = "url"
 )
 
 // Valid indicates whether the value is a known member of the DataTypeEnum enum.
 func (e DataTypeEnum) Valid() bool {
 	switch e {
-	case Boolean:
+	case DataTypeEnumBoolean:
 		return true
-	case Date:
+	case DataTypeEnumDate:
 		return true
-	case Documentlink:
+	case DataTypeEnumDocumentlink:
 		return true
-	case Float:
+	case DataTypeEnumFloat:
 		return true
-	case Integer:
+	case DataTypeEnumInteger:
 		return true
-	case Longtext:
+	case DataTypeEnumLongtext:
 		return true
-	case Monetary:
+	case DataTypeEnumMonetary:
 		return true
-	case Select:
+	case DataTypeEnumSelect:
 		return true
-	case String:
+	case DataTypeEnumString:
 		return true
-	case Url:
+	case DataTypeEnumUrl:
 		return true
 	default:
 		return false
@@ -754,6 +754,7 @@ const (
 	MethodEnumRemoveTag          MethodEnum = "remove_tag"
 	MethodEnumReprocess          MethodEnum = "reprocess"
 	MethodEnumRotate             MethodEnum = "rotate"
+	MethodEnumRunWorkflow        MethodEnum = "run_workflow"
 	MethodEnumSetCorrespondent   MethodEnum = "set_correspondent"
 	MethodEnumSetDocumentType    MethodEnum = "set_document_type"
 	MethodEnumSetPermissions     MethodEnum = "set_permissions"
@@ -785,6 +786,8 @@ func (e MethodEnum) Valid() bool {
 	case MethodEnumReprocess:
 		return true
 	case MethodEnumRotate:
+		return true
+	case MethodEnumRunWorkflow:
 		return true
 	case MethodEnumSetCorrespondent:
 		return true
@@ -819,6 +822,24 @@ func (e ModeEnum) Valid() bool {
 	case ModeEnumOff:
 		return true
 	case ModeEnumRedo:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for NoteFormatEnum.
+const (
+	Markdown NoteFormatEnum = "markdown"
+	Plain    NoteFormatEnum = "plain"
+)
+
+// Valid indicates whether the value is a known member of the NoteFormatEnum enum.
+func (e NoteFormatEnum) Valid() bool {
+	switch e {
+	case Markdown:
+		return true
+	case Plain:
 		return true
 	default:
 		return false
@@ -921,6 +942,21 @@ func (e PdfLayoutEnum) Valid() bool {
 	}
 }
 
+// Defines values for ReasonEnum.
+const (
+	NoTemplate ReasonEnum = "no_template"
+)
+
+// Valid indicates whether the value is a known member of the ReasonEnum enum.
+func (e ReasonEnum) Valid() bool {
+	switch e {
+	case NoTemplate:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for RemoteOcrEngineEnum.
 const (
 	Azureai RemoteOcrEngineEnum = "azureai"
@@ -948,6 +984,24 @@ func (e RemoteOcrModeEnum) Valid() bool {
 	case RemoteOcrModeEnumAlways:
 		return true
 	case RemoteOcrModeEnumWorkflowOnly:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ResultEnum.
+const (
+	OK      ResultEnum = "OK"
+	Skipped ResultEnum = "skipped"
+)
+
+// Valid indicates whether the value is a known member of the ResultEnum enum.
+func (e ResultEnum) Valid() bool {
+	switch e {
+	case OK:
+		return true
+	case Skipped:
 		return true
 	default:
 		return false
@@ -1191,6 +1245,30 @@ func (e SourcesEnum) Valid() bool {
 	}
 }
 
+// Defines values for TargetEnum.
+const (
+	TargetEnumAsn         TargetEnum = "asn"
+	TargetEnumCreated     TargetEnum = "created"
+	TargetEnumCustomField TargetEnum = "custom_field"
+	TargetEnumTitle       TargetEnum = "title"
+)
+
+// Valid indicates whether the value is a known member of the TargetEnum enum.
+func (e TargetEnum) Valid() bool {
+	switch e {
+	case TargetEnumAsn:
+		return true
+	case TargetEnumCreated:
+		return true
+	case TargetEnumCustomField:
+		return true
+	case TargetEnumTitle:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for TaskSerializerV10StatusEnum.
 const (
 	TaskSerializerV10StatusEnumFailure TaskSerializerV10StatusEnum = "failure"
@@ -1263,6 +1341,42 @@ func (e TaskTypeEnum) Valid() bool {
 	case TaskTypeEnumSanityCheck:
 		return true
 	case TaskTypeEnumTrainClassifier:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TransformEnum.
+const (
+	TransformEnumDate             TransformEnum = "date"
+	TransformEnumLowercase        TransformEnum = "lowercase"
+	TransformEnumNone             TransformEnum = "none"
+	TransformEnumNumeric          TransformEnum = "numeric"
+	TransformEnumQrCode           TransformEnum = "qr_code"
+	TransformEnumStrip            TransformEnum = "strip"
+	TransformEnumStripPunctuation TransformEnum = "strip_punctuation"
+	TransformEnumUppercase        TransformEnum = "uppercase"
+)
+
+// Valid indicates whether the value is a known member of the TransformEnum enum.
+func (e TransformEnum) Valid() bool {
+	switch e {
+	case TransformEnumDate:
+		return true
+	case TransformEnumLowercase:
+		return true
+	case TransformEnumNone:
+		return true
+	case TransformEnumNumeric:
+		return true
+	case TransformEnumQrCode:
+		return true
+	case TransformEnumStrip:
+		return true
+	case TransformEnumStripPunctuation:
+		return true
+	case TransformEnumUppercase:
 		return true
 	default:
 		return false
@@ -1413,6 +1527,7 @@ const (
 	WorkflowTriggerTypeEnumN2 WorkflowTriggerTypeEnum = 2
 	WorkflowTriggerTypeEnumN3 WorkflowTriggerTypeEnum = 3
 	WorkflowTriggerTypeEnumN4 WorkflowTriggerTypeEnum = 4
+	WorkflowTriggerTypeEnumN5 WorkflowTriggerTypeEnum = 5
 )
 
 // Valid indicates whether the value is a known member of the WorkflowTriggerTypeEnum enum.
@@ -1425,6 +1540,29 @@ func (e WorkflowTriggerTypeEnum) Valid() bool {
 	case WorkflowTriggerTypeEnumN3:
 		return true
 	case WorkflowTriggerTypeEnumN4:
+		return true
+	case WorkflowTriggerTypeEnumN5:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for RetrieveLogParamsId.
+const (
+	Celery    RetrieveLogParamsId = "celery"
+	Mail      RetrieveLogParamsId = "mail"
+	Paperless RetrieveLogParamsId = "paperless"
+)
+
+// Valid indicates whether the value is a known member of the RetrieveLogParamsId enum.
+func (e RetrieveLogParamsId) Valid() bool {
+	switch e {
+	case Celery:
+		return true
+	case Mail:
+		return true
+	case Paperless:
 		return true
 	default:
 		return false
@@ -2125,6 +2263,7 @@ type BulkDownloadRequest struct {
 // BulkEditDocumentsResult defines model for BulkEditDocumentsResult.
 type BulkEditDocumentsResult struct {
 	Result string `json:"result"`
+	TaskId string `json:"task_id"`
 }
 
 // BulkEditObjectsRequest defines model for BulkEditObjectsRequest.
@@ -2364,11 +2503,13 @@ type DeleteDocumentsRequest struct {
 	Documents         *[]int                  `json:"documents,omitempty"`
 	ExcludedDocuments *[]int                  `json:"excluded_documents,omitempty"`
 	Filters           *map[string]interface{} `json:"filters,omitempty"`
+	FromWebui         *bool                   `json:"from_webui,omitempty"`
 }
 
 // DeleteDocumentsResult defines model for DeleteDocumentsResult.
 type DeleteDocumentsResult struct {
 	Result string `json:"result"`
+	TaskId string `json:"task_id"`
 }
 
 // DisplayModeEnum * `table` - Table
@@ -2581,6 +2722,7 @@ type EditPdfDocumentsRequest struct {
 // EditPdfDocumentsResult defines model for EditPdfDocumentsResult.
 type EditPdfDocumentsResult struct {
 	Result string `json:"result"`
+	TaskId string `json:"task_id"`
 }
 
 // EmailDocumentRequestRequest defines model for EmailDocumentRequestRequest.
@@ -2883,6 +3025,7 @@ type MatchingAlgorithm int
 // MergeDocumentsAsVersionsRequest defines model for MergeDocumentsAsVersionsRequest.
 type MergeDocumentsAsVersionsRequest struct {
 	Documents      *[]int  `json:"documents,omitempty"`
+	FromWebui      *bool   `json:"from_webui,omitempty"`
 	RootDocumentId int     `json:"root_document_id"`
 	VersionLabel   *string `json:"version_label,omitempty"`
 }
@@ -2890,6 +3033,7 @@ type MergeDocumentsAsVersionsRequest struct {
 // MergeDocumentsAsVersionsResult defines model for MergeDocumentsAsVersionsResult.
 type MergeDocumentsAsVersionsResult struct {
 	Result string `json:"result"`
+	TaskId string `json:"task_id"`
 }
 
 // MergeDocumentsRequest defines model for MergeDocumentsRequest.
@@ -2905,6 +3049,7 @@ type MergeDocumentsRequest struct {
 // MergeDocumentsResult defines model for MergeDocumentsResult.
 type MergeDocumentsResult struct {
 	Result string `json:"result"`
+	TaskId string `json:"task_id"`
 }
 
 // Metadata defines model for Metadata.
@@ -2932,6 +3077,7 @@ type Metadata struct {
 // * `modify_tags` - modify_tags
 // * `modify_custom_fields` - modify_custom_fields
 // * `set_permissions` - set_permissions
+// * `run_workflow` - run_workflow
 // * `delete` - delete
 // * `reprocess` - reprocess
 // * `rotate` - rotate
@@ -2944,8 +3090,14 @@ type MethodEnum string
 
 // MigrationStatus defines model for MigrationStatus.
 type MigrationStatus struct {
-	LatestMigration     string   `json:"latest_migration"`
+	LatestMigration     *string  `json:"latest_migration"`
 	UnappliedMigrations []string `json:"unapplied_migrations"`
+}
+
+// MimeTypeCount defines model for MimeTypeCount.
+type MimeTypeCount struct {
+	MimeType      string `json:"mime_type"`
+	MimeTypeCount int    `json:"mime_type_count"`
 }
 
 // ModeEnum * `auto` - auto
@@ -2954,15 +3106,24 @@ type MigrationStatus struct {
 // * `off` - off
 type ModeEnum string
 
-// NoteCreateRequestRequest defines model for NoteCreateRequestRequest.
-type NoteCreateRequestRequest struct {
-	Note string `json:"note"`
+// NoteCreateRequest defines model for NoteCreateRequest.
+type NoteCreateRequest struct {
+	Format *NoteFormatEnum `json:"format,omitempty"`
+	Note   string          `json:"note"`
 }
+
+// NoteFormatEnum * `plain` - Plain
+// * `markdown` - Markdown
+type NoteFormatEnum string
 
 // Notes defines model for Notes.
 type Notes struct {
 	Created *time.Time `json:"created,omitempty"`
-	Id      *int       `json:"id,omitempty"`
+
+	// Format * `plain` - Plain
+	// * `markdown` - Markdown
+	Format *NoteFormatEnum `json:"format,omitempty"`
+	Id     *int            `json:"id,omitempty"`
 
 	// Note Note for the document
 	Note *string    `json:"note,omitempty"`
@@ -2977,6 +3138,227 @@ type NullEnum = interface{}
 // * `document_types` - document_types
 // * `storage_paths` - storage_paths
 type ObjectTypeEnum string
+
+// OcrError The body of an error response from the OCR template actions.
+type OcrError struct {
+	Error *string `json:"error,omitempty"`
+}
+
+// OcrTemplate defines model for OcrTemplate.
+type OcrTemplate struct {
+	CombineFormats    *map[string]string                    `json:"combine_formats,omitempty"`
+	Created           *time.Time                            `json:"created,omitempty"`
+	Enabled           *bool                                 `json:"enabled,omitempty"`
+	Id                *int                                  `json:"id,omitempty"`
+	IsInsensitive     *bool                                 `json:"is_insensitive,omitempty"`
+	Match             *string                               `json:"match,omitempty"`
+	MatchingAlgorithm *WorkflowTriggerMatchingAlgorithmEnum `json:"matching_algorithm,omitempty"`
+	Name              string                                `json:"name"`
+	Owner             *int                                  `json:"owner,omitempty"`
+
+	// SampleDocument Document used for previewing zones in the editor
+	SampleDocument *int `json:"sample_document,omitempty"`
+
+	// SourceHeight Height of the image the zones were drawn on (px)
+	SourceHeight int64 `json:"source_height"`
+
+	// SourceWidth Width of the image the zones were drawn on (px)
+	SourceWidth   int64              `json:"source_width"`
+	Updated       *time.Time         `json:"updated,omitempty"`
+	UserCanChange *bool              `json:"user_can_change,omitempty"`
+	Zones         *[]OcrTemplateZone `json:"zones,omitempty"`
+}
+
+// OcrTemplateRequest defines model for OcrTemplateRequest.
+type OcrTemplateRequest struct {
+	CombineFormats    *map[string]string                    `json:"combine_formats,omitempty"`
+	Enabled           *bool                                 `json:"enabled,omitempty"`
+	IsInsensitive     *bool                                 `json:"is_insensitive,omitempty"`
+	Match             *string                               `json:"match,omitempty"`
+	MatchingAlgorithm *WorkflowTriggerMatchingAlgorithmEnum `json:"matching_algorithm,omitempty"`
+	Name              string                                `json:"name"`
+	Owner             *int                                  `json:"owner,omitempty"`
+
+	// SampleDocument Document used for previewing zones in the editor
+	SampleDocument *int                   `json:"sample_document,omitempty"`
+	SetPermissions *SetPermissionsRequest `json:"set_permissions,omitempty"`
+
+	// SourceHeight Height of the image the zones were drawn on (px)
+	SourceHeight int64 `json:"source_height"`
+
+	// SourceWidth Width of the image the zones were drawn on (px)
+	SourceWidth int64                     `json:"source_width"`
+	Zones       *[]OcrTemplateZoneRequest `json:"zones,omitempty"`
+}
+
+// OcrTemplateTestRequest defines model for OcrTemplateTestRequest.
+type OcrTemplateTestRequest struct {
+	Document int                        `json:"document"`
+	Zone     OcrTemplateZoneTestRequest `json:"zone"`
+}
+
+// OcrTemplateTestResult The extraction preview returned for an ad-hoc zone.
+type OcrTemplateTestResult struct {
+	RawText *string `json:"raw_text,omitempty"`
+	Regex   *string `json:"regex,omitempty"`
+
+	// RegexMatch Whether the value fully matches the regex, or null when not checked.
+	RegexMatch *bool   `json:"regex_match,omitempty"`
+	Value      *string `json:"value,omitempty"`
+}
+
+// OcrTemplateZone defines model for OcrTemplateZone.
+type OcrTemplateZone struct {
+	// CustomField Target custom field (only used when target is 'custom_field')
+	CustomField *int `json:"custom_field,omitempty"`
+
+	// DateFormat Python strptime format for the 'Parse date' transform (e.g. %d.%m.%Y). Blank = auto-detect.
+	DateFormat *string `json:"date_format,omitempty"`
+
+	// Height Zone height (px)
+	Height int64 `json:"height"`
+	Id     *int  `json:"id,omitempty"`
+
+	// Name Descriptive name for this zone (e.g. 'Invoice Number')
+	Name string `json:"name"`
+
+	// OcrLanguage Tesseract language code(s), e.g. 'deu+eng'
+	OcrLanguage *string `json:"ocr_language,omitempty"`
+	Order       *int64  `json:"order,omitempty"`
+
+	// Page Page (1 = first, -1 = last; blank = first page)
+	Page *int64 `json:"page,omitempty"`
+
+	// Target Where the extracted value is written: a custom field, or a built-in document field (title, ASN, created date)
+	//
+	// * `custom_field` - Custom field
+	// * `title` - Title
+	// * `asn` - Archive serial number
+	// * `created` - Date created
+	Target *TargetEnum `json:"target,omitempty"`
+
+	// Transform * `none` - None
+	// * `strip` - Strip whitespace
+	// * `uppercase` - Uppercase
+	// * `lowercase` - Lowercase
+	// * `numeric` - Numeric only
+	// * `strip_punctuation` - Remove leading/trailing punctuation
+	// * `date` - Parse date
+	// * `qr_code` - Read QR/barcode
+	Transform *TransformEnum `json:"transform,omitempty"`
+
+	// ValidationRegex Optional regex pattern. Extracted text is only accepted if it fully matches.
+	ValidationRegex *string `json:"validation_regex,omitempty"`
+
+	// Width Zone width (px)
+	Width int64 `json:"width"`
+
+	// X Left edge (px)
+	X int64 `json:"x"`
+
+	// Y Top edge (px)
+	Y int64 `json:"y"`
+
+	// ZoneSourceHeight Height of the page image this zone was drawn on (px). Falls back to template source_height if unset.
+	ZoneSourceHeight *int64 `json:"zone_source_height,omitempty"`
+
+	// ZoneSourceWidth Width of the page image this zone was drawn on (px). Falls back to template source_width if unset.
+	ZoneSourceWidth *int64 `json:"zone_source_width,omitempty"`
+}
+
+// OcrTemplateZoneRequest defines model for OcrTemplateZoneRequest.
+type OcrTemplateZoneRequest struct {
+	// CustomField Target custom field (only used when target is 'custom_field')
+	CustomField *int `json:"custom_field,omitempty"`
+
+	// DateFormat Python strptime format for the 'Parse date' transform (e.g. %d.%m.%Y). Blank = auto-detect.
+	DateFormat *string `json:"date_format,omitempty"`
+
+	// Height Zone height (px)
+	Height int64 `json:"height"`
+
+	// Name Descriptive name for this zone (e.g. 'Invoice Number')
+	Name string `json:"name"`
+
+	// OcrLanguage Tesseract language code(s), e.g. 'deu+eng'
+	OcrLanguage *string `json:"ocr_language,omitempty"`
+	Order       *int64  `json:"order,omitempty"`
+
+	// Page Page (1 = first, -1 = last; blank = first page)
+	Page *int64 `json:"page,omitempty"`
+
+	// Target Where the extracted value is written: a custom field, or a built-in document field (title, ASN, created date)
+	//
+	// * `custom_field` - Custom field
+	// * `title` - Title
+	// * `asn` - Archive serial number
+	// * `created` - Date created
+	Target *TargetEnum `json:"target,omitempty"`
+
+	// Transform * `none` - None
+	// * `strip` - Strip whitespace
+	// * `uppercase` - Uppercase
+	// * `lowercase` - Lowercase
+	// * `numeric` - Numeric only
+	// * `strip_punctuation` - Remove leading/trailing punctuation
+	// * `date` - Parse date
+	// * `qr_code` - Read QR/barcode
+	Transform *TransformEnum `json:"transform,omitempty"`
+
+	// ValidationRegex Optional regex pattern. Extracted text is only accepted if it fully matches.
+	ValidationRegex *string `json:"validation_regex,omitempty"`
+
+	// Width Zone width (px)
+	Width int64 `json:"width"`
+
+	// X Left edge (px)
+	X int64 `json:"x"`
+
+	// Y Top edge (px)
+	Y int64 `json:"y"`
+
+	// ZoneSourceHeight Height of the page image this zone was drawn on (px). Falls back to template source_height if unset.
+	ZoneSourceHeight *int64 `json:"zone_source_height,omitempty"`
+
+	// ZoneSourceWidth Width of the page image this zone was drawn on (px). Falls back to template source_width if unset.
+	ZoneSourceWidth *int64 `json:"zone_source_width,omitempty"`
+}
+
+// OcrTemplateZoneTestRequest defines model for OcrTemplateZoneTestRequest.
+type OcrTemplateZoneTestRequest struct {
+	// DateFormat Python strptime format for the 'Parse date' transform (e.g. %d.%m.%Y). Blank = auto-detect.
+	DateFormat *string `json:"date_format,omitempty"`
+	Height     int     `json:"height"`
+	Name       *string `json:"name,omitempty"`
+
+	// OcrLanguage Tesseract language code(s), e.g. 'deu+eng'
+	OcrLanguage *string `json:"ocr_language,omitempty"`
+
+	// Page Page (1 = first, -1 = last; blank = first page)
+	Page *int64 `json:"page,omitempty"`
+
+	// Transform * `none` - None
+	// * `strip` - Strip whitespace
+	// * `uppercase` - Uppercase
+	// * `lowercase` - Lowercase
+	// * `numeric` - Numeric only
+	// * `strip_punctuation` - Remove leading/trailing punctuation
+	// * `date` - Parse date
+	// * `qr_code` - Read QR/barcode
+	Transform *TransformEnum `json:"transform,omitempty"`
+
+	// ValidationRegex Optional regex pattern. Extracted text is only accepted if it fully matches.
+	ValidationRegex *string `json:"validation_regex,omitempty"`
+	Width           int     `json:"width"`
+	X               *int    `json:"x,omitempty"`
+	Y               *int    `json:"y,omitempty"`
+
+	// ZoneSourceHeight Height of the page image this zone was drawn on (px). Falls back to template source_height if unset.
+	ZoneSourceHeight *int64 `json:"zone_source_height,omitempty"`
+
+	// ZoneSourceWidth Width of the page image this zone was drawn on (px). Falls back to template source_width if unset.
+	ZoneSourceWidth *int64 `json:"zone_source_width,omitempty"`
+}
 
 // OperationEnum * `set_permissions` - set_permissions
 // * `delete` - delete
@@ -3008,6 +3390,19 @@ type PaginatedCorrespondentList struct {
 	// Previous Example: http://api.example.org/accounts/?page=2
 	Previous *string         `json:"previous,omitempty"`
 	Results  []Correspondent `json:"results"`
+}
+
+// PaginatedCustomFieldList defines model for PaginatedCustomFieldList.
+type PaginatedCustomFieldList struct {
+	// Count Example: 123
+	Count int `json:"count"`
+
+	// Next Example: http://api.example.org/accounts/?page=4
+	Next *string `json:"next,omitempty"`
+
+	// Previous Example: http://api.example.org/accounts/?page=2
+	Previous *string       `json:"previous,omitempty"`
+	Results  []CustomField `json:"results"`
 }
 
 // PaginatedDocumentList defines model for PaginatedDocumentList.
@@ -3086,6 +3481,19 @@ type PaginatedMailRuleList struct {
 	// Previous Example: http://api.example.org/accounts/?page=2
 	Previous *string    `json:"previous,omitempty"`
 	Results  []MailRule `json:"results"`
+}
+
+// PaginatedOcrTemplateList defines model for PaginatedOcrTemplateList.
+type PaginatedOcrTemplateList struct {
+	// Count Example: 123
+	Count int `json:"count"`
+
+	// Next Example: http://api.example.org/accounts/?page=4
+	Next *string `json:"next,omitempty"`
+
+	// Previous Example: http://api.example.org/accounts/?page=2
+	Previous *string       `json:"previous,omitempty"`
+	Results  []OcrTemplate `json:"results"`
 }
 
 // PaginatedProcessedMailList defines model for PaginatedProcessedMailList.
@@ -3473,6 +3881,28 @@ type PatchedMailRuleRequest struct {
 	StopProcessing *bool `json:"stop_processing,omitempty"`
 }
 
+// PatchedOcrTemplateRequest defines model for PatchedOcrTemplateRequest.
+type PatchedOcrTemplateRequest struct {
+	CombineFormats    *map[string]string                    `json:"combine_formats,omitempty"`
+	Enabled           *bool                                 `json:"enabled,omitempty"`
+	IsInsensitive     *bool                                 `json:"is_insensitive,omitempty"`
+	Match             *string                               `json:"match,omitempty"`
+	MatchingAlgorithm *WorkflowTriggerMatchingAlgorithmEnum `json:"matching_algorithm,omitempty"`
+	Name              *string                               `json:"name,omitempty"`
+	Owner             *int                                  `json:"owner,omitempty"`
+
+	// SampleDocument Document used for previewing zones in the editor
+	SampleDocument *int                   `json:"sample_document,omitempty"`
+	SetPermissions *SetPermissionsRequest `json:"set_permissions,omitempty"`
+
+	// SourceHeight Height of the image the zones were drawn on (px)
+	SourceHeight *int64 `json:"source_height,omitempty"`
+
+	// SourceWidth Width of the image the zones were drawn on (px)
+	SourceWidth *int64                    `json:"source_width,omitempty"`
+	Zones       *[]OcrTemplateZoneRequest `json:"zones,omitempty"`
+}
+
 // PatchedProfileRequest defines model for PatchedProfileRequest.
 type PatchedProfileRequest struct {
 	Email     *PatchedProfileRequest_Email `json:"email,omitempty"`
@@ -3812,9 +4242,20 @@ type Profile_Email struct {
 	union json.RawMessage
 }
 
+// ReasonEnum * `no_template` - no_template
+type ReasonEnum string
+
 // RebuildBundleError defines model for RebuildBundleError.
 type RebuildBundleError struct {
 	Detail string `json:"detail"`
+}
+
+// ReleaseNotes defines model for ReleaseNotes.
+type ReleaseNotes struct {
+	// Releases GitHub release objects
+	Releases []map[string]interface{} `json:"releases"`
+	Stars    *int                     `json:"stars"`
+	Version  string                   `json:"version"`
 }
 
 // RemoteOcrEngineEnum * `azureai` - Azure AI Document Intelligence
@@ -3823,6 +4264,12 @@ type RemoteOcrEngineEnum string
 // RemoteOcrModeEnum * `always` - All supported documents
 // * `workflow_only` - Only when a workflow enables it
 type RemoteOcrModeEnum string
+
+// RemoteVersion defines model for RemoteVersion.
+type RemoteVersion struct {
+	UpdateAvailable bool   `json:"update_available"`
+	Version         string `json:"version"`
+}
 
 // RemovePasswordDocumentsRequest defines model for RemovePasswordDocumentsRequest.
 type RemovePasswordDocumentsRequest struct {
@@ -3838,6 +4285,7 @@ type RemovePasswordDocumentsRequest struct {
 // RemovePasswordDocumentsResult defines model for RemovePasswordDocumentsResult.
 type RemovePasswordDocumentsResult struct {
 	Result string `json:"result"`
+	TaskId string `json:"task_id"`
 }
 
 // ReprocessDocumentsRequest defines model for ReprocessDocumentsRequest.
@@ -3846,13 +4294,19 @@ type ReprocessDocumentsRequest struct {
 	Documents         *[]int                  `json:"documents,omitempty"`
 	ExcludedDocuments *[]int                  `json:"excluded_documents,omitempty"`
 	Filters           *map[string]interface{} `json:"filters,omitempty"`
+	FromWebui         *bool                   `json:"from_webui,omitempty"`
 	RemoteOcr         *bool                   `json:"remote_ocr,omitempty"`
 }
 
 // ReprocessDocumentsResult defines model for ReprocessDocumentsResult.
 type ReprocessDocumentsResult struct {
 	Result string `json:"result"`
+	TaskId string `json:"task_id"`
 }
+
+// ResultEnum * `OK` - OK
+// * `skipped` - skipped
+type ResultEnum string
 
 // RotateDocumentsRequest defines model for RotateDocumentsRequest.
 type RotateDocumentsRequest struct {
@@ -3868,6 +4322,7 @@ type RotateDocumentsRequest struct {
 // RotateDocumentsResult defines model for RotateDocumentsResult.
 type RotateDocumentsResult struct {
 	Result string `json:"result"`
+	TaskId string `json:"task_id"`
 }
 
 // RuleTypeEnum * `0` - title contains
@@ -3936,6 +4391,45 @@ type RunTaskError struct {
 // RunTaskRequest defines model for RunTaskRequest.
 type RunTaskRequest struct {
 	TaskType *TaskTypeEnum `json:"task_type,omitempty"`
+}
+
+// RunZoneOcrDocumentsRequest defines model for RunZoneOcrDocumentsRequest.
+type RunZoneOcrDocumentsRequest struct {
+	All               *bool                   `json:"all,omitempty"`
+	Documents         *[]int                  `json:"documents,omitempty"`
+	ExcludedDocuments *[]int                  `json:"excluded_documents,omitempty"`
+	Filters           *map[string]interface{} `json:"filters,omitempty"`
+	FromWebui         *bool                   `json:"from_webui,omitempty"`
+	Template          *int                    `json:"template,omitempty"`
+}
+
+// RunZoneOcrDocumentsResult defines model for RunZoneOcrDocumentsResult.
+type RunZoneOcrDocumentsResult struct {
+	Result string `json:"result"`
+	TaskId string `json:"task_id"`
+}
+
+// RunZoneOcrRequest defines model for RunZoneOcrRequest.
+type RunZoneOcrRequest struct {
+	FromWebui *bool `json:"from_webui,omitempty"`
+	Template  *int  `json:"template,omitempty"`
+}
+
+// RunZoneOcrResponse The response of queueing zone OCR on one document.
+type RunZoneOcrResponse struct {
+	// Reason Present only when the run was skipped.
+	//
+	// * `no_template` - no_template
+	Reason *ReasonEnum `json:"reason,omitempty"`
+
+	// Result OK when the run was queued, skipped when it was not.
+	//
+	// * `OK` - OK
+	// * `skipped` - skipped
+	Result *ResultEnum `json:"result,omitempty"`
+
+	// TaskId The queued task. Absent when the run was skipped.
+	TaskId *string `json:"task_id,omitempty"`
 }
 
 // SanityCheck defines model for SanityCheck.
@@ -4225,11 +4719,34 @@ type SocialAccount struct {
 	Provider string  `json:"provider"`
 }
 
+// SocialAccountProvider defines model for SocialAccountProvider.
+type SocialAccountProvider struct {
+	LoginUrl string `json:"login_url"`
+	Name     string `json:"name"`
+}
+
 // SourcesEnum * `1` - Consume Folder
 // * `2` - Api Upload
 // * `3` - Mail Fetch
 // * `4` - Web UI
 type SourcesEnum int
+
+// Statistics defines model for Statistics.
+type Statistics struct {
+	CharacterCount         int             `json:"character_count"`
+	CorrespondentCount     int             `json:"correspondent_count"`
+	CurrentAsn             int             `json:"current_asn"`
+	DocumentFileTypeCounts []MimeTypeCount `json:"document_file_type_counts"`
+	DocumentTypeCount      int             `json:"document_type_count"`
+	DocumentsInbox         *int            `json:"documents_inbox"`
+	DocumentsTotal         int             `json:"documents_total"`
+
+	// InboxTag The first inbox tag, kept for backwards compatibility
+	InboxTag         *int   `json:"inbox_tag"`
+	InboxTags        *[]int `json:"inbox_tags"`
+	StoragePathCount int    `json:"storage_path_count"`
+	TagCount         int    `json:"tag_count"`
+}
 
 // Storage defines model for Storage.
 type Storage struct {
@@ -4336,6 +4853,12 @@ type TagRequest struct {
 	Parent            *int                   `json:"parent,omitempty"`
 	SetPermissions    *SetPermissionsRequest `json:"set_permissions,omitempty"`
 }
+
+// TargetEnum * `custom_field` - Custom field
+// * `title` - Title
+// * `asn` - Archive serial number
+// * `created` - Date created
+type TargetEnum string
 
 // TaskSerializerV10 Task serializer for API v10+ using new field names.
 type TaskSerializerV10 struct {
@@ -4457,9 +4980,40 @@ type TasksSummaryOverview struct {
 	TotalCount   int `json:"total_count"`
 }
 
+// TotpActivation defines model for TotpActivation.
+type TotpActivation struct {
+	// RecoveryCodes Only returned when the code was valid
+	RecoveryCodes *[]string `json:"recovery_codes"`
+	Success       bool      `json:"success"`
+}
+
+// TotpSetup defines model for TotpSetup.
+type TotpSetup struct {
+	// QrSvg QR code as an SVG
+	QrSvg  string `json:"qr_svg"`
+	Secret string `json:"secret"`
+	Url    string `json:"url"`
+}
+
+// TransformEnum * `none` - None
+// * `strip` - Strip whitespace
+// * `uppercase` - Uppercase
+// * `lowercase` - Lowercase
+// * `numeric` - Numeric only
+// * `strip_punctuation` - Remove leading/trailing punctuation
+// * `date` - Parse date
+// * `qr_code` - Read QR/barcode
+type TransformEnum string
+
 // TrashActionEnum * `restore` - restore
 // * `empty` - empty
 type TrashActionEnum string
+
+// TrashActionResult defines model for TrashActionResult.
+type TrashActionResult struct {
+	DocIds []int  `json:"doc_ids"`
+	Result string `json:"result"`
+}
 
 // TrashRequest defines model for TrashRequest.
 type TrashRequest struct {
@@ -4887,6 +5441,7 @@ type WorkflowTriggerRequest struct {
 // * `2` - Document Added
 // * `3` - Document Updated
 // * `4` - Scheduled
+// * `5` - Manual
 type WorkflowTriggerTypeEnum int
 
 // CorrespondentsListParams defines parameters for CorrespondentsList.
@@ -4914,6 +5469,27 @@ type CorrespondentsListParams struct {
 // CorrespondentsRetrieveParams defines parameters for CorrespondentsRetrieve.
 type CorrespondentsRetrieveParams struct {
 	FullPerms *bool `form:"full_perms,omitempty" json:"full_perms,omitempty"`
+}
+
+// CustomFieldsListParams defines parameters for CustomFieldsList.
+type CustomFieldsListParams struct {
+	Id *int `form:"id,omitempty" json:"id,omitempty"`
+
+	// IdIn Multiple values may be separated by commas.
+	IdIn            *[]int  `form:"id__in,omitempty" json:"id__in,omitempty"`
+	NameIcontains   *string `form:"name__icontains,omitempty" json:"name__icontains,omitempty"`
+	NameIendswith   *string `form:"name__iendswith,omitempty" json:"name__iendswith,omitempty"`
+	NameIexact      *string `form:"name__iexact,omitempty" json:"name__iexact,omitempty"`
+	NameIstartswith *string `form:"name__istartswith,omitempty" json:"name__istartswith,omitempty"`
+
+	// Ordering Which field to use when ordering the results.
+	Ordering *string `form:"ordering,omitempty" json:"ordering,omitempty"`
+
+	// Page A page number within the paginated result set.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
 }
 
 // DocumentTypesListParams defines parameters for DocumentTypesList.
@@ -4974,7 +5550,7 @@ type DocumentsListParams struct {
 
 	// CorrespondentIdIn Multiple values may be separated by commas.
 	CorrespondentIdIn            *[]int              `form:"correspondent__id__in,omitempty" json:"correspondent__id__in,omitempty"`
-	CorrespondentIdNone          *int                `form:"correspondent__id__none,omitempty" json:"correspondent__id__none,omitempty"`
+	CorrespondentIdNone          *[]int              `form:"correspondent__id__none,omitempty" json:"correspondent__id__none,omitempty"`
 	CorrespondentIsnull          *bool               `form:"correspondent__isnull,omitempty" json:"correspondent__isnull,omitempty"`
 	CorrespondentNameIcontains   *string             `form:"correspondent__name__icontains,omitempty" json:"correspondent__name__icontains,omitempty"`
 	CorrespondentNameIendswith   *string             `form:"correspondent__name__iendswith,omitempty" json:"correspondent__name__iendswith,omitempty"`
@@ -4993,14 +5569,14 @@ type DocumentsListParams struct {
 	CreatedYear                  *float32            `form:"created__year,omitempty" json:"created__year,omitempty"`
 	CustomFieldQuery             *string             `form:"custom_field_query,omitempty" json:"custom_field_query,omitempty"`
 	CustomFieldsIcontains        *string             `form:"custom_fields__icontains,omitempty" json:"custom_fields__icontains,omitempty"`
-	CustomFieldsIdAll            *int                `form:"custom_fields__id__all,omitempty" json:"custom_fields__id__all,omitempty"`
-	CustomFieldsIdIn             *int                `form:"custom_fields__id__in,omitempty" json:"custom_fields__id__in,omitempty"`
-	CustomFieldsIdNone           *int                `form:"custom_fields__id__none,omitempty" json:"custom_fields__id__none,omitempty"`
+	CustomFieldsIdAll            *[]int              `form:"custom_fields__id__all,omitempty" json:"custom_fields__id__all,omitempty"`
+	CustomFieldsIdIn             *[]int              `form:"custom_fields__id__in,omitempty" json:"custom_fields__id__in,omitempty"`
+	CustomFieldsIdNone           *[]int              `form:"custom_fields__id__none,omitempty" json:"custom_fields__id__none,omitempty"`
 	DocumentTypeId               *int                `form:"document_type__id,omitempty" json:"document_type__id,omitempty"`
 
 	// DocumentTypeIdIn Multiple values may be separated by commas.
 	DocumentTypeIdIn            *[]int    `form:"document_type__id__in,omitempty" json:"document_type__id__in,omitempty"`
-	DocumentTypeIdNone          *int      `form:"document_type__id__none,omitempty" json:"document_type__id__none,omitempty"`
+	DocumentTypeIdNone          *[]int    `form:"document_type__id__none,omitempty" json:"document_type__id__none,omitempty"`
 	DocumentTypeIsnull          *bool     `form:"document_type__isnull,omitempty" json:"document_type__isnull,omitempty"`
 	DocumentTypeNameIcontains   *string   `form:"document_type__name__icontains,omitempty" json:"document_type__name__icontains,omitempty"`
 	DocumentTypeNameIendswith   *string   `form:"document_type__name__iendswith,omitempty" json:"document_type__name__iendswith,omitempty"`
@@ -5043,7 +5619,7 @@ type DocumentsListParams struct {
 
 	// OwnerIdIn Multiple values may be separated by commas.
 	OwnerIdIn   *[]int `form:"owner__id__in,omitempty" json:"owner__id__in,omitempty"`
-	OwnerIdNone *int   `form:"owner__id__none,omitempty" json:"owner__id__none,omitempty"`
+	OwnerIdNone *[]int `form:"owner__id__none,omitempty" json:"owner__id__none,omitempty"`
 	OwnerIsnull *bool  `form:"owner__isnull,omitempty" json:"owner__isnull,omitempty"`
 
 	// Page A page number within the paginated result set.
@@ -5062,16 +5638,16 @@ type DocumentsListParams struct {
 
 	// StoragePathIdIn Multiple values may be separated by commas.
 	StoragePathIdIn            *[]int  `form:"storage_path__id__in,omitempty" json:"storage_path__id__in,omitempty"`
-	StoragePathIdNone          *int    `form:"storage_path__id__none,omitempty" json:"storage_path__id__none,omitempty"`
+	StoragePathIdNone          *[]int  `form:"storage_path__id__none,omitempty" json:"storage_path__id__none,omitempty"`
 	StoragePathIsnull          *bool   `form:"storage_path__isnull,omitempty" json:"storage_path__isnull,omitempty"`
 	StoragePathNameIcontains   *string `form:"storage_path__name__icontains,omitempty" json:"storage_path__name__icontains,omitempty"`
 	StoragePathNameIendswith   *string `form:"storage_path__name__iendswith,omitempty" json:"storage_path__name__iendswith,omitempty"`
 	StoragePathNameIexact      *string `form:"storage_path__name__iexact,omitempty" json:"storage_path__name__iexact,omitempty"`
 	StoragePathNameIstartswith *string `form:"storage_path__name__istartswith,omitempty" json:"storage_path__name__istartswith,omitempty"`
 	TagsId                     *int    `form:"tags__id,omitempty" json:"tags__id,omitempty"`
-	TagsIdAll                  *int    `form:"tags__id__all,omitempty" json:"tags__id__all,omitempty"`
-	TagsIdIn                   *int    `form:"tags__id__in,omitempty" json:"tags__id__in,omitempty"`
-	TagsIdNone                 *int    `form:"tags__id__none,omitempty" json:"tags__id__none,omitempty"`
+	TagsIdAll                  *[]int  `form:"tags__id__all,omitempty" json:"tags__id__all,omitempty"`
+	TagsIdIn                   *[]int  `form:"tags__id__in,omitempty" json:"tags__id__in,omitempty"`
+	TagsIdNone                 *[]int  `form:"tags__id__none,omitempty" json:"tags__id__none,omitempty"`
 	TagsNameIcontains          *string `form:"tags__name__icontains,omitempty" json:"tags__name__icontains,omitempty"`
 	TagsNameIendswith          *string `form:"tags__name__iendswith,omitempty" json:"tags__name__iendswith,omitempty"`
 	TagsNameIexact             *string `form:"tags__name__iexact,omitempty" json:"tags__name__iexact,omitempty"`
@@ -5129,6 +5705,12 @@ type DocumentsNotesCreateParams struct {
 	Id *int `form:"id,omitempty" json:"id,omitempty"`
 }
 
+// DocumentsRunZoneOcrParams defines parameters for DocumentsRunZoneOcr.
+type DocumentsRunZoneOcrParams struct {
+	// Version File version ID. Defaults to the latest version.
+	Version *int `form:"version,omitempty" json:"version,omitempty"`
+}
+
 // GroupsListParams defines parameters for GroupsList.
 type GroupsListParams struct {
 	NameIcontains   *string `form:"name__icontains,omitempty" json:"name__icontains,omitempty"`
@@ -5152,6 +5734,9 @@ type RetrieveLogParams struct {
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 }
 
+// RetrieveLogParamsId defines parameters for RetrieveLog.
+type RetrieveLogParamsId string
+
 // MailAccountsListParams defines parameters for MailAccountsList.
 type MailAccountsListParams struct {
 	// Page A page number within the paginated result set.
@@ -5163,6 +5748,30 @@ type MailAccountsListParams struct {
 
 // MailRulesListParams defines parameters for MailRulesList.
 type MailRulesListParams struct {
+	// Page A page number within the paginated result set.
+	Page *int `form:"page,omitempty" json:"page,omitempty"`
+
+	// PageSize Number of results to return per page.
+	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+}
+
+// OauthCallbackRetrieveParams defines parameters for OauthCallbackRetrieve.
+type OauthCallbackRetrieveParams struct {
+	// Code Authorization code returned by the OAuth provider
+	Code string `form:"code" json:"code"`
+
+	// Scope Granted scopes, sent by Gmail but not by Outlook
+	Scope *string `form:"scope,omitempty" json:"scope,omitempty"`
+
+	// State State value, must match the one stored in the session
+	State string `form:"state" json:"state"`
+}
+
+// OcrTemplatesListParams defines parameters for OcrTemplatesList.
+type OcrTemplatesListParams struct {
+	// Ordering Which field to use when ordering the results.
+	Ordering *string `form:"ordering,omitempty" json:"ordering,omitempty"`
+
 	// Page A page number within the paginated result set.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
@@ -5193,6 +5802,12 @@ type ProfileDisconnectSocialAccountCreateJSONBody struct {
 type ProfileTotpCreateJSONBody struct {
 	Code   string `json:"code"`
 	Secret string `json:"secret"`
+}
+
+// ReleaseNotesRetrieveParams defines parameters for ReleaseNotesRetrieve.
+type ReleaseNotesRetrieveParams struct {
+	Since *string `form:"since,omitempty" json:"since,omitempty"`
+	Until *string `form:"until,omitempty" json:"until,omitempty"`
 }
 
 // SavedViewsListParams defines parameters for SavedViewsList.
@@ -5643,11 +6258,18 @@ type WorkflowTriggersListParams struct {
 
 // WorkflowsListParams defines parameters for WorkflowsList.
 type WorkflowsListParams struct {
+	Enabled *bool `form:"enabled,omitempty" json:"enabled,omitempty"`
+	Id      *int  `form:"id,omitempty" json:"id,omitempty"`
+
+	// IdIn Multiple values may be separated by commas.
+	IdIn *[]int `form:"id__in,omitempty" json:"id__in,omitempty"`
+
 	// Page A page number within the paginated result set.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
 
 	// PageSize Number of results to return per page.
-	PageSize *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+	PageSize    *int `form:"page_size,omitempty" json:"page_size,omitempty"`
+	TriggerType *int `form:"trigger_type,omitempty" json:"trigger_type,omitempty"`
 }
 
 // BulkEditObjectsJSONRequestBody defines body for BulkEditObjects for application/json ContentType.
@@ -5800,6 +6422,9 @@ type DocumentsReprocessJSONRequestBody = ReprocessDocumentsRequest
 // DocumentsRotateJSONRequestBody defines body for DocumentsRotate for application/json ContentType.
 type DocumentsRotateJSONRequestBody = RotateDocumentsRequest
 
+// DocumentsRunZoneOcrBulkJSONRequestBody defines body for DocumentsRunZoneOcrBulk for application/json ContentType.
+type DocumentsRunZoneOcrBulkJSONRequestBody = RunZoneOcrDocumentsRequest
+
 // DocumentsSelectionDataCreateJSONRequestBody defines body for DocumentsSelectionDataCreate for application/json ContentType.
 type DocumentsSelectionDataCreateJSONRequestBody = DocumentSelectionRequest
 
@@ -5840,13 +6465,22 @@ type DocumentsEmailDocumentFormdataRequestBody = EmailDocumentRequestRequest
 type DocumentsEmailDocumentMultipartRequestBody = EmailDocumentRequestRequest
 
 // DocumentsNotesCreateJSONRequestBody defines body for DocumentsNotesCreate for application/json ContentType.
-type DocumentsNotesCreateJSONRequestBody = NoteCreateRequestRequest
+type DocumentsNotesCreateJSONRequestBody = NoteCreateRequest
 
 // DocumentsNotesCreateFormdataRequestBody defines body for DocumentsNotesCreate for application/x-www-form-urlencoded ContentType.
-type DocumentsNotesCreateFormdataRequestBody = NoteCreateRequestRequest
+type DocumentsNotesCreateFormdataRequestBody = NoteCreateRequest
 
 // DocumentsNotesCreateMultipartRequestBody defines body for DocumentsNotesCreate for multipart/form-data ContentType.
-type DocumentsNotesCreateMultipartRequestBody = NoteCreateRequestRequest
+type DocumentsNotesCreateMultipartRequestBody = NoteCreateRequest
+
+// DocumentsRunZoneOcrJSONRequestBody defines body for DocumentsRunZoneOcr for application/json ContentType.
+type DocumentsRunZoneOcrJSONRequestBody = RunZoneOcrRequest
+
+// DocumentsRunZoneOcrFormdataRequestBody defines body for DocumentsRunZoneOcr for application/x-www-form-urlencoded ContentType.
+type DocumentsRunZoneOcrFormdataRequestBody = RunZoneOcrRequest
+
+// DocumentsRunZoneOcrMultipartRequestBody defines body for DocumentsRunZoneOcr for multipart/form-data ContentType.
+type DocumentsRunZoneOcrMultipartRequestBody = RunZoneOcrRequest
 
 // DocumentsUpdateVersionMultipartRequestBody defines body for DocumentsUpdateVersion for multipart/form-data ContentType.
 type DocumentsUpdateVersionMultipartRequestBody = DocumentVersionRequest
@@ -5958,6 +6592,42 @@ type MailRulesUpdateFormdataRequestBody = MailRuleRequest
 
 // MailRulesUpdateMultipartRequestBody defines body for MailRulesUpdate for multipart/form-data ContentType.
 type MailRulesUpdateMultipartRequestBody = MailRuleRequest
+
+// OcrTemplatesCreateJSONRequestBody defines body for OcrTemplatesCreate for application/json ContentType.
+type OcrTemplatesCreateJSONRequestBody = OcrTemplateRequest
+
+// OcrTemplatesCreateFormdataRequestBody defines body for OcrTemplatesCreate for application/x-www-form-urlencoded ContentType.
+type OcrTemplatesCreateFormdataRequestBody = OcrTemplateRequest
+
+// OcrTemplatesCreateMultipartRequestBody defines body for OcrTemplatesCreate for multipart/form-data ContentType.
+type OcrTemplatesCreateMultipartRequestBody = OcrTemplateRequest
+
+// OcrTemplatesTestZoneCreateJSONRequestBody defines body for OcrTemplatesTestZoneCreate for application/json ContentType.
+type OcrTemplatesTestZoneCreateJSONRequestBody = OcrTemplateTestRequest
+
+// OcrTemplatesTestZoneCreateFormdataRequestBody defines body for OcrTemplatesTestZoneCreate for application/x-www-form-urlencoded ContentType.
+type OcrTemplatesTestZoneCreateFormdataRequestBody = OcrTemplateTestRequest
+
+// OcrTemplatesTestZoneCreateMultipartRequestBody defines body for OcrTemplatesTestZoneCreate for multipart/form-data ContentType.
+type OcrTemplatesTestZoneCreateMultipartRequestBody = OcrTemplateTestRequest
+
+// OcrTemplatesPartialUpdateJSONRequestBody defines body for OcrTemplatesPartialUpdate for application/json ContentType.
+type OcrTemplatesPartialUpdateJSONRequestBody = PatchedOcrTemplateRequest
+
+// OcrTemplatesPartialUpdateFormdataRequestBody defines body for OcrTemplatesPartialUpdate for application/x-www-form-urlencoded ContentType.
+type OcrTemplatesPartialUpdateFormdataRequestBody = PatchedOcrTemplateRequest
+
+// OcrTemplatesPartialUpdateMultipartRequestBody defines body for OcrTemplatesPartialUpdate for multipart/form-data ContentType.
+type OcrTemplatesPartialUpdateMultipartRequestBody = PatchedOcrTemplateRequest
+
+// OcrTemplatesUpdateJSONRequestBody defines body for OcrTemplatesUpdate for application/json ContentType.
+type OcrTemplatesUpdateJSONRequestBody = OcrTemplateRequest
+
+// OcrTemplatesUpdateFormdataRequestBody defines body for OcrTemplatesUpdate for application/x-www-form-urlencoded ContentType.
+type OcrTemplatesUpdateFormdataRequestBody = OcrTemplateRequest
+
+// OcrTemplatesUpdateMultipartRequestBody defines body for OcrTemplatesUpdate for multipart/form-data ContentType.
+type OcrTemplatesUpdateMultipartRequestBody = OcrTemplateRequest
 
 // ProcessedMailBulkDeleteJSONRequestBody defines body for ProcessedMailBulkDelete for application/json ContentType.
 type ProcessedMailBulkDeleteJSONRequestBody = BulkDeleteMailRequestRequest
@@ -9553,210 +10223,138 @@ type ClientInterface interface {
 	ConfigUpdateWithFormdataBody(ctx context.Context, id int, body ConfigUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsList performs a GET /api/correspondents/ (the `CorrespondentsList` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsList(ctx context.Context, params *CorrespondentsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsCreateWithBody performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsCreate performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsCreate(ctx context.Context, body CorrespondentsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsCreateWithFormdataBody performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsCreateWithFormdataBody(ctx context.Context, body CorrespondentsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsDestroy performs a DELETE /api/correspondents/{id}/ (the `CorrespondentsDestroy` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsRetrieve performs a GET /api/correspondents/{id}/ (the `CorrespondentsRetrieve` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsRetrieve(ctx context.Context, id int, params *CorrespondentsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsPartialUpdateWithBody performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsPartialUpdate performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsPartialUpdate(ctx context.Context, id int, body CorrespondentsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsPartialUpdateWithFormdataBody performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsPartialUpdateWithFormdataBody(ctx context.Context, id int, body CorrespondentsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsUpdateWithBody performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsUpdate performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsUpdate(ctx context.Context, id int, body CorrespondentsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CorrespondentsUpdateWithFormdataBody performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsUpdateWithFormdataBody(ctx context.Context, id int, body CorrespondentsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CustomFieldsRetrieve performs a GET /api/custom_fields/ (the `CustomFieldsRetrieve` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	CustomFieldsRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// CustomFieldsList performs a GET /api/custom_fields/ (the `CustomFieldsList` operationId) request.
+	CustomFieldsList(ctx context.Context, params *CustomFieldsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CustomFieldsCreateWithBody performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CustomFieldsCreate performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsCreate(ctx context.Context, body CustomFieldsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CustomFieldsCreateWithFormdataBody performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsCreateWithFormdataBody(ctx context.Context, body CustomFieldsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CustomFieldsDestroy performs a DELETE /api/custom_fields/{id}/ (the `CustomFieldsDestroy` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CustomFieldsRetrieve2 performs a GET /api/custom_fields/{id}/ (the `CustomFieldsRetrieve2` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	CustomFieldsRetrieve2(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// CustomFieldsRetrieve performs a GET /api/custom_fields/{id}/ (the `CustomFieldsRetrieve` operationId) request.
+	CustomFieldsRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CustomFieldsPartialUpdateWithBody performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CustomFieldsPartialUpdate performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsPartialUpdate(ctx context.Context, id int, body CustomFieldsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CustomFieldsPartialUpdateWithFormdataBody performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsPartialUpdateWithFormdataBody(ctx context.Context, id int, body CustomFieldsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CustomFieldsUpdateWithBody performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CustomFieldsUpdate performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsUpdate(ctx context.Context, id int, body CustomFieldsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CustomFieldsUpdateWithFormdataBody performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsUpdateWithFormdataBody(ctx context.Context, id int, body CustomFieldsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesList performs a GET /api/document_types/ (the `DocumentTypesList` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesList(ctx context.Context, params *DocumentTypesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesCreateWithBody performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesCreate performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesCreate(ctx context.Context, body DocumentTypesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesCreateWithFormdataBody performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesCreateWithFormdataBody(ctx context.Context, body DocumentTypesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesDestroy performs a DELETE /api/document_types/{id}/ (the `DocumentTypesDestroy` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesRetrieve performs a GET /api/document_types/{id}/ (the `DocumentTypesRetrieve` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesRetrieve(ctx context.Context, id int, params *DocumentTypesRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesPartialUpdateWithBody performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesPartialUpdate performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesPartialUpdate(ctx context.Context, id int, body DocumentTypesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesPartialUpdateWithFormdataBody performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesPartialUpdateWithFormdataBody(ctx context.Context, id int, body DocumentTypesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesUpdateWithBody performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesUpdate performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesUpdate(ctx context.Context, id int, body DocumentTypesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentTypesUpdateWithFormdataBody performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesUpdateWithFormdataBody(ctx context.Context, id int, body DocumentTypesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsList performs a GET /api/documents/ (the `DocumentsList` operationId) request.
@@ -9913,6 +10511,18 @@ type ClientInterface interface {
 	// Rotate one or more documents.
 	DocumentsRotate(ctx context.Context, body DocumentsRotateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// DocumentsRunZoneOcrBulkWithBody performs a POST /api/documents/run_zone_ocr/ (the `DocumentsRunZoneOcrBulk` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Run OCR template zone extraction on selected documents.
+	DocumentsRunZoneOcrBulkWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DocumentsRunZoneOcrBulk performs a POST /api/documents/run_zone_ocr/ (the `DocumentsRunZoneOcrBulk` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Run OCR template zone extraction on selected documents.
+	DocumentsRunZoneOcrBulk(ctx context.Context, body DocumentsRunZoneOcrBulkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// DocumentsSelectionDataCreateWithBody performs a POST /api/documents/selection_data/ (the `DocumentsSelectionDataCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -9926,8 +10536,6 @@ type ClientInterface interface {
 	DocumentsSelectionDataCreate(ctx context.Context, body DocumentsSelectionDataCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsDestroy performs a DELETE /api/documents/{id}/ (the `DocumentsDestroy` operationId) request.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsRetrieve performs a GET /api/documents/{id}/ (the `DocumentsRetrieve` operationId) request.
@@ -9937,38 +10545,26 @@ type ClientInterface interface {
 
 	// DocumentsPartialUpdateWithBody performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsPartialUpdate performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsPartialUpdate(ctx context.Context, id int, body DocumentsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsPartialUpdateWithFormdataBody performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsPartialUpdateWithFormdataBody(ctx context.Context, id int, body DocumentsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsUpdateWithBody performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsUpdate performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsUpdate(ctx context.Context, id int, body DocumentsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsUpdateWithFormdataBody performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsUpdateWithFormdataBody(ctx context.Context, id int, body DocumentsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsAiSuggestionsRetrieve performs a GET /api/documents/{id}/ai_suggestions/ (the `DocumentsAiSuggestionsRetrieve` operationId) request.
@@ -10049,14 +10645,42 @@ type ClientInterface interface {
 	DocumentsPreviewRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsRoot performs a GET /api/documents/{id}/root/ (the `DocumentsRoot` operationId) request.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsRoot(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DocumentsRunZoneOcrWithBody performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Queue zone-based OCR extraction on this document, with the given
+	// template or with every template that matches it. The file version
+	// given by the version parameter is run when it is not the root
+	// document. Responds with the task id, or skipped when no template
+	// applies.
+	DocumentsRunZoneOcrWithBody(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DocumentsRunZoneOcr performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Queue zone-based OCR extraction on this document, with the given
+	// template or with every template that matches it. The file version
+	// given by the version parameter is run when it is not the root
+	// document. Responds with the task id, or skipped when no template
+	// applies.
+	DocumentsRunZoneOcr(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, body DocumentsRunZoneOcrJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DocumentsRunZoneOcrWithFormdataBody performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// Queue zone-based OCR extraction on this document, with the given
+	// template or with every template that matches it. The file version
+	// given by the version parameter is run when it is not the root
+	// document. Responds with the task id, or skipped when no template
+	// applies.
+	DocumentsRunZoneOcrWithFormdataBody(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, body DocumentsRunZoneOcrFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentShareLinks performs a GET /api/documents/{id}/share_links/ (the `DocumentShareLinks` operationId) request.
 	//
 	// View share links for the document.
-	DocumentShareLinks(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DocumentShareLinks(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsSuggestionsRetrieve performs a GET /api/documents/{id}/suggestions/ (the `DocumentsSuggestionsRetrieve` operationId) request.
 	//
@@ -10070,31 +10694,21 @@ type ClientInterface interface {
 
 	// DocumentsUpdateVersionWithBody performs a POST /api/documents/{id}/update_version/ (the `DocumentsUpdateVersion` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsUpdateVersionWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsDeleteVersion performs a DELETE /api/documents/{id}/versions/{version_id}/ (the `DocumentsDeleteVersion` operationId) request.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsDeleteVersion(ctx context.Context, id int, versionId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsUpdateVersionLabelWithBody performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsUpdateVersionLabelWithBody(ctx context.Context, id int, versionId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsUpdateVersionLabel performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsUpdateVersionLabel(ctx context.Context, id int, versionId int, body DocumentsUpdateVersionLabelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DocumentsUpdateVersionLabelWithFormdataBody performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsUpdateVersionLabelWithFormdataBody(ctx context.Context, id int, versionId int, body DocumentsUpdateVersionLabelFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GroupsList performs a GET /api/groups/ (the `GroupsList` operationId) request.
@@ -10150,29 +10764,21 @@ type ClientInterface interface {
 	// RetrieveLog performs a GET /api/logs/{id}/ (the `RetrieveLog` operationId) request.
 	//
 	// Single log view.
-	RetrieveLog(ctx context.Context, id string, params *RetrieveLogParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	RetrieveLog(ctx context.Context, id RetrieveLogParamsId, params *RetrieveLogParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsList performs a GET /api/mail_accounts/ (the `MailAccountsList` operationId) request.
-	//
-	// Pass a user object to serializer.
 	MailAccountsList(ctx context.Context, params *MailAccountsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsCreateWithBody performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Pass a user object to serializer.
 	MailAccountsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsCreate performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Pass a user object to serializer.
 	MailAccountsCreate(ctx context.Context, body MailAccountsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsCreateWithFormdataBody performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Pass a user object to serializer.
 	MailAccountsCreateWithFormdataBody(ctx context.Context, body MailAccountsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountTestWithBody performs a POST /api/mail_accounts/test/ (the `MailAccountTest` operationId) request,
@@ -10194,49 +10800,33 @@ type ClientInterface interface {
 	MailAccountTestWithFormdataBody(ctx context.Context, body MailAccountTestFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsDestroy performs a DELETE /api/mail_accounts/{id}/ (the `MailAccountsDestroy` operationId) request.
-	//
-	// Pass a user object to serializer.
 	MailAccountsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsRetrieve performs a GET /api/mail_accounts/{id}/ (the `MailAccountsRetrieve` operationId) request.
-	//
-	// Pass a user object to serializer.
 	MailAccountsRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsPartialUpdateWithBody performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Pass a user object to serializer.
 	MailAccountsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsPartialUpdate performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Pass a user object to serializer.
 	MailAccountsPartialUpdate(ctx context.Context, id int, body MailAccountsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsPartialUpdateWithFormdataBody performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Pass a user object to serializer.
 	MailAccountsPartialUpdateWithFormdataBody(ctx context.Context, id int, body MailAccountsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsUpdateWithBody performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Pass a user object to serializer.
 	MailAccountsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsUpdate performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Pass a user object to serializer.
 	MailAccountsUpdate(ctx context.Context, id int, body MailAccountsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountsUpdateWithFormdataBody performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Pass a user object to serializer.
 	MailAccountsUpdateWithFormdataBody(ctx context.Context, id int, body MailAccountsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailAccountProcessWithBody performs a POST /api/mail_accounts/{id}/process/ (the `MailAccountProcess` operationId) request,
@@ -10258,82 +10848,149 @@ type ClientInterface interface {
 	MailAccountProcessWithFormdataBody(ctx context.Context, id int, body MailAccountProcessFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesList performs a GET /api/mail_rules/ (the `MailRulesList` operationId) request.
-	//
-	// Pass a user object to serializer.
 	MailRulesList(ctx context.Context, params *MailRulesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesCreateWithBody performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Pass a user object to serializer.
 	MailRulesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesCreate performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Pass a user object to serializer.
 	MailRulesCreate(ctx context.Context, body MailRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesCreateWithFormdataBody performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Pass a user object to serializer.
 	MailRulesCreateWithFormdataBody(ctx context.Context, body MailRulesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesDestroy performs a DELETE /api/mail_rules/{id}/ (the `MailRulesDestroy` operationId) request.
-	//
-	// Pass a user object to serializer.
 	MailRulesDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesRetrieve performs a GET /api/mail_rules/{id}/ (the `MailRulesRetrieve` operationId) request.
-	//
-	// Pass a user object to serializer.
 	MailRulesRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesPartialUpdateWithBody performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Pass a user object to serializer.
 	MailRulesPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesPartialUpdate performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Pass a user object to serializer.
 	MailRulesPartialUpdate(ctx context.Context, id int, body MailRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesPartialUpdateWithFormdataBody performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Pass a user object to serializer.
 	MailRulesPartialUpdateWithFormdataBody(ctx context.Context, id int, body MailRulesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesUpdateWithBody performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Pass a user object to serializer.
 	MailRulesUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesUpdate performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Pass a user object to serializer.
 	MailRulesUpdate(ctx context.Context, id int, body MailRulesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// MailRulesUpdateWithFormdataBody performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Pass a user object to serializer.
 	MailRulesUpdateWithFormdataBody(ctx context.Context, id int, body MailRulesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OauthCallbackRetrieve performs a GET /api/oauth/callback/ (the `OauthCallbackRetrieve` operationId) request.
 	//
-	// Callback view for OAuth2 authentication.
-	OauthCallbackRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Callback view for OAuth2 authentication. Redirects back to the frontend, with the outcome in the query string
+	OauthCallbackRetrieve(ctx context.Context, params *OauthCallbackRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesList performs a GET /api/ocr_templates/ (the `OcrTemplatesList` operationId) request.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesList(ctx context.Context, params *OcrTemplatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesCreateWithBody performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesCreate performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesCreate(ctx context.Context, body OcrTemplatesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesCreateWithFormdataBody performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesCreateWithFormdataBody(ctx context.Context, body OcrTemplatesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesDocumentPageImageRetrieve performs a GET /api/ocr_templates/document-page-image/{doc_id}/{page}/ (the `OcrTemplatesDocumentPageImageRetrieve` operationId) request.
+	//
+	// Render a page for the template editor's zone overlay. The page in the URL is
+	// 1-based, like a zone's page.
+	OcrTemplatesDocumentPageImageRetrieve(ctx context.Context, docId int, page int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesTestZoneCreateWithBody performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Extract an ad-hoc zone without changing the document.
+	OcrTemplatesTestZoneCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesTestZoneCreate performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// Extract an ad-hoc zone without changing the document.
+	OcrTemplatesTestZoneCreate(ctx context.Context, body OcrTemplatesTestZoneCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesTestZoneCreateWithFormdataBody performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// Extract an ad-hoc zone without changing the document.
+	OcrTemplatesTestZoneCreateWithFormdataBody(ctx context.Context, body OcrTemplatesTestZoneCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesDestroy performs a DELETE /api/ocr_templates/{id}/ (the `OcrTemplatesDestroy` operationId) request.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesRetrieve performs a GET /api/ocr_templates/{id}/ (the `OcrTemplatesRetrieve` operationId) request.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesPartialUpdateWithBody performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesPartialUpdate performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesPartialUpdate(ctx context.Context, id int, body OcrTemplatesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesPartialUpdateWithFormdataBody performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesPartialUpdateWithFormdataBody(ctx context.Context, id int, body OcrTemplatesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesUpdateWithBody performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesUpdate performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request.
+	// Takes a body of the `application/json` content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesUpdate(ctx context.Context, id int, body OcrTemplatesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// OcrTemplatesUpdateWithFormdataBody performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesUpdateWithFormdataBody(ctx context.Context, id int, body OcrTemplatesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProcessedMailList performs a GET /api/processed_mail/ (the `ProcessedMailList` operationId) request.
-	//
-	// Pass a user object to serializer.
 	ProcessedMailList(ctx context.Context, params *ProcessedMailListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProcessedMailBulkDeleteWithBody performs a POST /api/processed_mail/bulk_delete/ (the `ProcessedMailBulkDelete` operationId) request,
@@ -10355,8 +11012,6 @@ type ClientInterface interface {
 	ProcessedMailBulkDeleteWithFormdataBody(ctx context.Context, body ProcessedMailBulkDeleteFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProcessedMailRetrieve performs a GET /api/processed_mail/{id}/ (the `ProcessedMailRetrieve` operationId) request.
-	//
-	// Pass a user object to serializer.
 	ProcessedMailRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProfileRetrieve performs a GET /api/profile/ (the `ProfileRetrieve` operationId) request.
@@ -10400,10 +11055,10 @@ type ClientInterface interface {
 	// unlike the default DRF endpoint
 	ProfileGenerateAuthTokenCreate(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ProfileSocialAccountProvidersRetrieve performs a GET /api/profile/social_account_providers/ (the `ProfileSocialAccountProvidersRetrieve` operationId) request.
+	// ProfileSocialAccountProvidersList performs a GET /api/profile/social_account_providers/ (the `ProfileSocialAccountProvidersList` operationId) request.
 	//
 	// List of social account providers.
-	ProfileSocialAccountProvidersRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ProfileSocialAccountProvidersList(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProfileTotpDestroy performs a DELETE /api/profile/totp/ (the `ProfileTotpDestroy` operationId) request.
 	//
@@ -10412,7 +11067,7 @@ type ClientInterface interface {
 
 	// ProfileTotpRetrieve performs a GET /api/profile/totp/ (the `ProfileTotpRetrieve` operationId) request.
 	//
-	// Generates a new TOTP secret and returns the URL and SVG.
+	// Generate a new TOTP secret, its otpauth URL and a QR code
 	ProfileTotpRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ProfileTotpCreateWithBody performs a POST /api/profile/totp/ (the `ProfileTotpCreate` operationId) request,
@@ -10427,78 +11082,59 @@ type ClientInterface interface {
 	// Validates a TOTP code and activates the TOTP authenticator.
 	ProfileTotpCreate(ctx context.Context, body ProfileTotpCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ReleaseNotesRetrieve performs a GET /api/release_notes/ (the `ReleaseNotesRetrieve` operationId) request.
+	//
+	// Get release notes from GitHub for releases newer than `since`, up to and including `until` (default: the running version). Without `since`, only the `until` version's notes are returned.
+	ReleaseNotesRetrieve(ctx context.Context, params *ReleaseNotesRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// RemoteVersionRetrieve performs a GET /api/remote_version/ (the `RemoteVersionRetrieve` operationId) request.
 	//
 	// Get the current version of the Paperless-NGX server.
 	RemoteVersionRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsList performs a GET /api/saved_views/ (the `SavedViewsList` operationId) request.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsList(ctx context.Context, params *SavedViewsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsCreateWithBody performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsCreate performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsCreate(ctx context.Context, body SavedViewsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsCreateWithFormdataBody performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsCreateWithFormdataBody(ctx context.Context, body SavedViewsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsDestroy performs a DELETE /api/saved_views/{id}/ (the `SavedViewsDestroy` operationId) request.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsRetrieve performs a GET /api/saved_views/{id}/ (the `SavedViewsRetrieve` operationId) request.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsRetrieve(ctx context.Context, id int, params *SavedViewsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsPartialUpdateWithBody performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsPartialUpdate performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsPartialUpdate(ctx context.Context, id int, body SavedViewsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsPartialUpdateWithFormdataBody performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsPartialUpdateWithFormdataBody(ctx context.Context, id int, body SavedViewsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsUpdateWithBody performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsUpdate performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsUpdate(ctx context.Context, id int, body SavedViewsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SavedViewsUpdateWithFormdataBody performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsUpdateWithFormdataBody(ctx context.Context, id int, body SavedViewsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// SearchRetrieve performs a GET /api/search/ (the `SearchRetrieve` operationId) request.
@@ -10512,36 +11148,24 @@ type ClientInterface interface {
 	SearchAutocompleteList(ctx context.Context, params *SearchAutocompleteListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinkBundlesList performs a GET /api/share_link_bundles/ (the `ShareLinkBundlesList` operationId) request.
-	//
-	// Pass a user object to serializer.
 	ShareLinkBundlesList(ctx context.Context, params *ShareLinkBundlesListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinkBundlesCreateWithBody performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Pass a user object to serializer.
 	ShareLinkBundlesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinkBundlesCreate performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Pass a user object to serializer.
 	ShareLinkBundlesCreate(ctx context.Context, body ShareLinkBundlesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinkBundlesCreateWithFormdataBody performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Pass a user object to serializer.
 	ShareLinkBundlesCreateWithFormdataBody(ctx context.Context, body ShareLinkBundlesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinkBundlesDestroy performs a DELETE /api/share_link_bundles/{id}/ (the `ShareLinkBundlesDestroy` operationId) request.
-	//
-	// Pass a user object to serializer.
 	ShareLinkBundlesDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinkBundlesRetrieve performs a GET /api/share_link_bundles/{id}/ (the `ShareLinkBundlesRetrieve` operationId) request.
-	//
-	// Pass a user object to serializer.
 	ShareLinkBundlesRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinkBundlesRebuildWithBody performs a POST /api/share_link_bundles/{id}/rebuild/ (the `ShareLinkBundlesRebuild` operationId) request,
@@ -10563,36 +11187,24 @@ type ClientInterface interface {
 	ShareLinkBundlesRebuildWithFormdataBody(ctx context.Context, id int, body ShareLinkBundlesRebuildFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinksList performs a GET /api/share_links/ (the `ShareLinksList` operationId) request.
-	//
-	// Pass a user object to serializer.
 	ShareLinksList(ctx context.Context, params *ShareLinksListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinksCreateWithBody performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Pass a user object to serializer.
 	ShareLinksCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinksCreate performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Pass a user object to serializer.
 	ShareLinksCreate(ctx context.Context, body ShareLinksCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinksCreateWithFormdataBody performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Pass a user object to serializer.
 	ShareLinksCreateWithFormdataBody(ctx context.Context, body ShareLinksCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinksDestroy performs a DELETE /api/share_links/{id}/ (the `ShareLinksDestroy` operationId) request.
-	//
-	// Pass a user object to serializer.
 	ShareLinksDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ShareLinksRetrieve performs a GET /api/share_links/{id}/ (the `ShareLinksRetrieve` operationId) request.
-	//
-	// Pass a user object to serializer.
 	ShareLinksRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StatisticsRetrieve performs a GET /api/statistics/ (the `StatisticsRetrieve` operationId) request.
@@ -10606,26 +11218,18 @@ type ClientInterface interface {
 	StatusRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsList performs a GET /api/storage_paths/ (the `StoragePathsList` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsList(ctx context.Context, params *StoragePathsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsCreateWithBody performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsCreate performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsCreate(ctx context.Context, body StoragePathsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsCreateWithFormdataBody performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsCreateWithFormdataBody(ctx context.Context, body StoragePathsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsTestWithBody performs a POST /api/storage_paths/test/ (the `StoragePathsTest` operationId) request,
@@ -10653,113 +11257,75 @@ type ClientInterface interface {
 	StoragePathsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsRetrieve performs a GET /api/storage_paths/{id}/ (the `StoragePathsRetrieve` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsRetrieve(ctx context.Context, id int, params *StoragePathsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsPartialUpdateWithBody performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsPartialUpdate performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsPartialUpdate(ctx context.Context, id int, body StoragePathsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsPartialUpdateWithFormdataBody performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsPartialUpdateWithFormdataBody(ctx context.Context, id int, body StoragePathsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsUpdateWithBody performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsUpdate performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsUpdate(ctx context.Context, id int, body StoragePathsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// StoragePathsUpdateWithFormdataBody performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsUpdateWithFormdataBody(ctx context.Context, id int, body StoragePathsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsList performs a GET /api/tags/ (the `TagsList` operationId) request.
-	//
-	// Build a children map once to avoid per-parent queries in the serializer.
 	TagsList(ctx context.Context, params *TagsListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsCreateWithBody performs a POST /api/tags/ (the `TagsCreate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsCreate performs a POST /api/tags/ (the `TagsCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsCreate(ctx context.Context, body TagsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsCreateWithFormdataBody performs a POST /api/tags/ (the `TagsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsCreateWithFormdataBody(ctx context.Context, body TagsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsDestroy performs a DELETE /api/tags/{id}/ (the `TagsDestroy` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsRetrieve performs a GET /api/tags/{id}/ (the `TagsRetrieve` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsRetrieve(ctx context.Context, id int, params *TagsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsPartialUpdateWithBody performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsPartialUpdate performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsPartialUpdate(ctx context.Context, id int, body TagsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsPartialUpdateWithFormdataBody performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsPartialUpdateWithFormdataBody(ctx context.Context, id int, body TagsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsUpdateWithBody performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsUpdate performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsUpdate(ctx context.Context, id int, body TagsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TagsUpdateWithFormdataBody performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsUpdateWithFormdataBody(ctx context.Context, id int, body TagsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TasksList performs a GET /api/tasks/ (the `TasksList` operationId) request.
@@ -10832,18 +11398,26 @@ type ClientInterface interface {
 	TokenCreateWithFormdataBody(ctx context.Context, body TokenCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TrashList performs a GET /api/trash/ (the `TrashList` operationId) request.
+	//
+	// List the documents in the trash.
 	TrashList(ctx context.Context, params *TrashListParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TrashCreateWithBody performs a POST /api/trash/ (the `TrashCreate` operationId) request,
 	// with any type of body and a specified content type.
+	//
+	// Restore documents from the trash, or delete them permanently
 	TrashCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TrashCreate performs a POST /api/trash/ (the `TrashCreate` operationId) request.
 	// Takes a body of the `application/json` content type.
+	//
+	// Restore documents from the trash, or delete them permanently
 	TrashCreate(ctx context.Context, body TrashCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TrashCreateWithFormdataBody performs a POST /api/trash/ (the `TrashCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type.
+	//
+	// Restore documents from the trash, or delete them permanently
 	TrashCreateWithFormdataBody(ctx context.Context, body TrashCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UiSettingsRetrieve performs a GET /api/ui_settings/ (the `UiSettingsRetrieve` operationId) request.
@@ -11203,8 +11777,6 @@ func (c *Client) ConfigUpdateWithFormdataBody(ctx context.Context, id int, body 
 }
 
 // CorrespondentsList performs a GET /api/correspondents/ (the `CorrespondentsList` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsList(ctx context.Context, params *CorrespondentsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsListRequest(c.Server, params)
 	if err != nil {
@@ -11219,8 +11791,6 @@ func (c *Client) CorrespondentsList(ctx context.Context, params *CorrespondentsL
 
 // CorrespondentsCreateWithBody performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -11235,8 +11805,6 @@ func (c *Client) CorrespondentsCreateWithBody(ctx context.Context, contentType s
 
 // CorrespondentsCreate performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsCreate(ctx context.Context, body CorrespondentsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsCreateRequest(c.Server, body)
 	if err != nil {
@@ -11251,8 +11819,6 @@ func (c *Client) CorrespondentsCreate(ctx context.Context, body CorrespondentsCr
 
 // CorrespondentsCreateWithFormdataBody performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsCreateWithFormdataBody(ctx context.Context, body CorrespondentsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -11266,8 +11832,6 @@ func (c *Client) CorrespondentsCreateWithFormdataBody(ctx context.Context, body 
 }
 
 // CorrespondentsDestroy performs a DELETE /api/correspondents/{id}/ (the `CorrespondentsDestroy` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsDestroyRequest(c.Server, id)
 	if err != nil {
@@ -11281,8 +11845,6 @@ func (c *Client) CorrespondentsDestroy(ctx context.Context, id int, reqEditors .
 }
 
 // CorrespondentsRetrieve performs a GET /api/correspondents/{id}/ (the `CorrespondentsRetrieve` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsRetrieve(ctx context.Context, id int, params *CorrespondentsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsRetrieveRequest(c.Server, id, params)
 	if err != nil {
@@ -11297,8 +11859,6 @@ func (c *Client) CorrespondentsRetrieve(ctx context.Context, id int, params *Cor
 
 // CorrespondentsPartialUpdateWithBody performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsPartialUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -11313,8 +11873,6 @@ func (c *Client) CorrespondentsPartialUpdateWithBody(ctx context.Context, id int
 
 // CorrespondentsPartialUpdate performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsPartialUpdate(ctx context.Context, id int, body CorrespondentsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -11329,8 +11887,6 @@ func (c *Client) CorrespondentsPartialUpdate(ctx context.Context, id int, body C
 
 // CorrespondentsPartialUpdateWithFormdataBody performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsPartialUpdateWithFormdataBody(ctx context.Context, id int, body CorrespondentsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -11345,8 +11901,6 @@ func (c *Client) CorrespondentsPartialUpdateWithFormdataBody(ctx context.Context
 
 // CorrespondentsUpdateWithBody performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -11361,8 +11915,6 @@ func (c *Client) CorrespondentsUpdateWithBody(ctx context.Context, id int, conte
 
 // CorrespondentsUpdate performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsUpdate(ctx context.Context, id int, body CorrespondentsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -11377,8 +11929,6 @@ func (c *Client) CorrespondentsUpdate(ctx context.Context, id int, body Correspo
 
 // CorrespondentsUpdateWithFormdataBody performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CorrespondentsUpdateWithFormdataBody(ctx context.Context, id int, body CorrespondentsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrespondentsUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -11391,11 +11941,9 @@ func (c *Client) CorrespondentsUpdateWithFormdataBody(ctx context.Context, id in
 	return c.Client.Do(req)
 }
 
-// CustomFieldsRetrieve performs a GET /api/custom_fields/ (the `CustomFieldsRetrieve` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
-func (c *Client) CustomFieldsRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCustomFieldsRetrieveRequest(c.Server)
+// CustomFieldsList performs a GET /api/custom_fields/ (the `CustomFieldsList` operationId) request.
+func (c *Client) CustomFieldsList(ctx context.Context, params *CustomFieldsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCustomFieldsListRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -11408,8 +11956,6 @@ func (c *Client) CustomFieldsRetrieve(ctx context.Context, reqEditors ...Request
 
 // CustomFieldsCreateWithBody performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CustomFieldsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCustomFieldsCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -11424,8 +11970,6 @@ func (c *Client) CustomFieldsCreateWithBody(ctx context.Context, contentType str
 
 // CustomFieldsCreate performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CustomFieldsCreate(ctx context.Context, body CustomFieldsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCustomFieldsCreateRequest(c.Server, body)
 	if err != nil {
@@ -11440,8 +11984,6 @@ func (c *Client) CustomFieldsCreate(ctx context.Context, body CustomFieldsCreate
 
 // CustomFieldsCreateWithFormdataBody performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CustomFieldsCreateWithFormdataBody(ctx context.Context, body CustomFieldsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCustomFieldsCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -11455,8 +11997,6 @@ func (c *Client) CustomFieldsCreateWithFormdataBody(ctx context.Context, body Cu
 }
 
 // CustomFieldsDestroy performs a DELETE /api/custom_fields/{id}/ (the `CustomFieldsDestroy` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CustomFieldsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCustomFieldsDestroyRequest(c.Server, id)
 	if err != nil {
@@ -11469,11 +12009,9 @@ func (c *Client) CustomFieldsDestroy(ctx context.Context, id int, reqEditors ...
 	return c.Client.Do(req)
 }
 
-// CustomFieldsRetrieve2 performs a GET /api/custom_fields/{id}/ (the `CustomFieldsRetrieve2` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
-func (c *Client) CustomFieldsRetrieve2(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCustomFieldsRetrieve2Request(c.Server, id)
+// CustomFieldsRetrieve performs a GET /api/custom_fields/{id}/ (the `CustomFieldsRetrieve` operationId) request.
+func (c *Client) CustomFieldsRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCustomFieldsRetrieveRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -11486,8 +12024,6 @@ func (c *Client) CustomFieldsRetrieve2(ctx context.Context, id int, reqEditors .
 
 // CustomFieldsPartialUpdateWithBody performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CustomFieldsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCustomFieldsPartialUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -11502,8 +12038,6 @@ func (c *Client) CustomFieldsPartialUpdateWithBody(ctx context.Context, id int, 
 
 // CustomFieldsPartialUpdate performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CustomFieldsPartialUpdate(ctx context.Context, id int, body CustomFieldsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCustomFieldsPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -11518,8 +12052,6 @@ func (c *Client) CustomFieldsPartialUpdate(ctx context.Context, id int, body Cus
 
 // CustomFieldsPartialUpdateWithFormdataBody performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CustomFieldsPartialUpdateWithFormdataBody(ctx context.Context, id int, body CustomFieldsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCustomFieldsPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -11534,8 +12066,6 @@ func (c *Client) CustomFieldsPartialUpdateWithFormdataBody(ctx context.Context, 
 
 // CustomFieldsUpdateWithBody performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CustomFieldsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCustomFieldsUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -11550,8 +12080,6 @@ func (c *Client) CustomFieldsUpdateWithBody(ctx context.Context, id int, content
 
 // CustomFieldsUpdate performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CustomFieldsUpdate(ctx context.Context, id int, body CustomFieldsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCustomFieldsUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -11566,8 +12094,6 @@ func (c *Client) CustomFieldsUpdate(ctx context.Context, id int, body CustomFiel
 
 // CustomFieldsUpdateWithFormdataBody performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) CustomFieldsUpdateWithFormdataBody(ctx context.Context, id int, body CustomFieldsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCustomFieldsUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -11581,8 +12107,6 @@ func (c *Client) CustomFieldsUpdateWithFormdataBody(ctx context.Context, id int,
 }
 
 // DocumentTypesList performs a GET /api/document_types/ (the `DocumentTypesList` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesList(ctx context.Context, params *DocumentTypesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesListRequest(c.Server, params)
 	if err != nil {
@@ -11597,8 +12121,6 @@ func (c *Client) DocumentTypesList(ctx context.Context, params *DocumentTypesLis
 
 // DocumentTypesCreateWithBody performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -11613,8 +12135,6 @@ func (c *Client) DocumentTypesCreateWithBody(ctx context.Context, contentType st
 
 // DocumentTypesCreate performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesCreate(ctx context.Context, body DocumentTypesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesCreateRequest(c.Server, body)
 	if err != nil {
@@ -11629,8 +12149,6 @@ func (c *Client) DocumentTypesCreate(ctx context.Context, body DocumentTypesCrea
 
 // DocumentTypesCreateWithFormdataBody performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesCreateWithFormdataBody(ctx context.Context, body DocumentTypesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -11644,8 +12162,6 @@ func (c *Client) DocumentTypesCreateWithFormdataBody(ctx context.Context, body D
 }
 
 // DocumentTypesDestroy performs a DELETE /api/document_types/{id}/ (the `DocumentTypesDestroy` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesDestroyRequest(c.Server, id)
 	if err != nil {
@@ -11659,8 +12175,6 @@ func (c *Client) DocumentTypesDestroy(ctx context.Context, id int, reqEditors ..
 }
 
 // DocumentTypesRetrieve performs a GET /api/document_types/{id}/ (the `DocumentTypesRetrieve` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesRetrieve(ctx context.Context, id int, params *DocumentTypesRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesRetrieveRequest(c.Server, id, params)
 	if err != nil {
@@ -11675,8 +12189,6 @@ func (c *Client) DocumentTypesRetrieve(ctx context.Context, id int, params *Docu
 
 // DocumentTypesPartialUpdateWithBody performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesPartialUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -11691,8 +12203,6 @@ func (c *Client) DocumentTypesPartialUpdateWithBody(ctx context.Context, id int,
 
 // DocumentTypesPartialUpdate performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesPartialUpdate(ctx context.Context, id int, body DocumentTypesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -11707,8 +12217,6 @@ func (c *Client) DocumentTypesPartialUpdate(ctx context.Context, id int, body Do
 
 // DocumentTypesPartialUpdateWithFormdataBody performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesPartialUpdateWithFormdataBody(ctx context.Context, id int, body DocumentTypesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -11723,8 +12231,6 @@ func (c *Client) DocumentTypesPartialUpdateWithFormdataBody(ctx context.Context,
 
 // DocumentTypesUpdateWithBody performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -11739,8 +12245,6 @@ func (c *Client) DocumentTypesUpdateWithBody(ctx context.Context, id int, conten
 
 // DocumentTypesUpdate performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesUpdate(ctx context.Context, id int, body DocumentTypesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -11755,8 +12259,6 @@ func (c *Client) DocumentTypesUpdate(ctx context.Context, id int, body DocumentT
 
 // DocumentTypesUpdateWithFormdataBody performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) DocumentTypesUpdateWithFormdataBody(ctx context.Context, id int, body DocumentTypesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentTypesUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -12193,6 +12695,38 @@ func (c *Client) DocumentsRotate(ctx context.Context, body DocumentsRotateJSONRe
 	return c.Client.Do(req)
 }
 
+// DocumentsRunZoneOcrBulkWithBody performs a POST /api/documents/run_zone_ocr/ (the `DocumentsRunZoneOcrBulk` operationId) request,
+// with any type of body and a specified content type.
+//
+// Run OCR template zone extraction on selected documents.
+func (c *Client) DocumentsRunZoneOcrBulkWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDocumentsRunZoneOcrBulkRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DocumentsRunZoneOcrBulk performs a POST /api/documents/run_zone_ocr/ (the `DocumentsRunZoneOcrBulk` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Run OCR template zone extraction on selected documents.
+func (c *Client) DocumentsRunZoneOcrBulk(ctx context.Context, body DocumentsRunZoneOcrBulkJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDocumentsRunZoneOcrBulkRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // DocumentsSelectionDataCreateWithBody performs a POST /api/documents/selection_data/ (the `DocumentsSelectionDataCreate` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -12226,8 +12760,6 @@ func (c *Client) DocumentsSelectionDataCreate(ctx context.Context, body Document
 }
 
 // DocumentsDestroy performs a DELETE /api/documents/{id}/ (the `DocumentsDestroy` operationId) request.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsDestroyRequest(c.Server, id)
 	if err != nil {
@@ -12257,8 +12789,6 @@ func (c *Client) DocumentsRetrieve(ctx context.Context, id int, params *Document
 
 // DocumentsPartialUpdateWithBody performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsPartialUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -12273,8 +12803,6 @@ func (c *Client) DocumentsPartialUpdateWithBody(ctx context.Context, id int, con
 
 // DocumentsPartialUpdate performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsPartialUpdate(ctx context.Context, id int, body DocumentsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -12289,8 +12817,6 @@ func (c *Client) DocumentsPartialUpdate(ctx context.Context, id int, body Docume
 
 // DocumentsPartialUpdateWithFormdataBody performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsPartialUpdateWithFormdataBody(ctx context.Context, id int, body DocumentsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -12305,8 +12831,6 @@ func (c *Client) DocumentsPartialUpdateWithFormdataBody(ctx context.Context, id 
 
 // DocumentsUpdateWithBody performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -12321,8 +12845,6 @@ func (c *Client) DocumentsUpdateWithBody(ctx context.Context, id int, contentTyp
 
 // DocumentsUpdate performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsUpdate(ctx context.Context, id int, body DocumentsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -12337,8 +12859,6 @@ func (c *Client) DocumentsUpdate(ctx context.Context, id int, body DocumentsUpda
 
 // DocumentsUpdateWithFormdataBody performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsUpdateWithFormdataBody(ctx context.Context, id int, body DocumentsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -12556,10 +13076,68 @@ func (c *Client) DocumentsPreviewRetrieve(ctx context.Context, id int, reqEditor
 }
 
 // DocumentsRoot performs a GET /api/documents/{id}/root/ (the `DocumentsRoot` operationId) request.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsRoot(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsRootRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DocumentsRunZoneOcrWithBody performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request,
+// with any type of body and a specified content type.
+//
+// Queue zone-based OCR extraction on this document, with the given
+// template or with every template that matches it. The file version
+// given by the version parameter is run when it is not the root
+// document. Responds with the task id, or skipped when no template
+// applies.
+func (c *Client) DocumentsRunZoneOcrWithBody(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDocumentsRunZoneOcrRequestWithBody(c.Server, id, params, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DocumentsRunZoneOcr performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Queue zone-based OCR extraction on this document, with the given
+// template or with every template that matches it. The file version
+// given by the version parameter is run when it is not the root
+// document. Responds with the task id, or skipped when no template
+// applies.
+func (c *Client) DocumentsRunZoneOcr(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, body DocumentsRunZoneOcrJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDocumentsRunZoneOcrRequest(c.Server, id, params, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DocumentsRunZoneOcrWithFormdataBody performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// Queue zone-based OCR extraction on this document, with the given
+// template or with every template that matches it. The file version
+// given by the version parameter is run when it is not the root
+// document. Responds with the task id, or skipped when no template
+// applies.
+func (c *Client) DocumentsRunZoneOcrWithFormdataBody(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, body DocumentsRunZoneOcrFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDocumentsRunZoneOcrRequestWithFormdataBody(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -12573,7 +13151,7 @@ func (c *Client) DocumentsRoot(ctx context.Context, id int, reqEditors ...Reques
 // DocumentShareLinks performs a GET /api/documents/{id}/share_links/ (the `DocumentShareLinks` operationId) request.
 //
 // View share links for the document.
-func (c *Client) DocumentShareLinks(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) DocumentShareLinks(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentShareLinksRequest(c.Server, id)
 	if err != nil {
 		return nil, err
@@ -12617,8 +13195,6 @@ func (c *Client) DocumentsThumbRetrieve(ctx context.Context, id int, reqEditors 
 
 // DocumentsUpdateVersionWithBody performs a POST /api/documents/{id}/update_version/ (the `DocumentsUpdateVersion` operationId) request,
 // with any type of body and a specified content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsUpdateVersionWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsUpdateVersionRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -12632,8 +13208,6 @@ func (c *Client) DocumentsUpdateVersionWithBody(ctx context.Context, id int, con
 }
 
 // DocumentsDeleteVersion performs a DELETE /api/documents/{id}/versions/{version_id}/ (the `DocumentsDeleteVersion` operationId) request.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsDeleteVersion(ctx context.Context, id int, versionId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsDeleteVersionRequest(c.Server, id, versionId)
 	if err != nil {
@@ -12648,8 +13222,6 @@ func (c *Client) DocumentsDeleteVersion(ctx context.Context, id int, versionId i
 
 // DocumentsUpdateVersionLabelWithBody performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request,
 // with any type of body and a specified content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsUpdateVersionLabelWithBody(ctx context.Context, id int, versionId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsUpdateVersionLabelRequestWithBody(c.Server, id, versionId, contentType, body)
 	if err != nil {
@@ -12664,8 +13236,6 @@ func (c *Client) DocumentsUpdateVersionLabelWithBody(ctx context.Context, id int
 
 // DocumentsUpdateVersionLabel performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsUpdateVersionLabel(ctx context.Context, id int, versionId int, body DocumentsUpdateVersionLabelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsUpdateVersionLabelRequest(c.Server, id, versionId, body)
 	if err != nil {
@@ -12680,8 +13250,6 @@ func (c *Client) DocumentsUpdateVersionLabel(ctx context.Context, id int, versio
 
 // DocumentsUpdateVersionLabelWithFormdataBody performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) DocumentsUpdateVersionLabelWithFormdataBody(ctx context.Context, id int, versionId int, body DocumentsUpdateVersionLabelFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDocumentsUpdateVersionLabelRequestWithFormdataBody(c.Server, id, versionId, body)
 	if err != nil {
@@ -12877,7 +13445,7 @@ func (c *Client) LogsList(ctx context.Context, reqEditors ...RequestEditorFn) (*
 // RetrieveLog performs a GET /api/logs/{id}/ (the `RetrieveLog` operationId) request.
 //
 // Single log view.
-func (c *Client) RetrieveLog(ctx context.Context, id string, params *RetrieveLogParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+func (c *Client) RetrieveLog(ctx context.Context, id RetrieveLogParamsId, params *RetrieveLogParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRetrieveLogRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
@@ -12890,8 +13458,6 @@ func (c *Client) RetrieveLog(ctx context.Context, id string, params *RetrieveLog
 }
 
 // MailAccountsList performs a GET /api/mail_accounts/ (the `MailAccountsList` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsList(ctx context.Context, params *MailAccountsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsListRequest(c.Server, params)
 	if err != nil {
@@ -12906,8 +13472,6 @@ func (c *Client) MailAccountsList(ctx context.Context, params *MailAccountsListP
 
 // MailAccountsCreateWithBody performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -12922,8 +13486,6 @@ func (c *Client) MailAccountsCreateWithBody(ctx context.Context, contentType str
 
 // MailAccountsCreate performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsCreate(ctx context.Context, body MailAccountsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsCreateRequest(c.Server, body)
 	if err != nil {
@@ -12938,8 +13500,6 @@ func (c *Client) MailAccountsCreate(ctx context.Context, body MailAccountsCreate
 
 // MailAccountsCreateWithFormdataBody performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsCreateWithFormdataBody(ctx context.Context, body MailAccountsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -13001,8 +13561,6 @@ func (c *Client) MailAccountTestWithFormdataBody(ctx context.Context, body MailA
 }
 
 // MailAccountsDestroy performs a DELETE /api/mail_accounts/{id}/ (the `MailAccountsDestroy` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsDestroyRequest(c.Server, id)
 	if err != nil {
@@ -13016,8 +13574,6 @@ func (c *Client) MailAccountsDestroy(ctx context.Context, id int, reqEditors ...
 }
 
 // MailAccountsRetrieve performs a GET /api/mail_accounts/{id}/ (the `MailAccountsRetrieve` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsRetrieveRequest(c.Server, id)
 	if err != nil {
@@ -13032,8 +13588,6 @@ func (c *Client) MailAccountsRetrieve(ctx context.Context, id int, reqEditors ..
 
 // MailAccountsPartialUpdateWithBody performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsPartialUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -13048,8 +13602,6 @@ func (c *Client) MailAccountsPartialUpdateWithBody(ctx context.Context, id int, 
 
 // MailAccountsPartialUpdate performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsPartialUpdate(ctx context.Context, id int, body MailAccountsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -13064,8 +13616,6 @@ func (c *Client) MailAccountsPartialUpdate(ctx context.Context, id int, body Mai
 
 // MailAccountsPartialUpdateWithFormdataBody performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsPartialUpdateWithFormdataBody(ctx context.Context, id int, body MailAccountsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -13080,8 +13630,6 @@ func (c *Client) MailAccountsPartialUpdateWithFormdataBody(ctx context.Context, 
 
 // MailAccountsUpdateWithBody performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -13096,8 +13644,6 @@ func (c *Client) MailAccountsUpdateWithBody(ctx context.Context, id int, content
 
 // MailAccountsUpdate performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsUpdate(ctx context.Context, id int, body MailAccountsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -13112,8 +13658,6 @@ func (c *Client) MailAccountsUpdate(ctx context.Context, id int, body MailAccoun
 
 // MailAccountsUpdateWithFormdataBody performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailAccountsUpdateWithFormdataBody(ctx context.Context, id int, body MailAccountsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailAccountsUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -13175,8 +13719,6 @@ func (c *Client) MailAccountProcessWithFormdataBody(ctx context.Context, id int,
 }
 
 // MailRulesList performs a GET /api/mail_rules/ (the `MailRulesList` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesList(ctx context.Context, params *MailRulesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesListRequest(c.Server, params)
 	if err != nil {
@@ -13191,8 +13733,6 @@ func (c *Client) MailRulesList(ctx context.Context, params *MailRulesListParams,
 
 // MailRulesCreateWithBody performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -13207,8 +13747,6 @@ func (c *Client) MailRulesCreateWithBody(ctx context.Context, contentType string
 
 // MailRulesCreate performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesCreate(ctx context.Context, body MailRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesCreateRequest(c.Server, body)
 	if err != nil {
@@ -13223,8 +13761,6 @@ func (c *Client) MailRulesCreate(ctx context.Context, body MailRulesCreateJSONRe
 
 // MailRulesCreateWithFormdataBody performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesCreateWithFormdataBody(ctx context.Context, body MailRulesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -13238,8 +13774,6 @@ func (c *Client) MailRulesCreateWithFormdataBody(ctx context.Context, body MailR
 }
 
 // MailRulesDestroy performs a DELETE /api/mail_rules/{id}/ (the `MailRulesDestroy` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesDestroyRequest(c.Server, id)
 	if err != nil {
@@ -13253,8 +13787,6 @@ func (c *Client) MailRulesDestroy(ctx context.Context, id int, reqEditors ...Req
 }
 
 // MailRulesRetrieve performs a GET /api/mail_rules/{id}/ (the `MailRulesRetrieve` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesRetrieveRequest(c.Server, id)
 	if err != nil {
@@ -13269,8 +13801,6 @@ func (c *Client) MailRulesRetrieve(ctx context.Context, id int, reqEditors ...Re
 
 // MailRulesPartialUpdateWithBody performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesPartialUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -13285,8 +13815,6 @@ func (c *Client) MailRulesPartialUpdateWithBody(ctx context.Context, id int, con
 
 // MailRulesPartialUpdate performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesPartialUpdate(ctx context.Context, id int, body MailRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -13301,8 +13829,6 @@ func (c *Client) MailRulesPartialUpdate(ctx context.Context, id int, body MailRu
 
 // MailRulesPartialUpdateWithFormdataBody performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesPartialUpdateWithFormdataBody(ctx context.Context, id int, body MailRulesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -13317,8 +13843,6 @@ func (c *Client) MailRulesPartialUpdateWithFormdataBody(ctx context.Context, id 
 
 // MailRulesUpdateWithBody performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -13333,8 +13857,6 @@ func (c *Client) MailRulesUpdateWithBody(ctx context.Context, id int, contentTyp
 
 // MailRulesUpdate performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesUpdate(ctx context.Context, id int, body MailRulesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -13349,8 +13871,6 @@ func (c *Client) MailRulesUpdate(ctx context.Context, id int, body MailRulesUpda
 
 // MailRulesUpdateWithFormdataBody performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) MailRulesUpdateWithFormdataBody(ctx context.Context, id int, body MailRulesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewMailRulesUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -13365,9 +13885,262 @@ func (c *Client) MailRulesUpdateWithFormdataBody(ctx context.Context, id int, bo
 
 // OauthCallbackRetrieve performs a GET /api/oauth/callback/ (the `OauthCallbackRetrieve` operationId) request.
 //
-// Callback view for OAuth2 authentication.
-func (c *Client) OauthCallbackRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewOauthCallbackRetrieveRequest(c.Server)
+// Callback view for OAuth2 authentication. Redirects back to the frontend, with the outcome in the query string
+func (c *Client) OauthCallbackRetrieve(ctx context.Context, params *OauthCallbackRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOauthCallbackRetrieveRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesList performs a GET /api/ocr_templates/ (the `OcrTemplatesList` operationId) request.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesList(ctx context.Context, params *OcrTemplatesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesListRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesCreateWithBody performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request,
+// with any type of body and a specified content type.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesCreate performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesCreate(ctx context.Context, body OcrTemplatesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesCreateWithFormdataBody performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesCreateWithFormdataBody(ctx context.Context, body OcrTemplatesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesCreateRequestWithFormdataBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesDocumentPageImageRetrieve performs a GET /api/ocr_templates/document-page-image/{doc_id}/{page}/ (the `OcrTemplatesDocumentPageImageRetrieve` operationId) request.
+//
+// Render a page for the template editor's zone overlay. The page in the URL is
+// 1-based, like a zone's page.
+func (c *Client) OcrTemplatesDocumentPageImageRetrieve(ctx context.Context, docId int, page int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesDocumentPageImageRetrieveRequest(c.Server, docId, page)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesTestZoneCreateWithBody performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Extract an ad-hoc zone without changing the document.
+func (c *Client) OcrTemplatesTestZoneCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesTestZoneCreateRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesTestZoneCreate performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// Extract an ad-hoc zone without changing the document.
+func (c *Client) OcrTemplatesTestZoneCreate(ctx context.Context, body OcrTemplatesTestZoneCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesTestZoneCreateRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesTestZoneCreateWithFormdataBody performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// Extract an ad-hoc zone without changing the document.
+func (c *Client) OcrTemplatesTestZoneCreateWithFormdataBody(ctx context.Context, body OcrTemplatesTestZoneCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesTestZoneCreateRequestWithFormdataBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesDestroy performs a DELETE /api/ocr_templates/{id}/ (the `OcrTemplatesDestroy` operationId) request.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesDestroyRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesRetrieve performs a GET /api/ocr_templates/{id}/ (the `OcrTemplatesRetrieve` operationId) request.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesRetrieveRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesPartialUpdateWithBody performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesPartialUpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesPartialUpdate performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesPartialUpdate(ctx context.Context, id int, body OcrTemplatesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesPartialUpdateRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesPartialUpdateWithFormdataBody performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesPartialUpdateWithFormdataBody(ctx context.Context, id int, body OcrTemplatesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesPartialUpdateRequestWithFormdataBody(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesUpdateWithBody performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesUpdateRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesUpdate performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request.
+// Takes a body of the `application/json` content type.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesUpdate(ctx context.Context, id int, body OcrTemplatesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesUpdateRequest(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// OcrTemplatesUpdateWithFormdataBody performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// CRUD for OCR templates with zone definitions.
+func (c *Client) OcrTemplatesUpdateWithFormdataBody(ctx context.Context, id int, body OcrTemplatesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewOcrTemplatesUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -13379,8 +14152,6 @@ func (c *Client) OauthCallbackRetrieve(ctx context.Context, reqEditors ...Reques
 }
 
 // ProcessedMailList performs a GET /api/processed_mail/ (the `ProcessedMailList` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) ProcessedMailList(ctx context.Context, params *ProcessedMailListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProcessedMailListRequest(c.Server, params)
 	if err != nil {
@@ -13442,8 +14213,6 @@ func (c *Client) ProcessedMailBulkDeleteWithFormdataBody(ctx context.Context, bo
 }
 
 // ProcessedMailRetrieve performs a GET /api/processed_mail/{id}/ (the `ProcessedMailRetrieve` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) ProcessedMailRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProcessedMailRetrieveRequest(c.Server, id)
 	if err != nil {
@@ -13567,11 +14336,11 @@ func (c *Client) ProfileGenerateAuthTokenCreate(ctx context.Context, reqEditors 
 	return c.Client.Do(req)
 }
 
-// ProfileSocialAccountProvidersRetrieve performs a GET /api/profile/social_account_providers/ (the `ProfileSocialAccountProvidersRetrieve` operationId) request.
+// ProfileSocialAccountProvidersList performs a GET /api/profile/social_account_providers/ (the `ProfileSocialAccountProvidersList` operationId) request.
 //
 // List of social account providers.
-func (c *Client) ProfileSocialAccountProvidersRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewProfileSocialAccountProvidersRetrieveRequest(c.Server)
+func (c *Client) ProfileSocialAccountProvidersList(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewProfileSocialAccountProvidersListRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -13599,7 +14368,7 @@ func (c *Client) ProfileTotpDestroy(ctx context.Context, reqEditors ...RequestEd
 
 // ProfileTotpRetrieve performs a GET /api/profile/totp/ (the `ProfileTotpRetrieve` operationId) request.
 //
-// Generates a new TOTP secret and returns the URL and SVG.
+// Generate a new TOTP secret, its otpauth URL and a QR code
 func (c *Client) ProfileTotpRetrieve(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewProfileTotpRetrieveRequest(c.Server)
 	if err != nil {
@@ -13644,6 +14413,21 @@ func (c *Client) ProfileTotpCreate(ctx context.Context, body ProfileTotpCreateJS
 	return c.Client.Do(req)
 }
 
+// ReleaseNotesRetrieve performs a GET /api/release_notes/ (the `ReleaseNotesRetrieve` operationId) request.
+//
+// Get release notes from GitHub for releases newer than `since`, up to and including `until` (default: the running version). Without `since`, only the `until` version's notes are returned.
+func (c *Client) ReleaseNotesRetrieve(ctx context.Context, params *ReleaseNotesRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReleaseNotesRetrieveRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // RemoteVersionRetrieve performs a GET /api/remote_version/ (the `RemoteVersionRetrieve` operationId) request.
 //
 // Get the current version of the Paperless-NGX server.
@@ -13660,8 +14444,6 @@ func (c *Client) RemoteVersionRetrieve(ctx context.Context, reqEditors ...Reques
 }
 
 // SavedViewsList performs a GET /api/saved_views/ (the `SavedViewsList` operationId) request.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsList(ctx context.Context, params *SavedViewsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsListRequest(c.Server, params)
 	if err != nil {
@@ -13676,8 +14458,6 @@ func (c *Client) SavedViewsList(ctx context.Context, params *SavedViewsListParam
 
 // SavedViewsCreateWithBody performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -13692,8 +14472,6 @@ func (c *Client) SavedViewsCreateWithBody(ctx context.Context, contentType strin
 
 // SavedViewsCreate performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsCreate(ctx context.Context, body SavedViewsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsCreateRequest(c.Server, body)
 	if err != nil {
@@ -13708,8 +14486,6 @@ func (c *Client) SavedViewsCreate(ctx context.Context, body SavedViewsCreateJSON
 
 // SavedViewsCreateWithFormdataBody performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsCreateWithFormdataBody(ctx context.Context, body SavedViewsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -13723,8 +14499,6 @@ func (c *Client) SavedViewsCreateWithFormdataBody(ctx context.Context, body Save
 }
 
 // SavedViewsDestroy performs a DELETE /api/saved_views/{id}/ (the `SavedViewsDestroy` operationId) request.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsDestroyRequest(c.Server, id)
 	if err != nil {
@@ -13738,8 +14512,6 @@ func (c *Client) SavedViewsDestroy(ctx context.Context, id int, reqEditors ...Re
 }
 
 // SavedViewsRetrieve performs a GET /api/saved_views/{id}/ (the `SavedViewsRetrieve` operationId) request.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsRetrieve(ctx context.Context, id int, params *SavedViewsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsRetrieveRequest(c.Server, id, params)
 	if err != nil {
@@ -13754,8 +14526,6 @@ func (c *Client) SavedViewsRetrieve(ctx context.Context, id int, params *SavedVi
 
 // SavedViewsPartialUpdateWithBody performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsPartialUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -13770,8 +14540,6 @@ func (c *Client) SavedViewsPartialUpdateWithBody(ctx context.Context, id int, co
 
 // SavedViewsPartialUpdate performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsPartialUpdate(ctx context.Context, id int, body SavedViewsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -13786,8 +14554,6 @@ func (c *Client) SavedViewsPartialUpdate(ctx context.Context, id int, body Saved
 
 // SavedViewsPartialUpdateWithFormdataBody performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsPartialUpdateWithFormdataBody(ctx context.Context, id int, body SavedViewsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -13802,8 +14568,6 @@ func (c *Client) SavedViewsPartialUpdateWithFormdataBody(ctx context.Context, id
 
 // SavedViewsUpdateWithBody performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -13818,8 +14582,6 @@ func (c *Client) SavedViewsUpdateWithBody(ctx context.Context, id int, contentTy
 
 // SavedViewsUpdate performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsUpdate(ctx context.Context, id int, body SavedViewsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -13834,8 +14596,6 @@ func (c *Client) SavedViewsUpdate(ctx context.Context, id int, body SavedViewsUp
 
 // SavedViewsUpdateWithFormdataBody performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *Client) SavedViewsUpdateWithFormdataBody(ctx context.Context, id int, body SavedViewsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewSavedViewsUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -13879,8 +14639,6 @@ func (c *Client) SearchAutocompleteList(ctx context.Context, params *SearchAutoc
 }
 
 // ShareLinkBundlesList performs a GET /api/share_link_bundles/ (the `ShareLinkBundlesList` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinkBundlesList(ctx context.Context, params *ShareLinkBundlesListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinkBundlesListRequest(c.Server, params)
 	if err != nil {
@@ -13895,8 +14653,6 @@ func (c *Client) ShareLinkBundlesList(ctx context.Context, params *ShareLinkBund
 
 // ShareLinkBundlesCreateWithBody performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinkBundlesCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinkBundlesCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -13911,8 +14667,6 @@ func (c *Client) ShareLinkBundlesCreateWithBody(ctx context.Context, contentType
 
 // ShareLinkBundlesCreate performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinkBundlesCreate(ctx context.Context, body ShareLinkBundlesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinkBundlesCreateRequest(c.Server, body)
 	if err != nil {
@@ -13927,8 +14681,6 @@ func (c *Client) ShareLinkBundlesCreate(ctx context.Context, body ShareLinkBundl
 
 // ShareLinkBundlesCreateWithFormdataBody performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinkBundlesCreateWithFormdataBody(ctx context.Context, body ShareLinkBundlesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinkBundlesCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -13942,8 +14694,6 @@ func (c *Client) ShareLinkBundlesCreateWithFormdataBody(ctx context.Context, bod
 }
 
 // ShareLinkBundlesDestroy performs a DELETE /api/share_link_bundles/{id}/ (the `ShareLinkBundlesDestroy` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinkBundlesDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinkBundlesDestroyRequest(c.Server, id)
 	if err != nil {
@@ -13957,8 +14707,6 @@ func (c *Client) ShareLinkBundlesDestroy(ctx context.Context, id int, reqEditors
 }
 
 // ShareLinkBundlesRetrieve performs a GET /api/share_link_bundles/{id}/ (the `ShareLinkBundlesRetrieve` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinkBundlesRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinkBundlesRetrieveRequest(c.Server, id)
 	if err != nil {
@@ -14020,8 +14768,6 @@ func (c *Client) ShareLinkBundlesRebuildWithFormdataBody(ctx context.Context, id
 }
 
 // ShareLinksList performs a GET /api/share_links/ (the `ShareLinksList` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinksList(ctx context.Context, params *ShareLinksListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinksListRequest(c.Server, params)
 	if err != nil {
@@ -14036,8 +14782,6 @@ func (c *Client) ShareLinksList(ctx context.Context, params *ShareLinksListParam
 
 // ShareLinksCreateWithBody performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinksCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinksCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -14052,8 +14796,6 @@ func (c *Client) ShareLinksCreateWithBody(ctx context.Context, contentType strin
 
 // ShareLinksCreate performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinksCreate(ctx context.Context, body ShareLinksCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinksCreateRequest(c.Server, body)
 	if err != nil {
@@ -14068,8 +14810,6 @@ func (c *Client) ShareLinksCreate(ctx context.Context, body ShareLinksCreateJSON
 
 // ShareLinksCreateWithFormdataBody performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinksCreateWithFormdataBody(ctx context.Context, body ShareLinksCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinksCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -14083,8 +14823,6 @@ func (c *Client) ShareLinksCreateWithFormdataBody(ctx context.Context, body Shar
 }
 
 // ShareLinksDestroy performs a DELETE /api/share_links/{id}/ (the `ShareLinksDestroy` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinksDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinksDestroyRequest(c.Server, id)
 	if err != nil {
@@ -14098,8 +14836,6 @@ func (c *Client) ShareLinksDestroy(ctx context.Context, id int, reqEditors ...Re
 }
 
 // ShareLinksRetrieve performs a GET /api/share_links/{id}/ (the `ShareLinksRetrieve` operationId) request.
-//
-// Pass a user object to serializer.
 func (c *Client) ShareLinksRetrieve(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewShareLinksRetrieveRequest(c.Server, id)
 	if err != nil {
@@ -14143,8 +14879,6 @@ func (c *Client) StatusRetrieve(ctx context.Context, reqEditors ...RequestEditor
 }
 
 // StoragePathsList performs a GET /api/storage_paths/ (the `StoragePathsList` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) StoragePathsList(ctx context.Context, params *StoragePathsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStoragePathsListRequest(c.Server, params)
 	if err != nil {
@@ -14159,8 +14893,6 @@ func (c *Client) StoragePathsList(ctx context.Context, params *StoragePathsListP
 
 // StoragePathsCreateWithBody performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) StoragePathsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStoragePathsCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -14175,8 +14907,6 @@ func (c *Client) StoragePathsCreateWithBody(ctx context.Context, contentType str
 
 // StoragePathsCreate performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) StoragePathsCreate(ctx context.Context, body StoragePathsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStoragePathsCreateRequest(c.Server, body)
 	if err != nil {
@@ -14191,8 +14921,6 @@ func (c *Client) StoragePathsCreate(ctx context.Context, body StoragePathsCreate
 
 // StoragePathsCreateWithFormdataBody performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) StoragePathsCreateWithFormdataBody(ctx context.Context, body StoragePathsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStoragePathsCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -14270,8 +14998,6 @@ func (c *Client) StoragePathsDestroy(ctx context.Context, id int, reqEditors ...
 }
 
 // StoragePathsRetrieve performs a GET /api/storage_paths/{id}/ (the `StoragePathsRetrieve` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) StoragePathsRetrieve(ctx context.Context, id int, params *StoragePathsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStoragePathsRetrieveRequest(c.Server, id, params)
 	if err != nil {
@@ -14286,8 +15012,6 @@ func (c *Client) StoragePathsRetrieve(ctx context.Context, id int, params *Stora
 
 // StoragePathsPartialUpdateWithBody performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) StoragePathsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStoragePathsPartialUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -14302,8 +15026,6 @@ func (c *Client) StoragePathsPartialUpdateWithBody(ctx context.Context, id int, 
 
 // StoragePathsPartialUpdate performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) StoragePathsPartialUpdate(ctx context.Context, id int, body StoragePathsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStoragePathsPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -14318,8 +15040,6 @@ func (c *Client) StoragePathsPartialUpdate(ctx context.Context, id int, body Sto
 
 // StoragePathsPartialUpdateWithFormdataBody performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) StoragePathsPartialUpdateWithFormdataBody(ctx context.Context, id int, body StoragePathsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStoragePathsPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -14334,8 +15054,6 @@ func (c *Client) StoragePathsPartialUpdateWithFormdataBody(ctx context.Context, 
 
 // StoragePathsUpdateWithBody performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) StoragePathsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStoragePathsUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -14350,8 +15068,6 @@ func (c *Client) StoragePathsUpdateWithBody(ctx context.Context, id int, content
 
 // StoragePathsUpdate performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) StoragePathsUpdate(ctx context.Context, id int, body StoragePathsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStoragePathsUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -14366,8 +15082,6 @@ func (c *Client) StoragePathsUpdate(ctx context.Context, id int, body StoragePat
 
 // StoragePathsUpdateWithFormdataBody performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) StoragePathsUpdateWithFormdataBody(ctx context.Context, id int, body StoragePathsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStoragePathsUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -14381,8 +15095,6 @@ func (c *Client) StoragePathsUpdateWithFormdataBody(ctx context.Context, id int,
 }
 
 // TagsList performs a GET /api/tags/ (the `TagsList` operationId) request.
-//
-// Build a children map once to avoid per-parent queries in the serializer.
 func (c *Client) TagsList(ctx context.Context, params *TagsListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsListRequest(c.Server, params)
 	if err != nil {
@@ -14397,8 +15109,6 @@ func (c *Client) TagsList(ctx context.Context, params *TagsListParams, reqEditor
 
 // TagsCreateWithBody performs a POST /api/tags/ (the `TagsCreate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) TagsCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -14413,8 +15123,6 @@ func (c *Client) TagsCreateWithBody(ctx context.Context, contentType string, bod
 
 // TagsCreate performs a POST /api/tags/ (the `TagsCreate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) TagsCreate(ctx context.Context, body TagsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsCreateRequest(c.Server, body)
 	if err != nil {
@@ -14429,8 +15137,6 @@ func (c *Client) TagsCreate(ctx context.Context, body TagsCreateJSONRequestBody,
 
 // TagsCreateWithFormdataBody performs a POST /api/tags/ (the `TagsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) TagsCreateWithFormdataBody(ctx context.Context, body TagsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -14444,8 +15150,6 @@ func (c *Client) TagsCreateWithFormdataBody(ctx context.Context, body TagsCreate
 }
 
 // TagsDestroy performs a DELETE /api/tags/{id}/ (the `TagsDestroy` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) TagsDestroy(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsDestroyRequest(c.Server, id)
 	if err != nil {
@@ -14459,8 +15163,6 @@ func (c *Client) TagsDestroy(ctx context.Context, id int, reqEditors ...RequestE
 }
 
 // TagsRetrieve performs a GET /api/tags/{id}/ (the `TagsRetrieve` operationId) request.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) TagsRetrieve(ctx context.Context, id int, params *TagsRetrieveParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsRetrieveRequest(c.Server, id, params)
 	if err != nil {
@@ -14475,8 +15177,6 @@ func (c *Client) TagsRetrieve(ctx context.Context, id int, params *TagsRetrieveP
 
 // TagsPartialUpdateWithBody performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) TagsPartialUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsPartialUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -14491,8 +15191,6 @@ func (c *Client) TagsPartialUpdateWithBody(ctx context.Context, id int, contentT
 
 // TagsPartialUpdate performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) TagsPartialUpdate(ctx context.Context, id int, body TagsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsPartialUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -14507,8 +15205,6 @@ func (c *Client) TagsPartialUpdate(ctx context.Context, id int, body TagsPartial
 
 // TagsPartialUpdateWithFormdataBody performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) TagsPartialUpdateWithFormdataBody(ctx context.Context, id int, body TagsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsPartialUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -14523,8 +15219,6 @@ func (c *Client) TagsPartialUpdateWithFormdataBody(ctx context.Context, id int, 
 
 // TagsUpdateWithBody performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) TagsUpdateWithBody(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsUpdateRequestWithBody(c.Server, id, contentType, body)
 	if err != nil {
@@ -14539,8 +15233,6 @@ func (c *Client) TagsUpdateWithBody(ctx context.Context, id int, contentType str
 
 // TagsUpdate performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request.
 // Takes a body of the `application/json` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) TagsUpdate(ctx context.Context, id int, body TagsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsUpdateRequest(c.Server, id, body)
 	if err != nil {
@@ -14555,8 +15247,6 @@ func (c *Client) TagsUpdate(ctx context.Context, id int, body TagsUpdateJSONRequ
 
 // TagsUpdateWithFormdataBody performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *Client) TagsUpdateWithFormdataBody(ctx context.Context, id int, body TagsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTagsUpdateRequestWithFormdataBody(c.Server, id, body)
 	if err != nil {
@@ -14779,6 +15469,8 @@ func (c *Client) TokenCreateWithFormdataBody(ctx context.Context, body TokenCrea
 }
 
 // TrashList performs a GET /api/trash/ (the `TrashList` operationId) request.
+//
+// List the documents in the trash.
 func (c *Client) TrashList(ctx context.Context, params *TrashListParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTrashListRequest(c.Server, params)
 	if err != nil {
@@ -14793,6 +15485,8 @@ func (c *Client) TrashList(ctx context.Context, params *TrashListParams, reqEdit
 
 // TrashCreateWithBody performs a POST /api/trash/ (the `TrashCreate` operationId) request,
 // with any type of body and a specified content type.
+//
+// Restore documents from the trash, or delete them permanently
 func (c *Client) TrashCreateWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTrashCreateRequestWithBody(c.Server, contentType, body)
 	if err != nil {
@@ -14807,6 +15501,8 @@ func (c *Client) TrashCreateWithBody(ctx context.Context, contentType string, bo
 
 // TrashCreate performs a POST /api/trash/ (the `TrashCreate` operationId) request.
 // Takes a body of the `application/json` content type.
+//
+// Restore documents from the trash, or delete them permanently
 func (c *Client) TrashCreate(ctx context.Context, body TrashCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTrashCreateRequest(c.Server, body)
 	if err != nil {
@@ -14821,6 +15517,8 @@ func (c *Client) TrashCreate(ctx context.Context, body TrashCreateJSONRequestBod
 
 // TrashCreateWithFormdataBody performs a POST /api/trash/ (the `TrashCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type.
+//
+// Restore documents from the trash, or delete them permanently
 func (c *Client) TrashCreateWithFormdataBody(ctx context.Context, body TrashCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTrashCreateRequestWithFormdataBody(c.Server, body)
 	if err != nil {
@@ -16236,8 +16934,8 @@ func NewCorrespondentsUpdateRequestWithBody(server string, id int, contentType s
 	return req, nil
 }
 
-// NewCustomFieldsRetrieveRequest constructs an http.Request for the CustomFieldsRetrieve method
-func NewCustomFieldsRetrieveRequest(server string) (*http.Request, error) {
+// NewCustomFieldsListRequest constructs an http.Request for the CustomFieldsList method
+func NewCustomFieldsListRequest(server string, params *CustomFieldsListParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -16253,6 +16951,129 @@ func NewCustomFieldsRetrieveRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Id != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "id", *params.Id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IdIn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "id__in", *params.IdIn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NameIcontains != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name__icontains", *params.NameIcontains, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NameIendswith != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name__iendswith", *params.NameIendswith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NameIexact != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name__iexact", *params.NameIexact, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.NameIstartswith != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "name__istartswith", *params.NameIstartswith, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Ordering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ordering", *params.Ordering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -16348,8 +17169,8 @@ func NewCustomFieldsDestroyRequest(server string, id int) (*http.Request, error)
 	return req, nil
 }
 
-// NewCustomFieldsRetrieve2Request constructs an http.Request for the CustomFieldsRetrieve2 method
-func NewCustomFieldsRetrieve2Request(server string, id int) (*http.Request, error) {
+// NewCustomFieldsRetrieveRequest constructs an http.Request for the CustomFieldsRetrieve method
+func NewCustomFieldsRetrieveRequest(server string, id int) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -17276,7 +18097,7 @@ func NewDocumentsListRequest(server string, params *DocumentsListParams) (*http.
 
 		if params.CorrespondentIdNone != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "correspondent__id__none", *params.CorrespondentIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "correspondent__id__none", *params.CorrespondentIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -17504,7 +18325,7 @@ func NewDocumentsListRequest(server string, params *DocumentsListParams) (*http.
 
 		if params.CustomFieldsIdAll != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "custom_fields__id__all", *params.CustomFieldsIdAll, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "custom_fields__id__all", *params.CustomFieldsIdAll, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -17516,7 +18337,7 @@ func NewDocumentsListRequest(server string, params *DocumentsListParams) (*http.
 
 		if params.CustomFieldsIdIn != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "custom_fields__id__in", *params.CustomFieldsIdIn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "custom_fields__id__in", *params.CustomFieldsIdIn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -17528,7 +18349,7 @@ func NewDocumentsListRequest(server string, params *DocumentsListParams) (*http.
 
 		if params.CustomFieldsIdNone != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "custom_fields__id__none", *params.CustomFieldsIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "custom_fields__id__none", *params.CustomFieldsIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -17564,7 +18385,7 @@ func NewDocumentsListRequest(server string, params *DocumentsListParams) (*http.
 
 		if params.DocumentTypeIdNone != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "document_type__id__none", *params.DocumentTypeIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "document_type__id__none", *params.DocumentTypeIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -17960,7 +18781,7 @@ func NewDocumentsListRequest(server string, params *DocumentsListParams) (*http.
 
 		if params.OwnerIdNone != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "owner__id__none", *params.OwnerIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "owner__id__none", *params.OwnerIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -18068,7 +18889,7 @@ func NewDocumentsListRequest(server string, params *DocumentsListParams) (*http.
 
 		if params.StoragePathIdNone != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "storage_path__id__none", *params.StoragePathIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "storage_path__id__none", *params.StoragePathIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -18152,7 +18973,7 @@ func NewDocumentsListRequest(server string, params *DocumentsListParams) (*http.
 
 		if params.TagsIdAll != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tags__id__all", *params.TagsIdAll, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "tags__id__all", *params.TagsIdAll, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -18164,7 +18985,7 @@ func NewDocumentsListRequest(server string, params *DocumentsListParams) (*http.
 
 		if params.TagsIdIn != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tags__id__in", *params.TagsIdIn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "tags__id__in", *params.TagsIdIn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -18176,7 +18997,7 @@ func NewDocumentsListRequest(server string, params *DocumentsListParams) (*http.
 
 		if params.TagsIdNone != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "tags__id__none", *params.TagsIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "tags__id__none", *params.TagsIdNone, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -18831,6 +19652,46 @@ func NewDocumentsRotateRequestWithBody(server string, contentType string, body i
 	}
 
 	operationPath := fmt.Sprintf("/api/documents/rotate/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDocumentsRunZoneOcrBulkRequest calls the generic DocumentsRunZoneOcrBulk builder with application/json body
+func NewDocumentsRunZoneOcrBulkRequest(server string, body DocumentsRunZoneOcrBulkJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDocumentsRunZoneOcrBulkRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewDocumentsRunZoneOcrBulkRequestWithBody constructs an http.Request for the DocumentsRunZoneOcrBulk method, with any body, and a specified content type
+func NewDocumentsRunZoneOcrBulkRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/documents/run_zone_ocr/")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -19660,13 +20521,98 @@ func NewDocumentsRootRequest(server string, id int) (*http.Request, error) {
 	return req, nil
 }
 
-// NewDocumentShareLinksRequest constructs an http.Request for the DocumentShareLinks method
-func NewDocumentShareLinksRequest(server string, id string) (*http.Request, error) {
+// NewDocumentsRunZoneOcrRequest calls the generic DocumentsRunZoneOcr builder with application/json body
+func NewDocumentsRunZoneOcrRequest(server string, id int, params *DocumentsRunZoneOcrParams, body DocumentsRunZoneOcrJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewDocumentsRunZoneOcrRequestWithBody(server, id, params, "application/json", bodyReader)
+}
+
+// NewDocumentsRunZoneOcrRequestWithFormdataBody calls the generic DocumentsRunZoneOcr builder with application/x-www-form-urlencoded body
+func NewDocumentsRunZoneOcrRequestWithFormdataBody(server string, id int, params *DocumentsRunZoneOcrParams, body DocumentsRunZoneOcrFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewDocumentsRunZoneOcrRequestWithBody(server, id, params, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewDocumentsRunZoneOcrRequestWithBody constructs an http.Request for the DocumentsRunZoneOcr method, with any body, and a specified content type
+func NewDocumentsRunZoneOcrRequestWithBody(server string, id int, params *DocumentsRunZoneOcrParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
 
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/documents/%s/run-zone-ocr/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Version != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "version", *params.Version, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDocumentShareLinksRequest constructs an http.Request for the DocumentShareLinks method
+func NewDocumentShareLinksRequest(server string, id int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
 	if err != nil {
 		return nil, err
 	}
@@ -20293,7 +21239,7 @@ func NewLogsListRequest(server string) (*http.Request, error) {
 }
 
 // NewRetrieveLogRequest constructs an http.Request for the RetrieveLog method
-func NewRetrieveLogRequest(server string, id string, params *RetrieveLogParams) (*http.Request, error) {
+func NewRetrieveLogRequest(server string, id RetrieveLogParamsId, params *RetrieveLogParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -21065,7 +22011,7 @@ func NewMailRulesUpdateRequestWithBody(server string, id int, contentType string
 }
 
 // NewOauthCallbackRetrieveRequest constructs an http.Request for the OauthCallbackRetrieve method
-func NewOauthCallbackRetrieveRequest(server string) (*http.Request, error) {
+func NewOauthCallbackRetrieveRequest(server string, params *OauthCallbackRetrieveParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -21083,10 +22029,458 @@ func NewOauthCallbackRetrieveRequest(server string) (*http.Request, error) {
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "code", params.Code, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if params.Scope != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "scope", *params.Scope, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			return nil, err
+		} else {
+			for _, qp := range strings.Split(queryFrag, "&") {
+				rawQueryFragments = append(rawQueryFragments, qp)
+			}
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewOcrTemplatesListRequest constructs an http.Request for the OcrTemplatesList method
+func NewOcrTemplatesListRequest(server string, params *OcrTemplatesListParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/ocr_templates/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Ordering != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ordering", *params.Ordering, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Page != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOcrTemplatesCreateRequest calls the generic OcrTemplatesCreate builder with application/json body
+func NewOcrTemplatesCreateRequest(server string, body OcrTemplatesCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOcrTemplatesCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewOcrTemplatesCreateRequestWithFormdataBody calls the generic OcrTemplatesCreate builder with application/x-www-form-urlencoded body
+func NewOcrTemplatesCreateRequestWithFormdataBody(server string, body OcrTemplatesCreateFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewOcrTemplatesCreateRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewOcrTemplatesCreateRequestWithBody constructs an http.Request for the OcrTemplatesCreate method, with any body, and a specified content type
+func NewOcrTemplatesCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/ocr_templates/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOcrTemplatesDocumentPageImageRetrieveRequest constructs an http.Request for the OcrTemplatesDocumentPageImageRetrieve method
+func NewOcrTemplatesDocumentPageImageRetrieveRequest(server string, docId int, page int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "doc_id", docId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "page", page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/ocr_templates/document-page-image/%s/%s/", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOcrTemplatesTestZoneCreateRequest calls the generic OcrTemplatesTestZoneCreate builder with application/json body
+func NewOcrTemplatesTestZoneCreateRequest(server string, body OcrTemplatesTestZoneCreateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOcrTemplatesTestZoneCreateRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewOcrTemplatesTestZoneCreateRequestWithFormdataBody calls the generic OcrTemplatesTestZoneCreate builder with application/x-www-form-urlencoded body
+func NewOcrTemplatesTestZoneCreateRequestWithFormdataBody(server string, body OcrTemplatesTestZoneCreateFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewOcrTemplatesTestZoneCreateRequestWithBody(server, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewOcrTemplatesTestZoneCreateRequestWithBody constructs an http.Request for the OcrTemplatesTestZoneCreate method, with any body, and a specified content type
+func NewOcrTemplatesTestZoneCreateRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/ocr_templates/test-zone/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOcrTemplatesDestroyRequest constructs an http.Request for the OcrTemplatesDestroy method
+func NewOcrTemplatesDestroyRequest(server string, id int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/ocr_templates/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOcrTemplatesRetrieveRequest constructs an http.Request for the OcrTemplatesRetrieve method
+func NewOcrTemplatesRetrieveRequest(server string, id int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/ocr_templates/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewOcrTemplatesPartialUpdateRequest calls the generic OcrTemplatesPartialUpdate builder with application/json body
+func NewOcrTemplatesPartialUpdateRequest(server string, id int, body OcrTemplatesPartialUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOcrTemplatesPartialUpdateRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewOcrTemplatesPartialUpdateRequestWithFormdataBody calls the generic OcrTemplatesPartialUpdate builder with application/x-www-form-urlencoded body
+func NewOcrTemplatesPartialUpdateRequestWithFormdataBody(server string, id int, body OcrTemplatesPartialUpdateFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewOcrTemplatesPartialUpdateRequestWithBody(server, id, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewOcrTemplatesPartialUpdateRequestWithBody constructs an http.Request for the OcrTemplatesPartialUpdate method, with any body, and a specified content type
+func NewOcrTemplatesPartialUpdateRequestWithBody(server string, id int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/ocr_templates/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewOcrTemplatesUpdateRequest calls the generic OcrTemplatesUpdate builder with application/json body
+func NewOcrTemplatesUpdateRequest(server string, id int, body OcrTemplatesUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewOcrTemplatesUpdateRequestWithBody(server, id, "application/json", bodyReader)
+}
+
+// NewOcrTemplatesUpdateRequestWithFormdataBody calls the generic OcrTemplatesUpdate builder with application/x-www-form-urlencoded body
+func NewOcrTemplatesUpdateRequestWithFormdataBody(server string, id int, body OcrTemplatesUpdateFormdataRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	bodyStr, err := runtime.MarshalForm(body, nil)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = strings.NewReader(bodyStr.Encode())
+	return NewOcrTemplatesUpdateRequestWithBody(server, id, "application/x-www-form-urlencoded", bodyReader)
+}
+
+// NewOcrTemplatesUpdateRequestWithBody constructs an http.Request for the OcrTemplatesUpdate method, with any body, and a specified content type
+func NewOcrTemplatesUpdateRequestWithBody(server string, id int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/ocr_templates/%s/", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -21423,8 +22817,8 @@ func NewProfileGenerateAuthTokenCreateRequest(server string) (*http.Request, err
 	return req, nil
 }
 
-// NewProfileSocialAccountProvidersRetrieveRequest constructs an http.Request for the ProfileSocialAccountProvidersRetrieve method
-func NewProfileSocialAccountProvidersRetrieveRequest(server string) (*http.Request, error) {
+// NewProfileSocialAccountProvidersListRequest constructs an http.Request for the ProfileSocialAccountProvidersList method
+func NewProfileSocialAccountProvidersListRequest(server string) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -21540,6 +22934,72 @@ func NewProfileTotpCreateRequestWithBody(server string, contentType string, body
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReleaseNotesRetrieveRequest constructs an http.Request for the ReleaseNotesRetrieve method
+func NewReleaseNotesRetrieveRequest(server string, params *ReleaseNotesRetrieveParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/release_notes/")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Since != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "since", *params.Since, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Until != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "until", *params.Until, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -26072,6 +27532,42 @@ func NewWorkflowsListRequest(server string, params *WorkflowsListParams) (*http.
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
+		if params.Enabled != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "enabled", *params.Enabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Id != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "id", *params.Id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.IdIn != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", false, "id__in", *params.IdIn, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "array", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.Page != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
@@ -26087,6 +27583,18 @@ func NewWorkflowsListRequest(server string, params *WorkflowsListParams) (*http.
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page_size", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TriggerType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "trigger_type", *params.TriggerType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -26450,41 +27958,29 @@ type ClientWithResponsesInterface interface {
 
 	// CorrespondentsListWithResponse performs a GET /api/correspondents/ (the `CorrespondentsList` operationId) request.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	CorrespondentsListWithResponse(ctx context.Context, params *CorrespondentsListParams, reqEditors ...RequestEditorFn) (*CorrespondentsListResponse, error)
 
 	// CorrespondentsCreateWithBodyWithResponse performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	CorrespondentsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CorrespondentsCreateResponse, error)
 
 	// CorrespondentsCreateWithResponse performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsCreateWithResponse(ctx context.Context, body CorrespondentsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsCreateResponse, error)
 
 	// CorrespondentsCreateWithFormdataBodyWithResponse performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsCreateWithFormdataBodyWithResponse(ctx context.Context, body CorrespondentsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsCreateResponse, error)
 
 	// CorrespondentsDestroyWithResponse performs a DELETE /api/correspondents/{id}/ (the `CorrespondentsDestroy` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CorrespondentsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*CorrespondentsDestroyResponse, error)
 
 	// CorrespondentsRetrieveWithResponse performs a GET /api/correspondents/{id}/ (the `CorrespondentsRetrieve` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CorrespondentsRetrieveWithResponse(ctx context.Context, id int, params *CorrespondentsRetrieveParams, reqEditors ...RequestEditorFn) (*CorrespondentsRetrieveResponse, error)
@@ -26492,127 +27988,89 @@ type ClientWithResponsesInterface interface {
 	// CorrespondentsPartialUpdateWithBodyWithResponse performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	CorrespondentsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CorrespondentsPartialUpdateResponse, error)
 
 	// CorrespondentsPartialUpdateWithResponse performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsPartialUpdateWithResponse(ctx context.Context, id int, body CorrespondentsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsPartialUpdateResponse, error)
 
 	// CorrespondentsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body CorrespondentsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsPartialUpdateResponse, error)
 
 	// CorrespondentsUpdateWithBodyWithResponse performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CorrespondentsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CorrespondentsUpdateResponse, error)
 
 	// CorrespondentsUpdateWithResponse performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsUpdateWithResponse(ctx context.Context, id int, body CorrespondentsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsUpdateResponse, error)
 
 	// CorrespondentsUpdateWithFormdataBodyWithResponse performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CorrespondentsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body CorrespondentsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsUpdateResponse, error)
 
-	// CustomFieldsRetrieveWithResponse performs a GET /api/custom_fields/ (the `CustomFieldsRetrieve` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
+	// CustomFieldsListWithResponse performs a GET /api/custom_fields/ (the `CustomFieldsList` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	CustomFieldsRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*CustomFieldsRetrieveResponse, error)
+	CustomFieldsListWithResponse(ctx context.Context, params *CustomFieldsListParams, reqEditors ...RequestEditorFn) (*CustomFieldsListResponse, error)
 
 	// CustomFieldsCreateWithBodyWithResponse performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CustomFieldsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CustomFieldsCreateResponse, error)
 
 	// CustomFieldsCreateWithResponse performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsCreateWithResponse(ctx context.Context, body CustomFieldsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsCreateResponse, error)
 
 	// CustomFieldsCreateWithFormdataBodyWithResponse performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsCreateWithFormdataBodyWithResponse(ctx context.Context, body CustomFieldsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsCreateResponse, error)
 
 	// CustomFieldsDestroyWithResponse performs a DELETE /api/custom_fields/{id}/ (the `CustomFieldsDestroy` operationId) request.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	CustomFieldsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*CustomFieldsDestroyResponse, error)
 
-	// CustomFieldsRetrieve2WithResponse performs a GET /api/custom_fields/{id}/ (the `CustomFieldsRetrieve2` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
+	// CustomFieldsRetrieveWithResponse performs a GET /api/custom_fields/{id}/ (the `CustomFieldsRetrieve` operationId) request.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	CustomFieldsRetrieve2WithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*CustomFieldsRetrieve2Response, error)
+	CustomFieldsRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*CustomFieldsRetrieveResponse, error)
 
 	// CustomFieldsPartialUpdateWithBodyWithResponse performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CustomFieldsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CustomFieldsPartialUpdateResponse, error)
 
 	// CustomFieldsPartialUpdateWithResponse performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsPartialUpdateWithResponse(ctx context.Context, id int, body CustomFieldsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsPartialUpdateResponse, error)
 
 	// CustomFieldsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body CustomFieldsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsPartialUpdateResponse, error)
 
 	// CustomFieldsUpdateWithBodyWithResponse performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	CustomFieldsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CustomFieldsUpdateResponse, error)
 
 	// CustomFieldsUpdateWithResponse performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsUpdateWithResponse(ctx context.Context, id int, body CustomFieldsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsUpdateResponse, error)
 
 	// CustomFieldsUpdateWithFormdataBodyWithResponse performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	CustomFieldsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body CustomFieldsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsUpdateResponse, error)
 
 	// DocumentTypesListWithResponse performs a GET /api/document_types/ (the `DocumentTypesList` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentTypesListWithResponse(ctx context.Context, params *DocumentTypesListParams, reqEditors ...RequestEditorFn) (*DocumentTypesListResponse, error)
@@ -26620,33 +28078,23 @@ type ClientWithResponsesInterface interface {
 	// DocumentTypesCreateWithBodyWithResponse performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentTypesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentTypesCreateResponse, error)
 
 	// DocumentTypesCreateWithResponse performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesCreateWithResponse(ctx context.Context, body DocumentTypesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesCreateResponse, error)
 
 	// DocumentTypesCreateWithFormdataBodyWithResponse performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesCreateWithFormdataBodyWithResponse(ctx context.Context, body DocumentTypesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesCreateResponse, error)
 
 	// DocumentTypesDestroyWithResponse performs a DELETE /api/document_types/{id}/ (the `DocumentTypesDestroy` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentTypesDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*DocumentTypesDestroyResponse, error)
 
 	// DocumentTypesRetrieveWithResponse performs a GET /api/document_types/{id}/ (the `DocumentTypesRetrieve` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentTypesRetrieveWithResponse(ctx context.Context, id int, params *DocumentTypesRetrieveParams, reqEditors ...RequestEditorFn) (*DocumentTypesRetrieveResponse, error)
@@ -26654,41 +28102,29 @@ type ClientWithResponsesInterface interface {
 	// DocumentTypesPartialUpdateWithBodyWithResponse performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentTypesPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentTypesPartialUpdateResponse, error)
 
 	// DocumentTypesPartialUpdateWithResponse performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesPartialUpdateWithResponse(ctx context.Context, id int, body DocumentTypesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesPartialUpdateResponse, error)
 
 	// DocumentTypesPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body DocumentTypesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesPartialUpdateResponse, error)
 
 	// DocumentTypesUpdateWithBodyWithResponse performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentTypesUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentTypesUpdateResponse, error)
 
 	// DocumentTypesUpdateWithResponse performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesUpdateWithResponse(ctx context.Context, id int, body DocumentTypesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesUpdateResponse, error)
 
 	// DocumentTypesUpdateWithFormdataBodyWithResponse performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	DocumentTypesUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body DocumentTypesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesUpdateResponse, error)
 
 	// DocumentsListWithResponse performs a GET /api/documents/ (the `DocumentsList` operationId) request.
@@ -26873,6 +28309,20 @@ type ClientWithResponsesInterface interface {
 	// Rotate one or more documents.
 	DocumentsRotateWithResponse(ctx context.Context, body DocumentsRotateJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentsRotateResponse, error)
 
+	// DocumentsRunZoneOcrBulkWithBodyWithResponse performs a POST /api/documents/run_zone_ocr/ (the `DocumentsRunZoneOcrBulk` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Run OCR template zone extraction on selected documents.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DocumentsRunZoneOcrBulkWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsRunZoneOcrBulkResponse, error)
+
+	// DocumentsRunZoneOcrBulkWithResponse performs a POST /api/documents/run_zone_ocr/ (the `DocumentsRunZoneOcrBulk` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Run OCR template zone extraction on selected documents.
+	DocumentsRunZoneOcrBulkWithResponse(ctx context.Context, body DocumentsRunZoneOcrBulkJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentsRunZoneOcrBulkResponse, error)
+
 	// DocumentsSelectionDataCreateWithBodyWithResponse performs a POST /api/documents/selection_data/ (the `DocumentsSelectionDataCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
@@ -26889,8 +28339,6 @@ type ClientWithResponsesInterface interface {
 
 	// DocumentsDestroyWithResponse performs a DELETE /api/documents/{id}/ (the `DocumentsDestroy` operationId) request.
 	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*DocumentsDestroyResponse, error)
 
@@ -26904,41 +28352,29 @@ type ClientWithResponsesInterface interface {
 	// DocumentsPartialUpdateWithBodyWithResponse performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsPartialUpdateResponse, error)
 
 	// DocumentsPartialUpdateWithResponse performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsPartialUpdateWithResponse(ctx context.Context, id int, body DocumentsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentsPartialUpdateResponse, error)
 
 	// DocumentsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body DocumentsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentsPartialUpdateResponse, error)
 
 	// DocumentsUpdateWithBodyWithResponse performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsUpdateResponse, error)
 
 	// DocumentsUpdateWithResponse performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsUpdateWithResponse(ctx context.Context, id int, body DocumentsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentsUpdateResponse, error)
 
 	// DocumentsUpdateWithFormdataBodyWithResponse performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body DocumentsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentsUpdateResponse, error)
 
 	// DocumentsAiSuggestionsRetrieveWithResponse performs a GET /api/documents/{id}/ai_suggestions/ (the `DocumentsAiSuggestionsRetrieve` operationId) request.
@@ -27038,17 +28474,47 @@ type ClientWithResponsesInterface interface {
 
 	// DocumentsRootWithResponse performs a GET /api/documents/{id}/root/ (the `DocumentsRoot` operationId) request.
 	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentsRootWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*DocumentsRootResponse, error)
+
+	// DocumentsRunZoneOcrWithBodyWithResponse performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Queue zone-based OCR extraction on this document, with the given
+	// template or with every template that matches it. The file version
+	// given by the version parameter is run when it is not the root
+	// document. Responds with the task id, or skipped when no template
+	// applies.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	DocumentsRunZoneOcrWithBodyWithResponse(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsRunZoneOcrResponse, error)
+
+	// DocumentsRunZoneOcrWithResponse performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Queue zone-based OCR extraction on this document, with the given
+	// template or with every template that matches it. The file version
+	// given by the version parameter is run when it is not the root
+	// document. Responds with the task id, or skipped when no template
+	// applies.
+	DocumentsRunZoneOcrWithResponse(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, body DocumentsRunZoneOcrJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentsRunZoneOcrResponse, error)
+
+	// DocumentsRunZoneOcrWithFormdataBodyWithResponse performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Queue zone-based OCR extraction on this document, with the given
+	// template or with every template that matches it. The file version
+	// given by the version parameter is run when it is not the root
+	// document. Responds with the task id, or skipped when no template
+	// applies.
+	DocumentsRunZoneOcrWithFormdataBodyWithResponse(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, body DocumentsRunZoneOcrFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentsRunZoneOcrResponse, error)
 
 	// DocumentShareLinksWithResponse performs a GET /api/documents/{id}/share_links/ (the `DocumentShareLinks` operationId) request.
 	//
 	// View share links for the document.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	DocumentShareLinksWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DocumentShareLinksResponse, error)
+	DocumentShareLinksWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*DocumentShareLinksResponse, error)
 
 	// DocumentsSuggestionsRetrieveWithResponse performs a GET /api/documents/{id}/suggestions/ (the `DocumentsSuggestionsRetrieve` operationId) request.
 	//
@@ -27067,14 +28533,10 @@ type ClientWithResponsesInterface interface {
 	// DocumentsUpdateVersionWithBodyWithResponse performs a POST /api/documents/{id}/update_version/ (the `DocumentsUpdateVersion` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentsUpdateVersionWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsUpdateVersionResponse, error)
 
 	// DocumentsDeleteVersionWithResponse performs a DELETE /api/documents/{id}/versions/{version_id}/ (the `DocumentsDeleteVersion` operationId) request.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentsDeleteVersionWithResponse(ctx context.Context, id int, versionId int, reqEditors ...RequestEditorFn) (*DocumentsDeleteVersionResponse, error)
@@ -27082,21 +28544,15 @@ type ClientWithResponsesInterface interface {
 	// DocumentsUpdateVersionLabelWithBodyWithResponse performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	DocumentsUpdateVersionLabelWithBodyWithResponse(ctx context.Context, id int, versionId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsUpdateVersionLabelResponse, error)
 
 	// DocumentsUpdateVersionLabelWithResponse performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsUpdateVersionLabelWithResponse(ctx context.Context, id int, versionId int, body DocumentsUpdateVersionLabelJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentsUpdateVersionLabelResponse, error)
 
 	// DocumentsUpdateVersionLabelWithFormdataBodyWithResponse performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	DocumentsUpdateVersionLabelWithFormdataBodyWithResponse(ctx context.Context, id int, versionId int, body DocumentsUpdateVersionLabelFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentsUpdateVersionLabelResponse, error)
 
 	// GroupsListWithResponse performs a GET /api/groups/ (the `GroupsList` operationId) request.
@@ -27168,11 +28624,9 @@ type ClientWithResponsesInterface interface {
 	// Single log view.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	RetrieveLogWithResponse(ctx context.Context, id string, params *RetrieveLogParams, reqEditors ...RequestEditorFn) (*RetrieveLogResponse, error)
+	RetrieveLogWithResponse(ctx context.Context, id RetrieveLogParamsId, params *RetrieveLogParams, reqEditors ...RequestEditorFn) (*RetrieveLogResponse, error)
 
 	// MailAccountsListWithResponse performs a GET /api/mail_accounts/ (the `MailAccountsList` operationId) request.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	MailAccountsListWithResponse(ctx context.Context, params *MailAccountsListParams, reqEditors ...RequestEditorFn) (*MailAccountsListResponse, error)
@@ -27180,21 +28634,15 @@ type ClientWithResponsesInterface interface {
 	// MailAccountsCreateWithBodyWithResponse performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Pass a user object to serializer.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	MailAccountsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailAccountsCreateResponse, error)
 
 	// MailAccountsCreateWithResponse performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailAccountsCreateWithResponse(ctx context.Context, body MailAccountsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsCreateResponse, error)
 
 	// MailAccountsCreateWithFormdataBodyWithResponse performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailAccountsCreateWithFormdataBodyWithResponse(ctx context.Context, body MailAccountsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsCreateResponse, error)
 
 	// MailAccountTestWithBodyWithResponse performs a POST /api/mail_accounts/test/ (the `MailAccountTest` operationId) request,
@@ -27219,14 +28667,10 @@ type ClientWithResponsesInterface interface {
 
 	// MailAccountsDestroyWithResponse performs a DELETE /api/mail_accounts/{id}/ (the `MailAccountsDestroy` operationId) request.
 	//
-	// Pass a user object to serializer.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	MailAccountsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*MailAccountsDestroyResponse, error)
 
 	// MailAccountsRetrieveWithResponse performs a GET /api/mail_accounts/{id}/ (the `MailAccountsRetrieve` operationId) request.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	MailAccountsRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*MailAccountsRetrieveResponse, error)
@@ -27234,41 +28678,29 @@ type ClientWithResponsesInterface interface {
 	// MailAccountsPartialUpdateWithBodyWithResponse performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Pass a user object to serializer.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	MailAccountsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailAccountsPartialUpdateResponse, error)
 
 	// MailAccountsPartialUpdateWithResponse performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailAccountsPartialUpdateWithResponse(ctx context.Context, id int, body MailAccountsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsPartialUpdateResponse, error)
 
 	// MailAccountsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailAccountsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body MailAccountsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsPartialUpdateResponse, error)
 
 	// MailAccountsUpdateWithBodyWithResponse performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	MailAccountsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailAccountsUpdateResponse, error)
 
 	// MailAccountsUpdateWithResponse performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailAccountsUpdateWithResponse(ctx context.Context, id int, body MailAccountsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsUpdateResponse, error)
 
 	// MailAccountsUpdateWithFormdataBodyWithResponse performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailAccountsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body MailAccountsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsUpdateResponse, error)
 
 	// MailAccountProcessWithBodyWithResponse performs a POST /api/mail_accounts/{id}/process/ (the `MailAccountProcess` operationId) request,
@@ -27293,41 +28725,29 @@ type ClientWithResponsesInterface interface {
 
 	// MailRulesListWithResponse performs a GET /api/mail_rules/ (the `MailRulesList` operationId) request.
 	//
-	// Pass a user object to serializer.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	MailRulesListWithResponse(ctx context.Context, params *MailRulesListParams, reqEditors ...RequestEditorFn) (*MailRulesListResponse, error)
 
 	// MailRulesCreateWithBodyWithResponse performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Pass a user object to serializer.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	MailRulesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailRulesCreateResponse, error)
 
 	// MailRulesCreateWithResponse performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailRulesCreateWithResponse(ctx context.Context, body MailRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailRulesCreateResponse, error)
 
 	// MailRulesCreateWithFormdataBodyWithResponse performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailRulesCreateWithFormdataBodyWithResponse(ctx context.Context, body MailRulesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailRulesCreateResponse, error)
 
 	// MailRulesDestroyWithResponse performs a DELETE /api/mail_rules/{id}/ (the `MailRulesDestroy` operationId) request.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	MailRulesDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*MailRulesDestroyResponse, error)
 
 	// MailRulesRetrieveWithResponse performs a GET /api/mail_rules/{id}/ (the `MailRulesRetrieve` operationId) request.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	MailRulesRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*MailRulesRetrieveResponse, error)
@@ -27335,53 +28755,148 @@ type ClientWithResponsesInterface interface {
 	// MailRulesPartialUpdateWithBodyWithResponse performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Pass a user object to serializer.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	MailRulesPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailRulesPartialUpdateResponse, error)
 
 	// MailRulesPartialUpdateWithResponse performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailRulesPartialUpdateWithResponse(ctx context.Context, id int, body MailRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailRulesPartialUpdateResponse, error)
 
 	// MailRulesPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailRulesPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body MailRulesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailRulesPartialUpdateResponse, error)
 
 	// MailRulesUpdateWithBodyWithResponse performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	MailRulesUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailRulesUpdateResponse, error)
 
 	// MailRulesUpdateWithResponse performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailRulesUpdateWithResponse(ctx context.Context, id int, body MailRulesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailRulesUpdateResponse, error)
 
 	// MailRulesUpdateWithFormdataBodyWithResponse performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	MailRulesUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body MailRulesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailRulesUpdateResponse, error)
 
 	// OauthCallbackRetrieveWithResponse performs a GET /api/oauth/callback/ (the `OauthCallbackRetrieve` operationId) request.
 	//
-	// Callback view for OAuth2 authentication.
+	// Callback view for OAuth2 authentication. Redirects back to the frontend, with the outcome in the query string
 	//
 	// Returns a wrapper object for the known response body format(s).
-	OauthCallbackRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*OauthCallbackRetrieveResponse, error)
+	OauthCallbackRetrieveWithResponse(ctx context.Context, params *OauthCallbackRetrieveParams, reqEditors ...RequestEditorFn) (*OauthCallbackRetrieveResponse, error)
+
+	// OcrTemplatesListWithResponse performs a GET /api/ocr_templates/ (the `OcrTemplatesList` operationId) request.
+	//
+	// CRUD for OCR templates with zone definitions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	OcrTemplatesListWithResponse(ctx context.Context, params *OcrTemplatesListParams, reqEditors ...RequestEditorFn) (*OcrTemplatesListResponse, error)
+
+	// OcrTemplatesCreateWithBodyWithResponse performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	OcrTemplatesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OcrTemplatesCreateResponse, error)
+
+	// OcrTemplatesCreateWithResponse performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesCreateWithResponse(ctx context.Context, body OcrTemplatesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesCreateResponse, error)
+
+	// OcrTemplatesCreateWithFormdataBodyWithResponse performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesCreateWithFormdataBodyWithResponse(ctx context.Context, body OcrTemplatesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesCreateResponse, error)
+
+	// OcrTemplatesDocumentPageImageRetrieveWithResponse performs a GET /api/ocr_templates/document-page-image/{doc_id}/{page}/ (the `OcrTemplatesDocumentPageImageRetrieve` operationId) request.
+	//
+	// Render a page for the template editor's zone overlay. The page in the URL is
+	// 1-based, like a zone's page.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	OcrTemplatesDocumentPageImageRetrieveWithResponse(ctx context.Context, docId int, page int, reqEditors ...RequestEditorFn) (*OcrTemplatesDocumentPageImageRetrieveResponse, error)
+
+	// OcrTemplatesTestZoneCreateWithBodyWithResponse performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// Extract an ad-hoc zone without changing the document.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	OcrTemplatesTestZoneCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OcrTemplatesTestZoneCreateResponse, error)
+
+	// OcrTemplatesTestZoneCreateWithResponse performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Extract an ad-hoc zone without changing the document.
+	OcrTemplatesTestZoneCreateWithResponse(ctx context.Context, body OcrTemplatesTestZoneCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesTestZoneCreateResponse, error)
+
+	// OcrTemplatesTestZoneCreateWithFormdataBodyWithResponse performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Extract an ad-hoc zone without changing the document.
+	OcrTemplatesTestZoneCreateWithFormdataBodyWithResponse(ctx context.Context, body OcrTemplatesTestZoneCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesTestZoneCreateResponse, error)
+
+	// OcrTemplatesDestroyWithResponse performs a DELETE /api/ocr_templates/{id}/ (the `OcrTemplatesDestroy` operationId) request.
+	//
+	// CRUD for OCR templates with zone definitions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	OcrTemplatesDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*OcrTemplatesDestroyResponse, error)
+
+	// OcrTemplatesRetrieveWithResponse performs a GET /api/ocr_templates/{id}/ (the `OcrTemplatesRetrieve` operationId) request.
+	//
+	// CRUD for OCR templates with zone definitions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	OcrTemplatesRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*OcrTemplatesRetrieveResponse, error)
+
+	// OcrTemplatesPartialUpdateWithBodyWithResponse performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	OcrTemplatesPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OcrTemplatesPartialUpdateResponse, error)
+
+	// OcrTemplatesPartialUpdateWithResponse performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesPartialUpdateWithResponse(ctx context.Context, id int, body OcrTemplatesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesPartialUpdateResponse, error)
+
+	// OcrTemplatesPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body OcrTemplatesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesPartialUpdateResponse, error)
+
+	// OcrTemplatesUpdateWithBodyWithResponse performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request,
+	// with any type of body and a specified content type.
+	//
+	// CRUD for OCR templates with zone definitions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	OcrTemplatesUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OcrTemplatesUpdateResponse, error)
+
+	// OcrTemplatesUpdateWithResponse performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request.
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesUpdateWithResponse(ctx context.Context, id int, body OcrTemplatesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesUpdateResponse, error)
+
+	// OcrTemplatesUpdateWithFormdataBodyWithResponse performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request.
+	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// CRUD for OCR templates with zone definitions.
+	OcrTemplatesUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body OcrTemplatesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesUpdateResponse, error)
 
 	// ProcessedMailListWithResponse performs a GET /api/processed_mail/ (the `ProcessedMailList` operationId) request.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProcessedMailListWithResponse(ctx context.Context, params *ProcessedMailListParams, reqEditors ...RequestEditorFn) (*ProcessedMailListResponse, error)
@@ -27407,8 +28922,6 @@ type ClientWithResponsesInterface interface {
 	ProcessedMailBulkDeleteWithFormdataBodyWithResponse(ctx context.Context, body ProcessedMailBulkDeleteFormdataRequestBody, reqEditors ...RequestEditorFn) (*ProcessedMailBulkDeleteResponse, error)
 
 	// ProcessedMailRetrieveWithResponse performs a GET /api/processed_mail/{id}/ (the `ProcessedMailRetrieve` operationId) request.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProcessedMailRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ProcessedMailRetrieveResponse, error)
@@ -27462,12 +28975,12 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	ProfileGenerateAuthTokenCreateWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProfileGenerateAuthTokenCreateResponse, error)
 
-	// ProfileSocialAccountProvidersRetrieveWithResponse performs a GET /api/profile/social_account_providers/ (the `ProfileSocialAccountProvidersRetrieve` operationId) request.
+	// ProfileSocialAccountProvidersListWithResponse performs a GET /api/profile/social_account_providers/ (the `ProfileSocialAccountProvidersList` operationId) request.
 	//
 	// List of social account providers.
 	//
 	// Returns a wrapper object for the known response body format(s).
-	ProfileSocialAccountProvidersRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProfileSocialAccountProvidersRetrieveResponse, error)
+	ProfileSocialAccountProvidersListWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProfileSocialAccountProvidersListResponse, error)
 
 	// ProfileTotpDestroyWithResponse performs a DELETE /api/profile/totp/ (the `ProfileTotpDestroy` operationId) request.
 	//
@@ -27478,7 +28991,7 @@ type ClientWithResponsesInterface interface {
 
 	// ProfileTotpRetrieveWithResponse performs a GET /api/profile/totp/ (the `ProfileTotpRetrieve` operationId) request.
 	//
-	// Generates a new TOTP secret and returns the URL and SVG.
+	// Generate a new TOTP secret, its otpauth URL and a QR code
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ProfileTotpRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProfileTotpRetrieveResponse, error)
@@ -27497,6 +29010,13 @@ type ClientWithResponsesInterface interface {
 	// Validates a TOTP code and activates the TOTP authenticator.
 	ProfileTotpCreateWithResponse(ctx context.Context, body ProfileTotpCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ProfileTotpCreateResponse, error)
 
+	// ReleaseNotesRetrieveWithResponse performs a GET /api/release_notes/ (the `ReleaseNotesRetrieve` operationId) request.
+	//
+	// Get release notes from GitHub for releases newer than `since`, up to and including `until` (default: the running version). Without `since`, only the `until` version's notes are returned.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	ReleaseNotesRetrieveWithResponse(ctx context.Context, params *ReleaseNotesRetrieveParams, reqEditors ...RequestEditorFn) (*ReleaseNotesRetrieveResponse, error)
+
 	// RemoteVersionRetrieveWithResponse performs a GET /api/remote_version/ (the `RemoteVersionRetrieve` operationId) request.
 	//
 	// Get the current version of the Paperless-NGX server.
@@ -27506,41 +29026,29 @@ type ClientWithResponsesInterface interface {
 
 	// SavedViewsListWithResponse performs a GET /api/saved_views/ (the `SavedViewsList` operationId) request.
 	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	SavedViewsListWithResponse(ctx context.Context, params *SavedViewsListParams, reqEditors ...RequestEditorFn) (*SavedViewsListResponse, error)
 
 	// SavedViewsCreateWithBodyWithResponse performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	SavedViewsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SavedViewsCreateResponse, error)
 
 	// SavedViewsCreateWithResponse performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsCreateWithResponse(ctx context.Context, body SavedViewsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsCreateResponse, error)
 
 	// SavedViewsCreateWithFormdataBodyWithResponse performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsCreateWithFormdataBodyWithResponse(ctx context.Context, body SavedViewsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsCreateResponse, error)
 
 	// SavedViewsDestroyWithResponse performs a DELETE /api/saved_views/{id}/ (the `SavedViewsDestroy` operationId) request.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	SavedViewsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*SavedViewsDestroyResponse, error)
 
 	// SavedViewsRetrieveWithResponse performs a GET /api/saved_views/{id}/ (the `SavedViewsRetrieve` operationId) request.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	SavedViewsRetrieveWithResponse(ctx context.Context, id int, params *SavedViewsRetrieveParams, reqEditors ...RequestEditorFn) (*SavedViewsRetrieveResponse, error)
@@ -27548,41 +29056,29 @@ type ClientWithResponsesInterface interface {
 	// SavedViewsPartialUpdateWithBodyWithResponse performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	SavedViewsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SavedViewsPartialUpdateResponse, error)
 
 	// SavedViewsPartialUpdateWithResponse performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsPartialUpdateWithResponse(ctx context.Context, id int, body SavedViewsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsPartialUpdateResponse, error)
 
 	// SavedViewsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body SavedViewsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsPartialUpdateResponse, error)
 
 	// SavedViewsUpdateWithBodyWithResponse performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	SavedViewsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SavedViewsUpdateResponse, error)
 
 	// SavedViewsUpdateWithResponse performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsUpdateWithResponse(ctx context.Context, id int, body SavedViewsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsUpdateResponse, error)
 
 	// SavedViewsUpdateWithFormdataBodyWithResponse performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 	SavedViewsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body SavedViewsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsUpdateResponse, error)
 
 	// SearchRetrieveWithResponse performs a GET /api/search/ (the `SearchRetrieve` operationId) request.
@@ -27601,41 +29097,29 @@ type ClientWithResponsesInterface interface {
 
 	// ShareLinkBundlesListWithResponse performs a GET /api/share_link_bundles/ (the `ShareLinkBundlesList` operationId) request.
 	//
-	// Pass a user object to serializer.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	ShareLinkBundlesListWithResponse(ctx context.Context, params *ShareLinkBundlesListParams, reqEditors ...RequestEditorFn) (*ShareLinkBundlesListResponse, error)
 
 	// ShareLinkBundlesCreateWithBodyWithResponse performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Pass a user object to serializer.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	ShareLinkBundlesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ShareLinkBundlesCreateResponse, error)
 
 	// ShareLinkBundlesCreateWithResponse performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	ShareLinkBundlesCreateWithResponse(ctx context.Context, body ShareLinkBundlesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ShareLinkBundlesCreateResponse, error)
 
 	// ShareLinkBundlesCreateWithFormdataBodyWithResponse performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	ShareLinkBundlesCreateWithFormdataBodyWithResponse(ctx context.Context, body ShareLinkBundlesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ShareLinkBundlesCreateResponse, error)
 
 	// ShareLinkBundlesDestroyWithResponse performs a DELETE /api/share_link_bundles/{id}/ (the `ShareLinkBundlesDestroy` operationId) request.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ShareLinkBundlesDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ShareLinkBundlesDestroyResponse, error)
 
 	// ShareLinkBundlesRetrieveWithResponse performs a GET /api/share_link_bundles/{id}/ (the `ShareLinkBundlesRetrieve` operationId) request.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ShareLinkBundlesRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ShareLinkBundlesRetrieveResponse, error)
@@ -27662,41 +29146,29 @@ type ClientWithResponsesInterface interface {
 
 	// ShareLinksListWithResponse performs a GET /api/share_links/ (the `ShareLinksList` operationId) request.
 	//
-	// Pass a user object to serializer.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	ShareLinksListWithResponse(ctx context.Context, params *ShareLinksListParams, reqEditors ...RequestEditorFn) (*ShareLinksListResponse, error)
 
 	// ShareLinksCreateWithBodyWithResponse performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Pass a user object to serializer.
-	//
 	// Returns a wrapper object for the known response body format(s).
 	ShareLinksCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ShareLinksCreateResponse, error)
 
 	// ShareLinksCreateWithResponse performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	ShareLinksCreateWithResponse(ctx context.Context, body ShareLinksCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ShareLinksCreateResponse, error)
 
 	// ShareLinksCreateWithFormdataBodyWithResponse performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Pass a user object to serializer.
 	ShareLinksCreateWithFormdataBodyWithResponse(ctx context.Context, body ShareLinksCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ShareLinksCreateResponse, error)
 
 	// ShareLinksDestroyWithResponse performs a DELETE /api/share_links/{id}/ (the `ShareLinksDestroy` operationId) request.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ShareLinksDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ShareLinksDestroyResponse, error)
 
 	// ShareLinksRetrieveWithResponse performs a GET /api/share_links/{id}/ (the `ShareLinksRetrieve` operationId) request.
-	//
-	// Pass a user object to serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	ShareLinksRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ShareLinksRetrieveResponse, error)
@@ -27717,29 +29189,21 @@ type ClientWithResponsesInterface interface {
 
 	// StoragePathsListWithResponse performs a GET /api/storage_paths/ (the `StoragePathsList` operationId) request.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	StoragePathsListWithResponse(ctx context.Context, params *StoragePathsListParams, reqEditors ...RequestEditorFn) (*StoragePathsListResponse, error)
 
 	// StoragePathsCreateWithBodyWithResponse performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	StoragePathsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StoragePathsCreateResponse, error)
 
 	// StoragePathsCreateWithResponse performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsCreateWithResponse(ctx context.Context, body StoragePathsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsCreateResponse, error)
 
 	// StoragePathsCreateWithFormdataBodyWithResponse performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsCreateWithFormdataBodyWithResponse(ctx context.Context, body StoragePathsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsCreateResponse, error)
 
 	// StoragePathsTestWithBodyWithResponse performs a POST /api/storage_paths/test/ (the `StoragePathsTest` operationId) request,
@@ -27772,54 +29236,38 @@ type ClientWithResponsesInterface interface {
 
 	// StoragePathsRetrieveWithResponse performs a GET /api/storage_paths/{id}/ (the `StoragePathsRetrieve` operationId) request.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	StoragePathsRetrieveWithResponse(ctx context.Context, id int, params *StoragePathsRetrieveParams, reqEditors ...RequestEditorFn) (*StoragePathsRetrieveResponse, error)
 
 	// StoragePathsPartialUpdateWithBodyWithResponse performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	StoragePathsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StoragePathsPartialUpdateResponse, error)
 
 	// StoragePathsPartialUpdateWithResponse performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsPartialUpdateWithResponse(ctx context.Context, id int, body StoragePathsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsPartialUpdateResponse, error)
 
 	// StoragePathsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body StoragePathsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsPartialUpdateResponse, error)
 
 	// StoragePathsUpdateWithBodyWithResponse performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	StoragePathsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StoragePathsUpdateResponse, error)
 
 	// StoragePathsUpdateWithResponse performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsUpdateWithResponse(ctx context.Context, id int, body StoragePathsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsUpdateResponse, error)
 
 	// StoragePathsUpdateWithFormdataBodyWithResponse performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	StoragePathsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body StoragePathsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsUpdateResponse, error)
 
 	// TagsListWithResponse performs a GET /api/tags/ (the `TagsList` operationId) request.
-	//
-	// Build a children map once to avoid per-parent queries in the serializer.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	TagsListWithResponse(ctx context.Context, params *TagsListParams, reqEditors ...RequestEditorFn) (*TagsListResponse, error)
@@ -27827,33 +29275,23 @@ type ClientWithResponsesInterface interface {
 	// TagsCreateWithBodyWithResponse performs a POST /api/tags/ (the `TagsCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	TagsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TagsCreateResponse, error)
 
 	// TagsCreateWithResponse performs a POST /api/tags/ (the `TagsCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsCreateWithResponse(ctx context.Context, body TagsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*TagsCreateResponse, error)
 
 	// TagsCreateWithFormdataBodyWithResponse performs a POST /api/tags/ (the `TagsCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsCreateWithFormdataBodyWithResponse(ctx context.Context, body TagsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*TagsCreateResponse, error)
 
 	// TagsDestroyWithResponse performs a DELETE /api/tags/{id}/ (the `TagsDestroy` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	TagsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*TagsDestroyResponse, error)
 
 	// TagsRetrieveWithResponse performs a GET /api/tags/{id}/ (the `TagsRetrieve` operationId) request.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	TagsRetrieveWithResponse(ctx context.Context, id int, params *TagsRetrieveParams, reqEditors ...RequestEditorFn) (*TagsRetrieveResponse, error)
@@ -27861,41 +29299,29 @@ type ClientWithResponsesInterface interface {
 	// TagsPartialUpdateWithBodyWithResponse performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request,
 	// with any type of body and a specified content type.
 	//
-	// Mixin to add document count to queryset, permissions-aware if needed
-	//
 	// Returns a wrapper object for the known response body format(s).
 	TagsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TagsPartialUpdateResponse, error)
 
 	// TagsPartialUpdateWithResponse performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsPartialUpdateWithResponse(ctx context.Context, id int, body TagsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*TagsPartialUpdateResponse, error)
 
 	// TagsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body TagsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*TagsPartialUpdateResponse, error)
 
 	// TagsUpdateWithBodyWithResponse performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request,
 	// with any type of body and a specified content type.
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	//
 	// Returns a wrapper object for the known response body format(s).
 	TagsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TagsUpdateResponse, error)
 
 	// TagsUpdateWithResponse performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsUpdateWithResponse(ctx context.Context, id int, body TagsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*TagsUpdateResponse, error)
 
 	// TagsUpdateWithFormdataBodyWithResponse performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Mixin to add document count to queryset, permissions-aware if needed
 	TagsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body TagsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*TagsUpdateResponse, error)
 
 	// TasksListWithResponse performs a GET /api/tasks/ (the `TasksList` operationId) request.
@@ -27985,21 +29411,29 @@ type ClientWithResponsesInterface interface {
 
 	// TrashListWithResponse performs a GET /api/trash/ (the `TrashList` operationId) request.
 	//
+	// List the documents in the trash.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	TrashListWithResponse(ctx context.Context, params *TrashListParams, reqEditors ...RequestEditorFn) (*TrashListResponse, error)
 
 	// TrashCreateWithBodyWithResponse performs a POST /api/trash/ (the `TrashCreate` operationId) request,
 	// with any type of body and a specified content type.
 	//
+	// Restore documents from the trash, or delete them permanently
+	//
 	// Returns a wrapper object for the known response body format(s).
 	TrashCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TrashCreateResponse, error)
 
 	// TrashCreateWithResponse performs a POST /api/trash/ (the `TrashCreate` operationId) request.
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Restore documents from the trash, or delete them permanently
 	TrashCreateWithResponse(ctx context.Context, body TrashCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*TrashCreateResponse, error)
 
 	// TrashCreateWithFormdataBodyWithResponse performs a POST /api/trash/ (the `TrashCreate` operationId) request.
 	// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Restore documents from the trash, or delete them permanently
 	TrashCreateWithFormdataBodyWithResponse(ctx context.Context, body TrashCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*TrashCreateResponse, error)
 
 	// UiSettingsRetrieveWithResponse performs a GET /api/ui_settings/ (the `UiSettingsRetrieve` operationId) request.
@@ -28733,18 +30167,25 @@ func (r CorrespondentsUpdateResponse) ContentType() string {
 	return ""
 }
 
-type CustomFieldsRetrieveResponse struct {
+type CustomFieldsListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedCustomFieldList
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CustomFieldsListResponse) GetJSON200() *PaginatedCustomFieldList {
+	return r.JSON200
 }
 
 // GetBody returns the raw response body bytes
-func (r CustomFieldsRetrieveResponse) GetBody() []byte {
+func (r CustomFieldsListResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r CustomFieldsRetrieveResponse) Status() string {
+func (r CustomFieldsListResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -28752,7 +30193,7 @@ func (r CustomFieldsRetrieveResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r CustomFieldsRetrieveResponse) StatusCode() int {
+func (r CustomFieldsListResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -28760,7 +30201,7 @@ func (r CustomFieldsRetrieveResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CustomFieldsRetrieveResponse) ContentType() string {
+func (r CustomFieldsListResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -28842,7 +30283,7 @@ func (r CustomFieldsDestroyResponse) ContentType() string {
 	return ""
 }
 
-type CustomFieldsRetrieve2Response struct {
+type CustomFieldsRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
@@ -28850,17 +30291,17 @@ type CustomFieldsRetrieve2Response struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CustomFieldsRetrieve2Response) GetJSON200() *CustomField {
+func (r CustomFieldsRetrieveResponse) GetJSON200() *CustomField {
 	return r.JSON200
 }
 
 // GetBody returns the raw response body bytes
-func (r CustomFieldsRetrieve2Response) GetBody() []byte {
+func (r CustomFieldsRetrieveResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r CustomFieldsRetrieve2Response) Status() string {
+func (r CustomFieldsRetrieveResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -28868,7 +30309,7 @@ func (r CustomFieldsRetrieve2Response) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r CustomFieldsRetrieve2Response) StatusCode() int {
+func (r CustomFieldsRetrieveResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -28876,7 +30317,7 @@ func (r CustomFieldsRetrieve2Response) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CustomFieldsRetrieve2Response) ContentType() string {
+func (r CustomFieldsRetrieveResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -29771,6 +31212,47 @@ func (r DocumentsRotateResponse) ContentType() string {
 	return ""
 }
 
+type DocumentsRunZoneOcrBulkResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RunZoneOcrDocumentsResult
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DocumentsRunZoneOcrBulkResponse) GetJSON200() *RunZoneOcrDocumentsResult {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r DocumentsRunZoneOcrBulkResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DocumentsRunZoneOcrBulkResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DocumentsRunZoneOcrBulkResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DocumentsRunZoneOcrBulkResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type DocumentsSelectionDataCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -30373,6 +31855,54 @@ func (r DocumentsRootResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r DocumentsRootResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DocumentsRunZoneOcrResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *RunZoneOcrResponse
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *OcrError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DocumentsRunZoneOcrResponse) GetJSON200() *RunZoneOcrResponse {
+	return r.JSON200
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r DocumentsRunZoneOcrResponse) GetJSON404() *OcrError {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r DocumentsRunZoneOcrResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DocumentsRunZoneOcrResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DocumentsRunZoneOcrResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DocumentsRunZoneOcrResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -31550,6 +33080,327 @@ func (r OauthCallbackRetrieveResponse) ContentType() string {
 	return ""
 }
 
+type OcrTemplatesListResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedOcrTemplateList
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OcrTemplatesListResponse) GetJSON200() *PaginatedOcrTemplateList {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OcrTemplatesListResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OcrTemplatesListResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OcrTemplatesListResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OcrTemplatesListResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OcrTemplatesCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *OcrTemplate
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r OcrTemplatesCreateResponse) GetJSON201() *OcrTemplate {
+	return r.JSON201
+}
+
+// GetBody returns the raw response body bytes
+func (r OcrTemplatesCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OcrTemplatesCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OcrTemplatesCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OcrTemplatesCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OcrTemplatesDocumentPageImageRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r OcrTemplatesDocumentPageImageRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OcrTemplatesDocumentPageImageRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OcrTemplatesDocumentPageImageRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OcrTemplatesDocumentPageImageRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OcrTemplatesTestZoneCreateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OcrTemplateTestResult
+	// JSON404 the response for an HTTP 404 `application/json` response
+	JSON404 *OcrError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OcrTemplatesTestZoneCreateResponse) GetJSON200() *OcrTemplateTestResult {
+	return r.JSON200
+}
+
+// GetJSON404 returns the response for an HTTP 404 `application/json` response
+func (r OcrTemplatesTestZoneCreateResponse) GetJSON404() *OcrError {
+	return r.JSON404
+}
+
+// GetBody returns the raw response body bytes
+func (r OcrTemplatesTestZoneCreateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OcrTemplatesTestZoneCreateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OcrTemplatesTestZoneCreateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OcrTemplatesTestZoneCreateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OcrTemplatesDestroyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// GetBody returns the raw response body bytes
+func (r OcrTemplatesDestroyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OcrTemplatesDestroyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OcrTemplatesDestroyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OcrTemplatesDestroyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OcrTemplatesRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OcrTemplate
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OcrTemplatesRetrieveResponse) GetJSON200() *OcrTemplate {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OcrTemplatesRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OcrTemplatesRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OcrTemplatesRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OcrTemplatesRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OcrTemplatesPartialUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OcrTemplate
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OcrTemplatesPartialUpdateResponse) GetJSON200() *OcrTemplate {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OcrTemplatesPartialUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OcrTemplatesPartialUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OcrTemplatesPartialUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OcrTemplatesPartialUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type OcrTemplatesUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *OcrTemplate
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r OcrTemplatesUpdateResponse) GetJSON200() *OcrTemplate {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r OcrTemplatesUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r OcrTemplatesUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r OcrTemplatesUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r OcrTemplatesUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ProcessedMailListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -31844,25 +33695,25 @@ func (r ProfileGenerateAuthTokenCreateResponse) ContentType() string {
 	return ""
 }
 
-type ProfileSocialAccountProvidersRetrieveResponse struct {
+type ProfileSocialAccountProvidersListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *map[string]interface{}
+	JSON200 *[]SocialAccountProvider
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ProfileSocialAccountProvidersRetrieveResponse) GetJSON200() *map[string]interface{} {
+func (r ProfileSocialAccountProvidersListResponse) GetJSON200() *[]SocialAccountProvider {
 	return r.JSON200
 }
 
 // GetBody returns the raw response body bytes
-func (r ProfileSocialAccountProvidersRetrieveResponse) GetBody() []byte {
+func (r ProfileSocialAccountProvidersListResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ProfileSocialAccountProvidersRetrieveResponse) Status() string {
+func (r ProfileSocialAccountProvidersListResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -31870,7 +33721,7 @@ func (r ProfileSocialAccountProvidersRetrieveResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ProfileSocialAccountProvidersRetrieveResponse) StatusCode() int {
+func (r ProfileSocialAccountProvidersListResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -31878,7 +33729,7 @@ func (r ProfileSocialAccountProvidersRetrieveResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ProfileSocialAccountProvidersRetrieveResponse) ContentType() string {
+func (r ProfileSocialAccountProvidersListResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -31937,11 +33788,11 @@ type ProfileTotpRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *map[string]interface{}
+	JSON200 *TotpSetup
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ProfileTotpRetrieveResponse) GetJSON200() *map[string]interface{} {
+func (r ProfileTotpRetrieveResponse) GetJSON200() *TotpSetup {
 	return r.JSON200
 }
 
@@ -31978,11 +33829,11 @@ type ProfileTotpCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *map[string]interface{}
+	JSON200 *TotpActivation
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ProfileTotpCreateResponse) GetJSON200() *map[string]interface{} {
+func (r ProfileTotpCreateResponse) GetJSON200() *TotpActivation {
 	return r.JSON200
 }
 
@@ -32015,15 +33866,56 @@ func (r ProfileTotpCreateResponse) ContentType() string {
 	return ""
 }
 
+type ReleaseNotesRetrieveResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ReleaseNotes
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReleaseNotesRetrieveResponse) GetJSON200() *ReleaseNotes {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ReleaseNotesRetrieveResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReleaseNotesRetrieveResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReleaseNotesRetrieveResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReleaseNotesRetrieveResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type RemoteVersionRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *map[string]interface{}
+	JSON200 *RemoteVersion
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RemoteVersionRetrieveResponse) GetJSON200() *map[string]interface{} {
+func (r RemoteVersionRetrieveResponse) GetJSON200() *RemoteVersion {
 	return r.JSON200
 }
 
@@ -32743,11 +34635,11 @@ type StatisticsRetrieveResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *map[string]interface{}
+	JSON200 *Statistics
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r StatisticsRetrieveResponse) GetJSON200() *map[string]interface{} {
+func (r StatisticsRetrieveResponse) GetJSON200() *Statistics {
 	return r.JSON200
 }
 
@@ -33678,6 +35570,13 @@ func (r TokenCreateResponse) ContentType() string {
 type TrashListResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *PaginatedDocumentList
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TrashListResponse) GetJSON200() *PaginatedDocumentList {
+	return r.JSON200
 }
 
 // GetBody returns the raw response body bytes
@@ -33712,6 +35611,13 @@ func (r TrashListResponse) ContentType() string {
 type TrashCreateResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *TrashActionResult
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r TrashCreateResponse) GetJSON200() *TrashActionResult {
+	return r.JSON200
 }
 
 // GetBody returns the raw response body bytes
@@ -34956,8 +36862,6 @@ func (c *ClientWithResponses) ConfigUpdateWithFormdataBodyWithResponse(ctx conte
 
 // CorrespondentsListWithResponse performs a GET /api/correspondents/ (the `CorrespondentsList` operationId) request.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CorrespondentsListWithResponse(ctx context.Context, params *CorrespondentsListParams, reqEditors ...RequestEditorFn) (*CorrespondentsListResponse, error) {
 	rsp, err := c.CorrespondentsList(ctx, params, reqEditors...)
@@ -34970,8 +36874,6 @@ func (c *ClientWithResponses) CorrespondentsListWithResponse(ctx context.Context
 // CorrespondentsCreateWithBodyWithResponse performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request,
 // with any type of body and a specified content type.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CorrespondentsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CorrespondentsCreateResponse, error) {
 	rsp, err := c.CorrespondentsCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -34983,8 +36885,6 @@ func (c *ClientWithResponses) CorrespondentsCreateWithBodyWithResponse(ctx conte
 
 // CorrespondentsCreateWithResponse performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CorrespondentsCreateWithResponse(ctx context.Context, body CorrespondentsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsCreateResponse, error) {
 	rsp, err := c.CorrespondentsCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -34995,8 +36895,6 @@ func (c *ClientWithResponses) CorrespondentsCreateWithResponse(ctx context.Conte
 
 // CorrespondentsCreateWithFormdataBodyWithResponse performs a POST /api/correspondents/ (the `CorrespondentsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CorrespondentsCreateWithFormdataBodyWithResponse(ctx context.Context, body CorrespondentsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsCreateResponse, error) {
 	rsp, err := c.CorrespondentsCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -35006,8 +36904,6 @@ func (c *ClientWithResponses) CorrespondentsCreateWithFormdataBodyWithResponse(c
 }
 
 // CorrespondentsDestroyWithResponse performs a DELETE /api/correspondents/{id}/ (the `CorrespondentsDestroy` operationId) request.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CorrespondentsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*CorrespondentsDestroyResponse, error) {
@@ -35019,8 +36915,6 @@ func (c *ClientWithResponses) CorrespondentsDestroyWithResponse(ctx context.Cont
 }
 
 // CorrespondentsRetrieveWithResponse performs a GET /api/correspondents/{id}/ (the `CorrespondentsRetrieve` operationId) request.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CorrespondentsRetrieveWithResponse(ctx context.Context, id int, params *CorrespondentsRetrieveParams, reqEditors ...RequestEditorFn) (*CorrespondentsRetrieveResponse, error) {
@@ -35034,8 +36928,6 @@ func (c *ClientWithResponses) CorrespondentsRetrieveWithResponse(ctx context.Con
 // CorrespondentsPartialUpdateWithBodyWithResponse performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CorrespondentsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CorrespondentsPartialUpdateResponse, error) {
 	rsp, err := c.CorrespondentsPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -35047,8 +36939,6 @@ func (c *ClientWithResponses) CorrespondentsPartialUpdateWithBodyWithResponse(ct
 
 // CorrespondentsPartialUpdateWithResponse performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CorrespondentsPartialUpdateWithResponse(ctx context.Context, id int, body CorrespondentsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsPartialUpdateResponse, error) {
 	rsp, err := c.CorrespondentsPartialUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35059,8 +36949,6 @@ func (c *ClientWithResponses) CorrespondentsPartialUpdateWithResponse(ctx contex
 
 // CorrespondentsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/correspondents/{id}/ (the `CorrespondentsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CorrespondentsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body CorrespondentsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsPartialUpdateResponse, error) {
 	rsp, err := c.CorrespondentsPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35071,8 +36959,6 @@ func (c *ClientWithResponses) CorrespondentsPartialUpdateWithFormdataBodyWithRes
 
 // CorrespondentsUpdateWithBodyWithResponse performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CorrespondentsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CorrespondentsUpdateResponse, error) {
@@ -35085,8 +36971,6 @@ func (c *ClientWithResponses) CorrespondentsUpdateWithBodyWithResponse(ctx conte
 
 // CorrespondentsUpdateWithResponse performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CorrespondentsUpdateWithResponse(ctx context.Context, id int, body CorrespondentsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsUpdateResponse, error) {
 	rsp, err := c.CorrespondentsUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35097,8 +36981,6 @@ func (c *ClientWithResponses) CorrespondentsUpdateWithResponse(ctx context.Conte
 
 // CorrespondentsUpdateWithFormdataBodyWithResponse performs a PUT /api/correspondents/{id}/ (the `CorrespondentsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CorrespondentsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body CorrespondentsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CorrespondentsUpdateResponse, error) {
 	rsp, err := c.CorrespondentsUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35107,23 +36989,19 @@ func (c *ClientWithResponses) CorrespondentsUpdateWithFormdataBodyWithResponse(c
 	return ParseCorrespondentsUpdateResponse(rsp)
 }
 
-// CustomFieldsRetrieveWithResponse performs a GET /api/custom_fields/ (the `CustomFieldsRetrieve` operationId) request.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
+// CustomFieldsListWithResponse performs a GET /api/custom_fields/ (the `CustomFieldsList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) CustomFieldsRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*CustomFieldsRetrieveResponse, error) {
-	rsp, err := c.CustomFieldsRetrieve(ctx, reqEditors...)
+func (c *ClientWithResponses) CustomFieldsListWithResponse(ctx context.Context, params *CustomFieldsListParams, reqEditors ...RequestEditorFn) (*CustomFieldsListResponse, error) {
+	rsp, err := c.CustomFieldsList(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseCustomFieldsRetrieveResponse(rsp)
+	return ParseCustomFieldsListResponse(rsp)
 }
 
 // CustomFieldsCreateWithBodyWithResponse performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request,
 // with any type of body and a specified content type.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CustomFieldsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CustomFieldsCreateResponse, error) {
@@ -35136,8 +37014,6 @@ func (c *ClientWithResponses) CustomFieldsCreateWithBodyWithResponse(ctx context
 
 // CustomFieldsCreateWithResponse performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CustomFieldsCreateWithResponse(ctx context.Context, body CustomFieldsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsCreateResponse, error) {
 	rsp, err := c.CustomFieldsCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -35148,8 +37024,6 @@ func (c *ClientWithResponses) CustomFieldsCreateWithResponse(ctx context.Context
 
 // CustomFieldsCreateWithFormdataBodyWithResponse performs a POST /api/custom_fields/ (the `CustomFieldsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CustomFieldsCreateWithFormdataBodyWithResponse(ctx context.Context, body CustomFieldsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsCreateResponse, error) {
 	rsp, err := c.CustomFieldsCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -35160,8 +37034,6 @@ func (c *ClientWithResponses) CustomFieldsCreateWithFormdataBodyWithResponse(ctx
 
 // CustomFieldsDestroyWithResponse performs a DELETE /api/custom_fields/{id}/ (the `CustomFieldsDestroy` operationId) request.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CustomFieldsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*CustomFieldsDestroyResponse, error) {
 	rsp, err := c.CustomFieldsDestroy(ctx, id, reqEditors...)
@@ -35171,23 +37043,19 @@ func (c *ClientWithResponses) CustomFieldsDestroyWithResponse(ctx context.Contex
 	return ParseCustomFieldsDestroyResponse(rsp)
 }
 
-// CustomFieldsRetrieve2WithResponse performs a GET /api/custom_fields/{id}/ (the `CustomFieldsRetrieve2` operationId) request.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
+// CustomFieldsRetrieveWithResponse performs a GET /api/custom_fields/{id}/ (the `CustomFieldsRetrieve` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) CustomFieldsRetrieve2WithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*CustomFieldsRetrieve2Response, error) {
-	rsp, err := c.CustomFieldsRetrieve2(ctx, id, reqEditors...)
+func (c *ClientWithResponses) CustomFieldsRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*CustomFieldsRetrieveResponse, error) {
+	rsp, err := c.CustomFieldsRetrieve(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseCustomFieldsRetrieve2Response(rsp)
+	return ParseCustomFieldsRetrieveResponse(rsp)
 }
 
 // CustomFieldsPartialUpdateWithBodyWithResponse performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CustomFieldsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CustomFieldsPartialUpdateResponse, error) {
@@ -35200,8 +37068,6 @@ func (c *ClientWithResponses) CustomFieldsPartialUpdateWithBodyWithResponse(ctx 
 
 // CustomFieldsPartialUpdateWithResponse performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CustomFieldsPartialUpdateWithResponse(ctx context.Context, id int, body CustomFieldsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsPartialUpdateResponse, error) {
 	rsp, err := c.CustomFieldsPartialUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35212,8 +37078,6 @@ func (c *ClientWithResponses) CustomFieldsPartialUpdateWithResponse(ctx context.
 
 // CustomFieldsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/custom_fields/{id}/ (the `CustomFieldsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CustomFieldsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body CustomFieldsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsPartialUpdateResponse, error) {
 	rsp, err := c.CustomFieldsPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35224,8 +37088,6 @@ func (c *ClientWithResponses) CustomFieldsPartialUpdateWithFormdataBodyWithRespo
 
 // CustomFieldsUpdateWithBodyWithResponse performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) CustomFieldsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CustomFieldsUpdateResponse, error) {
@@ -35238,8 +37100,6 @@ func (c *ClientWithResponses) CustomFieldsUpdateWithBodyWithResponse(ctx context
 
 // CustomFieldsUpdateWithResponse performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CustomFieldsUpdateWithResponse(ctx context.Context, id int, body CustomFieldsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsUpdateResponse, error) {
 	rsp, err := c.CustomFieldsUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35250,8 +37110,6 @@ func (c *ClientWithResponses) CustomFieldsUpdateWithResponse(ctx context.Context
 
 // CustomFieldsUpdateWithFormdataBodyWithResponse performs a PUT /api/custom_fields/{id}/ (the `CustomFieldsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) CustomFieldsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body CustomFieldsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*CustomFieldsUpdateResponse, error) {
 	rsp, err := c.CustomFieldsUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35261,8 +37119,6 @@ func (c *ClientWithResponses) CustomFieldsUpdateWithFormdataBodyWithResponse(ctx
 }
 
 // DocumentTypesListWithResponse performs a GET /api/document_types/ (the `DocumentTypesList` operationId) request.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentTypesListWithResponse(ctx context.Context, params *DocumentTypesListParams, reqEditors ...RequestEditorFn) (*DocumentTypesListResponse, error) {
@@ -35276,8 +37132,6 @@ func (c *ClientWithResponses) DocumentTypesListWithResponse(ctx context.Context,
 // DocumentTypesCreateWithBodyWithResponse performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request,
 // with any type of body and a specified content type.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentTypesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentTypesCreateResponse, error) {
 	rsp, err := c.DocumentTypesCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -35289,8 +37143,6 @@ func (c *ClientWithResponses) DocumentTypesCreateWithBodyWithResponse(ctx contex
 
 // DocumentTypesCreateWithResponse performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) DocumentTypesCreateWithResponse(ctx context.Context, body DocumentTypesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesCreateResponse, error) {
 	rsp, err := c.DocumentTypesCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -35301,8 +37153,6 @@ func (c *ClientWithResponses) DocumentTypesCreateWithResponse(ctx context.Contex
 
 // DocumentTypesCreateWithFormdataBodyWithResponse performs a POST /api/document_types/ (the `DocumentTypesCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) DocumentTypesCreateWithFormdataBodyWithResponse(ctx context.Context, body DocumentTypesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesCreateResponse, error) {
 	rsp, err := c.DocumentTypesCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -35312,8 +37162,6 @@ func (c *ClientWithResponses) DocumentTypesCreateWithFormdataBodyWithResponse(ct
 }
 
 // DocumentTypesDestroyWithResponse performs a DELETE /api/document_types/{id}/ (the `DocumentTypesDestroy` operationId) request.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentTypesDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*DocumentTypesDestroyResponse, error) {
@@ -35325,8 +37173,6 @@ func (c *ClientWithResponses) DocumentTypesDestroyWithResponse(ctx context.Conte
 }
 
 // DocumentTypesRetrieveWithResponse performs a GET /api/document_types/{id}/ (the `DocumentTypesRetrieve` operationId) request.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentTypesRetrieveWithResponse(ctx context.Context, id int, params *DocumentTypesRetrieveParams, reqEditors ...RequestEditorFn) (*DocumentTypesRetrieveResponse, error) {
@@ -35340,8 +37186,6 @@ func (c *ClientWithResponses) DocumentTypesRetrieveWithResponse(ctx context.Cont
 // DocumentTypesPartialUpdateWithBodyWithResponse performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentTypesPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentTypesPartialUpdateResponse, error) {
 	rsp, err := c.DocumentTypesPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -35353,8 +37197,6 @@ func (c *ClientWithResponses) DocumentTypesPartialUpdateWithBodyWithResponse(ctx
 
 // DocumentTypesPartialUpdateWithResponse performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) DocumentTypesPartialUpdateWithResponse(ctx context.Context, id int, body DocumentTypesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesPartialUpdateResponse, error) {
 	rsp, err := c.DocumentTypesPartialUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35365,8 +37207,6 @@ func (c *ClientWithResponses) DocumentTypesPartialUpdateWithResponse(ctx context
 
 // DocumentTypesPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/document_types/{id}/ (the `DocumentTypesPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) DocumentTypesPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body DocumentTypesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesPartialUpdateResponse, error) {
 	rsp, err := c.DocumentTypesPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35377,8 +37217,6 @@ func (c *ClientWithResponses) DocumentTypesPartialUpdateWithFormdataBodyWithResp
 
 // DocumentTypesUpdateWithBodyWithResponse performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentTypesUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentTypesUpdateResponse, error) {
@@ -35391,8 +37229,6 @@ func (c *ClientWithResponses) DocumentTypesUpdateWithBodyWithResponse(ctx contex
 
 // DocumentTypesUpdateWithResponse performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) DocumentTypesUpdateWithResponse(ctx context.Context, id int, body DocumentTypesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesUpdateResponse, error) {
 	rsp, err := c.DocumentTypesUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35403,8 +37239,6 @@ func (c *ClientWithResponses) DocumentTypesUpdateWithResponse(ctx context.Contex
 
 // DocumentTypesUpdateWithFormdataBodyWithResponse performs a PUT /api/document_types/{id}/ (the `DocumentTypesUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) DocumentTypesUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body DocumentTypesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentTypesUpdateResponse, error) {
 	rsp, err := c.DocumentTypesUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35757,6 +37591,32 @@ func (c *ClientWithResponses) DocumentsRotateWithResponse(ctx context.Context, b
 	return ParseDocumentsRotateResponse(rsp)
 }
 
+// DocumentsRunZoneOcrBulkWithBodyWithResponse performs a POST /api/documents/run_zone_ocr/ (the `DocumentsRunZoneOcrBulk` operationId) request,
+// with any type of body and a specified content type.
+//
+// Run OCR template zone extraction on selected documents.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DocumentsRunZoneOcrBulkWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsRunZoneOcrBulkResponse, error) {
+	rsp, err := c.DocumentsRunZoneOcrBulkWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDocumentsRunZoneOcrBulkResponse(rsp)
+}
+
+// DocumentsRunZoneOcrBulkWithResponse performs a POST /api/documents/run_zone_ocr/ (the `DocumentsRunZoneOcrBulk` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Run OCR template zone extraction on selected documents.
+func (c *ClientWithResponses) DocumentsRunZoneOcrBulkWithResponse(ctx context.Context, body DocumentsRunZoneOcrBulkJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentsRunZoneOcrBulkResponse, error) {
+	rsp, err := c.DocumentsRunZoneOcrBulk(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDocumentsRunZoneOcrBulkResponse(rsp)
+}
+
 // DocumentsSelectionDataCreateWithBodyWithResponse performs a POST /api/documents/selection_data/ (the `DocumentsSelectionDataCreate` operationId) request,
 // with any type of body and a specified content type.
 //
@@ -35785,8 +37645,6 @@ func (c *ClientWithResponses) DocumentsSelectionDataCreateWithResponse(ctx conte
 
 // DocumentsDestroyWithResponse performs a DELETE /api/documents/{id}/ (the `DocumentsDestroy` operationId) request.
 //
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*DocumentsDestroyResponse, error) {
 	rsp, err := c.DocumentsDestroy(ctx, id, reqEditors...)
@@ -35812,8 +37670,6 @@ func (c *ClientWithResponses) DocumentsRetrieveWithResponse(ctx context.Context,
 // DocumentsPartialUpdateWithBodyWithResponse performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
 //
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsPartialUpdateResponse, error) {
 	rsp, err := c.DocumentsPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -35825,8 +37681,6 @@ func (c *ClientWithResponses) DocumentsPartialUpdateWithBodyWithResponse(ctx con
 
 // DocumentsPartialUpdateWithResponse performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) DocumentsPartialUpdateWithResponse(ctx context.Context, id int, body DocumentsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentsPartialUpdateResponse, error) {
 	rsp, err := c.DocumentsPartialUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35837,8 +37691,6 @@ func (c *ClientWithResponses) DocumentsPartialUpdateWithResponse(ctx context.Con
 
 // DocumentsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/documents/{id}/ (the `DocumentsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) DocumentsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body DocumentsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentsPartialUpdateResponse, error) {
 	rsp, err := c.DocumentsPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35849,8 +37701,6 @@ func (c *ClientWithResponses) DocumentsPartialUpdateWithFormdataBodyWithResponse
 
 // DocumentsUpdateWithBodyWithResponse performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsUpdateResponse, error) {
@@ -35863,8 +37713,6 @@ func (c *ClientWithResponses) DocumentsUpdateWithBodyWithResponse(ctx context.Co
 
 // DocumentsUpdateWithResponse performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) DocumentsUpdateWithResponse(ctx context.Context, id int, body DocumentsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentsUpdateResponse, error) {
 	rsp, err := c.DocumentsUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -35875,8 +37723,6 @@ func (c *ClientWithResponses) DocumentsUpdateWithResponse(ctx context.Context, i
 
 // DocumentsUpdateWithFormdataBodyWithResponse performs a PUT /api/documents/{id}/ (the `DocumentsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) DocumentsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body DocumentsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentsUpdateResponse, error) {
 	rsp, err := c.DocumentsUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -36058,8 +37904,6 @@ func (c *ClientWithResponses) DocumentsPreviewRetrieveWithResponse(ctx context.C
 
 // DocumentsRootWithResponse performs a GET /api/documents/{id}/root/ (the `DocumentsRoot` operationId) request.
 //
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentsRootWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*DocumentsRootResponse, error) {
 	rsp, err := c.DocumentsRoot(ctx, id, reqEditors...)
@@ -36069,12 +37913,62 @@ func (c *ClientWithResponses) DocumentsRootWithResponse(ctx context.Context, id 
 	return ParseDocumentsRootResponse(rsp)
 }
 
+// DocumentsRunZoneOcrWithBodyWithResponse performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request,
+// with any type of body and a specified content type.
+//
+// Queue zone-based OCR extraction on this document, with the given
+// template or with every template that matches it. The file version
+// given by the version parameter is run when it is not the root
+// document. Responds with the task id, or skipped when no template
+// applies.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) DocumentsRunZoneOcrWithBodyWithResponse(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsRunZoneOcrResponse, error) {
+	rsp, err := c.DocumentsRunZoneOcrWithBody(ctx, id, params, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDocumentsRunZoneOcrResponse(rsp)
+}
+
+// DocumentsRunZoneOcrWithResponse performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Queue zone-based OCR extraction on this document, with the given
+// template or with every template that matches it. The file version
+// given by the version parameter is run when it is not the root
+// document. Responds with the task id, or skipped when no template
+// applies.
+func (c *ClientWithResponses) DocumentsRunZoneOcrWithResponse(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, body DocumentsRunZoneOcrJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentsRunZoneOcrResponse, error) {
+	rsp, err := c.DocumentsRunZoneOcr(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDocumentsRunZoneOcrResponse(rsp)
+}
+
+// DocumentsRunZoneOcrWithFormdataBodyWithResponse performs a POST /api/documents/{id}/run-zone-ocr/ (the `DocumentsRunZoneOcr` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Queue zone-based OCR extraction on this document, with the given
+// template or with every template that matches it. The file version
+// given by the version parameter is run when it is not the root
+// document. Responds with the task id, or skipped when no template
+// applies.
+func (c *ClientWithResponses) DocumentsRunZoneOcrWithFormdataBodyWithResponse(ctx context.Context, id int, params *DocumentsRunZoneOcrParams, body DocumentsRunZoneOcrFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentsRunZoneOcrResponse, error) {
+	rsp, err := c.DocumentsRunZoneOcrWithFormdataBody(ctx, id, params, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDocumentsRunZoneOcrResponse(rsp)
+}
+
 // DocumentShareLinksWithResponse performs a GET /api/documents/{id}/share_links/ (the `DocumentShareLinks` operationId) request.
 //
 // View share links for the document.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) DocumentShareLinksWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DocumentShareLinksResponse, error) {
+func (c *ClientWithResponses) DocumentShareLinksWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*DocumentShareLinksResponse, error) {
 	rsp, err := c.DocumentShareLinks(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -36111,8 +38005,6 @@ func (c *ClientWithResponses) DocumentsThumbRetrieveWithResponse(ctx context.Con
 // DocumentsUpdateVersionWithBodyWithResponse performs a POST /api/documents/{id}/update_version/ (the `DocumentsUpdateVersion` operationId) request,
 // with any type of body and a specified content type.
 //
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentsUpdateVersionWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsUpdateVersionResponse, error) {
 	rsp, err := c.DocumentsUpdateVersionWithBody(ctx, id, contentType, body, reqEditors...)
@@ -36123,8 +38015,6 @@ func (c *ClientWithResponses) DocumentsUpdateVersionWithBodyWithResponse(ctx con
 }
 
 // DocumentsDeleteVersionWithResponse performs a DELETE /api/documents/{id}/versions/{version_id}/ (the `DocumentsDeleteVersion` operationId) request.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentsDeleteVersionWithResponse(ctx context.Context, id int, versionId int, reqEditors ...RequestEditorFn) (*DocumentsDeleteVersionResponse, error) {
@@ -36138,8 +38028,6 @@ func (c *ClientWithResponses) DocumentsDeleteVersionWithResponse(ctx context.Con
 // DocumentsUpdateVersionLabelWithBodyWithResponse performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request,
 // with any type of body and a specified content type.
 //
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) DocumentsUpdateVersionLabelWithBodyWithResponse(ctx context.Context, id int, versionId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*DocumentsUpdateVersionLabelResponse, error) {
 	rsp, err := c.DocumentsUpdateVersionLabelWithBody(ctx, id, versionId, contentType, body, reqEditors...)
@@ -36151,8 +38039,6 @@ func (c *ClientWithResponses) DocumentsUpdateVersionLabelWithBodyWithResponse(ct
 
 // DocumentsUpdateVersionLabelWithResponse performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) DocumentsUpdateVersionLabelWithResponse(ctx context.Context, id int, versionId int, body DocumentsUpdateVersionLabelJSONRequestBody, reqEditors ...RequestEditorFn) (*DocumentsUpdateVersionLabelResponse, error) {
 	rsp, err := c.DocumentsUpdateVersionLabel(ctx, id, versionId, body, reqEditors...)
 	if err != nil {
@@ -36163,8 +38049,6 @@ func (c *ClientWithResponses) DocumentsUpdateVersionLabelWithResponse(ctx contex
 
 // DocumentsUpdateVersionLabelWithFormdataBodyWithResponse performs a PATCH /api/documents/{id}/versions/{version_id}/ (the `DocumentsUpdateVersionLabel` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) DocumentsUpdateVersionLabelWithFormdataBodyWithResponse(ctx context.Context, id int, versionId int, body DocumentsUpdateVersionLabelFormdataRequestBody, reqEditors ...RequestEditorFn) (*DocumentsUpdateVersionLabelResponse, error) {
 	rsp, err := c.DocumentsUpdateVersionLabelWithFormdataBody(ctx, id, versionId, body, reqEditors...)
 	if err != nil {
@@ -36320,7 +38204,7 @@ func (c *ClientWithResponses) LogsListWithResponse(ctx context.Context, reqEdito
 // Single log view.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) RetrieveLogWithResponse(ctx context.Context, id string, params *RetrieveLogParams, reqEditors ...RequestEditorFn) (*RetrieveLogResponse, error) {
+func (c *ClientWithResponses) RetrieveLogWithResponse(ctx context.Context, id RetrieveLogParamsId, params *RetrieveLogParams, reqEditors ...RequestEditorFn) (*RetrieveLogResponse, error) {
 	rsp, err := c.RetrieveLog(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
@@ -36329,8 +38213,6 @@ func (c *ClientWithResponses) RetrieveLogWithResponse(ctx context.Context, id st
 }
 
 // MailAccountsListWithResponse performs a GET /api/mail_accounts/ (the `MailAccountsList` operationId) request.
-//
-// Pass a user object to serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailAccountsListWithResponse(ctx context.Context, params *MailAccountsListParams, reqEditors ...RequestEditorFn) (*MailAccountsListResponse, error) {
@@ -36344,8 +38226,6 @@ func (c *ClientWithResponses) MailAccountsListWithResponse(ctx context.Context, 
 // MailAccountsCreateWithBodyWithResponse performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request,
 // with any type of body and a specified content type.
 //
-// Pass a user object to serializer.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailAccountsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailAccountsCreateResponse, error) {
 	rsp, err := c.MailAccountsCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -36357,8 +38237,6 @@ func (c *ClientWithResponses) MailAccountsCreateWithBodyWithResponse(ctx context
 
 // MailAccountsCreateWithResponse performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailAccountsCreateWithResponse(ctx context.Context, body MailAccountsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsCreateResponse, error) {
 	rsp, err := c.MailAccountsCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -36369,8 +38247,6 @@ func (c *ClientWithResponses) MailAccountsCreateWithResponse(ctx context.Context
 
 // MailAccountsCreateWithFormdataBodyWithResponse performs a POST /api/mail_accounts/ (the `MailAccountsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailAccountsCreateWithFormdataBodyWithResponse(ctx context.Context, body MailAccountsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsCreateResponse, error) {
 	rsp, err := c.MailAccountsCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -36419,8 +38295,6 @@ func (c *ClientWithResponses) MailAccountTestWithFormdataBodyWithResponse(ctx co
 
 // MailAccountsDestroyWithResponse performs a DELETE /api/mail_accounts/{id}/ (the `MailAccountsDestroy` operationId) request.
 //
-// Pass a user object to serializer.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailAccountsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*MailAccountsDestroyResponse, error) {
 	rsp, err := c.MailAccountsDestroy(ctx, id, reqEditors...)
@@ -36431,8 +38305,6 @@ func (c *ClientWithResponses) MailAccountsDestroyWithResponse(ctx context.Contex
 }
 
 // MailAccountsRetrieveWithResponse performs a GET /api/mail_accounts/{id}/ (the `MailAccountsRetrieve` operationId) request.
-//
-// Pass a user object to serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailAccountsRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*MailAccountsRetrieveResponse, error) {
@@ -36446,8 +38318,6 @@ func (c *ClientWithResponses) MailAccountsRetrieveWithResponse(ctx context.Conte
 // MailAccountsPartialUpdateWithBodyWithResponse performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
 //
-// Pass a user object to serializer.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailAccountsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailAccountsPartialUpdateResponse, error) {
 	rsp, err := c.MailAccountsPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -36459,8 +38329,6 @@ func (c *ClientWithResponses) MailAccountsPartialUpdateWithBodyWithResponse(ctx 
 
 // MailAccountsPartialUpdateWithResponse performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailAccountsPartialUpdateWithResponse(ctx context.Context, id int, body MailAccountsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsPartialUpdateResponse, error) {
 	rsp, err := c.MailAccountsPartialUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -36471,8 +38339,6 @@ func (c *ClientWithResponses) MailAccountsPartialUpdateWithResponse(ctx context.
 
 // MailAccountsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/mail_accounts/{id}/ (the `MailAccountsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailAccountsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body MailAccountsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsPartialUpdateResponse, error) {
 	rsp, err := c.MailAccountsPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -36483,8 +38349,6 @@ func (c *ClientWithResponses) MailAccountsPartialUpdateWithFormdataBodyWithRespo
 
 // MailAccountsUpdateWithBodyWithResponse performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Pass a user object to serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailAccountsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailAccountsUpdateResponse, error) {
@@ -36497,8 +38361,6 @@ func (c *ClientWithResponses) MailAccountsUpdateWithBodyWithResponse(ctx context
 
 // MailAccountsUpdateWithResponse performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailAccountsUpdateWithResponse(ctx context.Context, id int, body MailAccountsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsUpdateResponse, error) {
 	rsp, err := c.MailAccountsUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -36509,8 +38371,6 @@ func (c *ClientWithResponses) MailAccountsUpdateWithResponse(ctx context.Context
 
 // MailAccountsUpdateWithFormdataBodyWithResponse performs a PUT /api/mail_accounts/{id}/ (the `MailAccountsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailAccountsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body MailAccountsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailAccountsUpdateResponse, error) {
 	rsp, err := c.MailAccountsUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -36559,8 +38419,6 @@ func (c *ClientWithResponses) MailAccountProcessWithFormdataBodyWithResponse(ctx
 
 // MailRulesListWithResponse performs a GET /api/mail_rules/ (the `MailRulesList` operationId) request.
 //
-// Pass a user object to serializer.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailRulesListWithResponse(ctx context.Context, params *MailRulesListParams, reqEditors ...RequestEditorFn) (*MailRulesListResponse, error) {
 	rsp, err := c.MailRulesList(ctx, params, reqEditors...)
@@ -36573,8 +38431,6 @@ func (c *ClientWithResponses) MailRulesListWithResponse(ctx context.Context, par
 // MailRulesCreateWithBodyWithResponse performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request,
 // with any type of body and a specified content type.
 //
-// Pass a user object to serializer.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailRulesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailRulesCreateResponse, error) {
 	rsp, err := c.MailRulesCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -36586,8 +38442,6 @@ func (c *ClientWithResponses) MailRulesCreateWithBodyWithResponse(ctx context.Co
 
 // MailRulesCreateWithResponse performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailRulesCreateWithResponse(ctx context.Context, body MailRulesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailRulesCreateResponse, error) {
 	rsp, err := c.MailRulesCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -36598,8 +38452,6 @@ func (c *ClientWithResponses) MailRulesCreateWithResponse(ctx context.Context, b
 
 // MailRulesCreateWithFormdataBodyWithResponse performs a POST /api/mail_rules/ (the `MailRulesCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailRulesCreateWithFormdataBodyWithResponse(ctx context.Context, body MailRulesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailRulesCreateResponse, error) {
 	rsp, err := c.MailRulesCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -36609,8 +38461,6 @@ func (c *ClientWithResponses) MailRulesCreateWithFormdataBodyWithResponse(ctx co
 }
 
 // MailRulesDestroyWithResponse performs a DELETE /api/mail_rules/{id}/ (the `MailRulesDestroy` operationId) request.
-//
-// Pass a user object to serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailRulesDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*MailRulesDestroyResponse, error) {
@@ -36622,8 +38472,6 @@ func (c *ClientWithResponses) MailRulesDestroyWithResponse(ctx context.Context, 
 }
 
 // MailRulesRetrieveWithResponse performs a GET /api/mail_rules/{id}/ (the `MailRulesRetrieve` operationId) request.
-//
-// Pass a user object to serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailRulesRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*MailRulesRetrieveResponse, error) {
@@ -36637,8 +38485,6 @@ func (c *ClientWithResponses) MailRulesRetrieveWithResponse(ctx context.Context,
 // MailRulesPartialUpdateWithBodyWithResponse performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
 //
-// Pass a user object to serializer.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailRulesPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailRulesPartialUpdateResponse, error) {
 	rsp, err := c.MailRulesPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -36650,8 +38496,6 @@ func (c *ClientWithResponses) MailRulesPartialUpdateWithBodyWithResponse(ctx con
 
 // MailRulesPartialUpdateWithResponse performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailRulesPartialUpdateWithResponse(ctx context.Context, id int, body MailRulesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailRulesPartialUpdateResponse, error) {
 	rsp, err := c.MailRulesPartialUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -36662,8 +38506,6 @@ func (c *ClientWithResponses) MailRulesPartialUpdateWithResponse(ctx context.Con
 
 // MailRulesPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/mail_rules/{id}/ (the `MailRulesPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailRulesPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body MailRulesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailRulesPartialUpdateResponse, error) {
 	rsp, err := c.MailRulesPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -36674,8 +38516,6 @@ func (c *ClientWithResponses) MailRulesPartialUpdateWithFormdataBodyWithResponse
 
 // MailRulesUpdateWithBodyWithResponse performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Pass a user object to serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) MailRulesUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MailRulesUpdateResponse, error) {
@@ -36688,8 +38528,6 @@ func (c *ClientWithResponses) MailRulesUpdateWithBodyWithResponse(ctx context.Co
 
 // MailRulesUpdateWithResponse performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailRulesUpdateWithResponse(ctx context.Context, id int, body MailRulesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*MailRulesUpdateResponse, error) {
 	rsp, err := c.MailRulesUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -36700,8 +38538,6 @@ func (c *ClientWithResponses) MailRulesUpdateWithResponse(ctx context.Context, i
 
 // MailRulesUpdateWithFormdataBodyWithResponse performs a PUT /api/mail_rules/{id}/ (the `MailRulesUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) MailRulesUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body MailRulesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*MailRulesUpdateResponse, error) {
 	rsp, err := c.MailRulesUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -36712,20 +38548,223 @@ func (c *ClientWithResponses) MailRulesUpdateWithFormdataBodyWithResponse(ctx co
 
 // OauthCallbackRetrieveWithResponse performs a GET /api/oauth/callback/ (the `OauthCallbackRetrieve` operationId) request.
 //
-// Callback view for OAuth2 authentication.
+// Callback view for OAuth2 authentication. Redirects back to the frontend, with the outcome in the query string
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) OauthCallbackRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*OauthCallbackRetrieveResponse, error) {
-	rsp, err := c.OauthCallbackRetrieve(ctx, reqEditors...)
+func (c *ClientWithResponses) OauthCallbackRetrieveWithResponse(ctx context.Context, params *OauthCallbackRetrieveParams, reqEditors ...RequestEditorFn) (*OauthCallbackRetrieveResponse, error) {
+	rsp, err := c.OauthCallbackRetrieve(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseOauthCallbackRetrieveResponse(rsp)
 }
 
-// ProcessedMailListWithResponse performs a GET /api/processed_mail/ (the `ProcessedMailList` operationId) request.
+// OcrTemplatesListWithResponse performs a GET /api/ocr_templates/ (the `OcrTemplatesList` operationId) request.
 //
-// Pass a user object to serializer.
+// CRUD for OCR templates with zone definitions.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) OcrTemplatesListWithResponse(ctx context.Context, params *OcrTemplatesListParams, reqEditors ...RequestEditorFn) (*OcrTemplatesListResponse, error) {
+	rsp, err := c.OcrTemplatesList(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesListResponse(rsp)
+}
+
+// OcrTemplatesCreateWithBodyWithResponse performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request,
+// with any type of body and a specified content type.
+//
+// CRUD for OCR templates with zone definitions.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) OcrTemplatesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OcrTemplatesCreateResponse, error) {
+	rsp, err := c.OcrTemplatesCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesCreateResponse(rsp)
+}
+
+// OcrTemplatesCreateWithResponse performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// CRUD for OCR templates with zone definitions.
+func (c *ClientWithResponses) OcrTemplatesCreateWithResponse(ctx context.Context, body OcrTemplatesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesCreateResponse, error) {
+	rsp, err := c.OcrTemplatesCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesCreateResponse(rsp)
+}
+
+// OcrTemplatesCreateWithFormdataBodyWithResponse performs a POST /api/ocr_templates/ (the `OcrTemplatesCreate` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// CRUD for OCR templates with zone definitions.
+func (c *ClientWithResponses) OcrTemplatesCreateWithFormdataBodyWithResponse(ctx context.Context, body OcrTemplatesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesCreateResponse, error) {
+	rsp, err := c.OcrTemplatesCreateWithFormdataBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesCreateResponse(rsp)
+}
+
+// OcrTemplatesDocumentPageImageRetrieveWithResponse performs a GET /api/ocr_templates/document-page-image/{doc_id}/{page}/ (the `OcrTemplatesDocumentPageImageRetrieve` operationId) request.
+//
+// Render a page for the template editor's zone overlay. The page in the URL is
+// 1-based, like a zone's page.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) OcrTemplatesDocumentPageImageRetrieveWithResponse(ctx context.Context, docId int, page int, reqEditors ...RequestEditorFn) (*OcrTemplatesDocumentPageImageRetrieveResponse, error) {
+	rsp, err := c.OcrTemplatesDocumentPageImageRetrieve(ctx, docId, page, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesDocumentPageImageRetrieveResponse(rsp)
+}
+
+// OcrTemplatesTestZoneCreateWithBodyWithResponse performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request,
+// with any type of body and a specified content type.
+//
+// Extract an ad-hoc zone without changing the document.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) OcrTemplatesTestZoneCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OcrTemplatesTestZoneCreateResponse, error) {
+	rsp, err := c.OcrTemplatesTestZoneCreateWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesTestZoneCreateResponse(rsp)
+}
+
+// OcrTemplatesTestZoneCreateWithResponse performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Extract an ad-hoc zone without changing the document.
+func (c *ClientWithResponses) OcrTemplatesTestZoneCreateWithResponse(ctx context.Context, body OcrTemplatesTestZoneCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesTestZoneCreateResponse, error) {
+	rsp, err := c.OcrTemplatesTestZoneCreate(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesTestZoneCreateResponse(rsp)
+}
+
+// OcrTemplatesTestZoneCreateWithFormdataBodyWithResponse performs a POST /api/ocr_templates/test-zone/ (the `OcrTemplatesTestZoneCreate` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Extract an ad-hoc zone without changing the document.
+func (c *ClientWithResponses) OcrTemplatesTestZoneCreateWithFormdataBodyWithResponse(ctx context.Context, body OcrTemplatesTestZoneCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesTestZoneCreateResponse, error) {
+	rsp, err := c.OcrTemplatesTestZoneCreateWithFormdataBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesTestZoneCreateResponse(rsp)
+}
+
+// OcrTemplatesDestroyWithResponse performs a DELETE /api/ocr_templates/{id}/ (the `OcrTemplatesDestroy` operationId) request.
+//
+// CRUD for OCR templates with zone definitions.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) OcrTemplatesDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*OcrTemplatesDestroyResponse, error) {
+	rsp, err := c.OcrTemplatesDestroy(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesDestroyResponse(rsp)
+}
+
+// OcrTemplatesRetrieveWithResponse performs a GET /api/ocr_templates/{id}/ (the `OcrTemplatesRetrieve` operationId) request.
+//
+// CRUD for OCR templates with zone definitions.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) OcrTemplatesRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*OcrTemplatesRetrieveResponse, error) {
+	rsp, err := c.OcrTemplatesRetrieve(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesRetrieveResponse(rsp)
+}
+
+// OcrTemplatesPartialUpdateWithBodyWithResponse performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// CRUD for OCR templates with zone definitions.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) OcrTemplatesPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OcrTemplatesPartialUpdateResponse, error) {
+	rsp, err := c.OcrTemplatesPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesPartialUpdateResponse(rsp)
+}
+
+// OcrTemplatesPartialUpdateWithResponse performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// CRUD for OCR templates with zone definitions.
+func (c *ClientWithResponses) OcrTemplatesPartialUpdateWithResponse(ctx context.Context, id int, body OcrTemplatesPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesPartialUpdateResponse, error) {
+	rsp, err := c.OcrTemplatesPartialUpdate(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesPartialUpdateResponse(rsp)
+}
+
+// OcrTemplatesPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/ocr_templates/{id}/ (the `OcrTemplatesPartialUpdate` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// CRUD for OCR templates with zone definitions.
+func (c *ClientWithResponses) OcrTemplatesPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body OcrTemplatesPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesPartialUpdateResponse, error) {
+	rsp, err := c.OcrTemplatesPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesPartialUpdateResponse(rsp)
+}
+
+// OcrTemplatesUpdateWithBodyWithResponse performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request,
+// with any type of body and a specified content type.
+//
+// CRUD for OCR templates with zone definitions.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) OcrTemplatesUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OcrTemplatesUpdateResponse, error) {
+	rsp, err := c.OcrTemplatesUpdateWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesUpdateResponse(rsp)
+}
+
+// OcrTemplatesUpdateWithResponse performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request.
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// CRUD for OCR templates with zone definitions.
+func (c *ClientWithResponses) OcrTemplatesUpdateWithResponse(ctx context.Context, id int, body OcrTemplatesUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesUpdateResponse, error) {
+	rsp, err := c.OcrTemplatesUpdate(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesUpdateResponse(rsp)
+}
+
+// OcrTemplatesUpdateWithFormdataBodyWithResponse performs a PUT /api/ocr_templates/{id}/ (the `OcrTemplatesUpdate` operationId) request.
+// Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// CRUD for OCR templates with zone definitions.
+func (c *ClientWithResponses) OcrTemplatesUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body OcrTemplatesUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*OcrTemplatesUpdateResponse, error) {
+	rsp, err := c.OcrTemplatesUpdateWithFormdataBody(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseOcrTemplatesUpdateResponse(rsp)
+}
+
+// ProcessedMailListWithResponse performs a GET /api/processed_mail/ (the `ProcessedMailList` operationId) request.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProcessedMailListWithResponse(ctx context.Context, params *ProcessedMailListParams, reqEditors ...RequestEditorFn) (*ProcessedMailListResponse, error) {
@@ -36775,8 +38814,6 @@ func (c *ClientWithResponses) ProcessedMailBulkDeleteWithFormdataBodyWithRespons
 }
 
 // ProcessedMailRetrieveWithResponse performs a GET /api/processed_mail/{id}/ (the `ProcessedMailRetrieve` operationId) request.
-//
-// Pass a user object to serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProcessedMailRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ProcessedMailRetrieveResponse, error) {
@@ -36878,17 +38915,17 @@ func (c *ClientWithResponses) ProfileGenerateAuthTokenCreateWithResponse(ctx con
 	return ParseProfileGenerateAuthTokenCreateResponse(rsp)
 }
 
-// ProfileSocialAccountProvidersRetrieveWithResponse performs a GET /api/profile/social_account_providers/ (the `ProfileSocialAccountProvidersRetrieve` operationId) request.
+// ProfileSocialAccountProvidersListWithResponse performs a GET /api/profile/social_account_providers/ (the `ProfileSocialAccountProvidersList` operationId) request.
 //
 // List of social account providers.
 //
 // Returns a wrapper object for the known response body format(s).
-func (c *ClientWithResponses) ProfileSocialAccountProvidersRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProfileSocialAccountProvidersRetrieveResponse, error) {
-	rsp, err := c.ProfileSocialAccountProvidersRetrieve(ctx, reqEditors...)
+func (c *ClientWithResponses) ProfileSocialAccountProvidersListWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProfileSocialAccountProvidersListResponse, error) {
+	rsp, err := c.ProfileSocialAccountProvidersList(ctx, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseProfileSocialAccountProvidersRetrieveResponse(rsp)
+	return ParseProfileSocialAccountProvidersListResponse(rsp)
 }
 
 // ProfileTotpDestroyWithResponse performs a DELETE /api/profile/totp/ (the `ProfileTotpDestroy` operationId) request.
@@ -36906,7 +38943,7 @@ func (c *ClientWithResponses) ProfileTotpDestroyWithResponse(ctx context.Context
 
 // ProfileTotpRetrieveWithResponse performs a GET /api/profile/totp/ (the `ProfileTotpRetrieve` operationId) request.
 //
-// Generates a new TOTP secret and returns the URL and SVG.
+// # Generate a new TOTP secret, its otpauth URL and a QR code
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ProfileTotpRetrieveWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ProfileTotpRetrieveResponse, error) {
@@ -36943,6 +38980,19 @@ func (c *ClientWithResponses) ProfileTotpCreateWithResponse(ctx context.Context,
 	return ParseProfileTotpCreateResponse(rsp)
 }
 
+// ReleaseNotesRetrieveWithResponse performs a GET /api/release_notes/ (the `ReleaseNotesRetrieve` operationId) request.
+//
+// Get release notes from GitHub for releases newer than `since`, up to and including `until` (default: the running version). Without `since`, only the `until` version's notes are returned.
+//
+// Returns a wrapper object for the known response body format(s).
+func (c *ClientWithResponses) ReleaseNotesRetrieveWithResponse(ctx context.Context, params *ReleaseNotesRetrieveParams, reqEditors ...RequestEditorFn) (*ReleaseNotesRetrieveResponse, error) {
+	rsp, err := c.ReleaseNotesRetrieve(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReleaseNotesRetrieveResponse(rsp)
+}
+
 // RemoteVersionRetrieveWithResponse performs a GET /api/remote_version/ (the `RemoteVersionRetrieve` operationId) request.
 //
 // Get the current version of the Paperless-NGX server.
@@ -36958,8 +39008,6 @@ func (c *ClientWithResponses) RemoteVersionRetrieveWithResponse(ctx context.Cont
 
 // SavedViewsListWithResponse performs a GET /api/saved_views/ (the `SavedViewsList` operationId) request.
 //
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) SavedViewsListWithResponse(ctx context.Context, params *SavedViewsListParams, reqEditors ...RequestEditorFn) (*SavedViewsListResponse, error) {
 	rsp, err := c.SavedViewsList(ctx, params, reqEditors...)
@@ -36972,8 +39020,6 @@ func (c *ClientWithResponses) SavedViewsListWithResponse(ctx context.Context, pa
 // SavedViewsCreateWithBodyWithResponse performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request,
 // with any type of body and a specified content type.
 //
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) SavedViewsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SavedViewsCreateResponse, error) {
 	rsp, err := c.SavedViewsCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -36985,8 +39031,6 @@ func (c *ClientWithResponses) SavedViewsCreateWithBodyWithResponse(ctx context.C
 
 // SavedViewsCreateWithResponse performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) SavedViewsCreateWithResponse(ctx context.Context, body SavedViewsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsCreateResponse, error) {
 	rsp, err := c.SavedViewsCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -36997,8 +39041,6 @@ func (c *ClientWithResponses) SavedViewsCreateWithResponse(ctx context.Context, 
 
 // SavedViewsCreateWithFormdataBodyWithResponse performs a POST /api/saved_views/ (the `SavedViewsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) SavedViewsCreateWithFormdataBodyWithResponse(ctx context.Context, body SavedViewsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsCreateResponse, error) {
 	rsp, err := c.SavedViewsCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -37008,8 +39050,6 @@ func (c *ClientWithResponses) SavedViewsCreateWithFormdataBodyWithResponse(ctx c
 }
 
 // SavedViewsDestroyWithResponse performs a DELETE /api/saved_views/{id}/ (the `SavedViewsDestroy` operationId) request.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) SavedViewsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*SavedViewsDestroyResponse, error) {
@@ -37021,8 +39061,6 @@ func (c *ClientWithResponses) SavedViewsDestroyWithResponse(ctx context.Context,
 }
 
 // SavedViewsRetrieveWithResponse performs a GET /api/saved_views/{id}/ (the `SavedViewsRetrieve` operationId) request.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) SavedViewsRetrieveWithResponse(ctx context.Context, id int, params *SavedViewsRetrieveParams, reqEditors ...RequestEditorFn) (*SavedViewsRetrieveResponse, error) {
@@ -37036,8 +39074,6 @@ func (c *ClientWithResponses) SavedViewsRetrieveWithResponse(ctx context.Context
 // SavedViewsPartialUpdateWithBodyWithResponse performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
 //
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) SavedViewsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SavedViewsPartialUpdateResponse, error) {
 	rsp, err := c.SavedViewsPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -37049,8 +39085,6 @@ func (c *ClientWithResponses) SavedViewsPartialUpdateWithBodyWithResponse(ctx co
 
 // SavedViewsPartialUpdateWithResponse performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) SavedViewsPartialUpdateWithResponse(ctx context.Context, id int, body SavedViewsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsPartialUpdateResponse, error) {
 	rsp, err := c.SavedViewsPartialUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37061,8 +39095,6 @@ func (c *ClientWithResponses) SavedViewsPartialUpdateWithResponse(ctx context.Co
 
 // SavedViewsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/saved_views/{id}/ (the `SavedViewsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) SavedViewsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body SavedViewsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsPartialUpdateResponse, error) {
 	rsp, err := c.SavedViewsPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37073,8 +39105,6 @@ func (c *ClientWithResponses) SavedViewsPartialUpdateWithFormdataBodyWithRespons
 
 // SavedViewsUpdateWithBodyWithResponse performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) SavedViewsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SavedViewsUpdateResponse, error) {
@@ -37087,8 +39117,6 @@ func (c *ClientWithResponses) SavedViewsUpdateWithBodyWithResponse(ctx context.C
 
 // SavedViewsUpdateWithResponse performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) SavedViewsUpdateWithResponse(ctx context.Context, id int, body SavedViewsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsUpdateResponse, error) {
 	rsp, err := c.SavedViewsUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37099,8 +39127,6 @@ func (c *ClientWithResponses) SavedViewsUpdateWithResponse(ctx context.Context, 
 
 // SavedViewsUpdateWithFormdataBodyWithResponse performs a PUT /api/saved_views/{id}/ (the `SavedViewsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Prefetch Django-Guardian permissions for a list before serialization, to avoid N+1 queries.
 func (c *ClientWithResponses) SavedViewsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body SavedViewsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*SavedViewsUpdateResponse, error) {
 	rsp, err := c.SavedViewsUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37137,8 +39163,6 @@ func (c *ClientWithResponses) SearchAutocompleteListWithResponse(ctx context.Con
 
 // ShareLinkBundlesListWithResponse performs a GET /api/share_link_bundles/ (the `ShareLinkBundlesList` operationId) request.
 //
-// Pass a user object to serializer.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ShareLinkBundlesListWithResponse(ctx context.Context, params *ShareLinkBundlesListParams, reqEditors ...RequestEditorFn) (*ShareLinkBundlesListResponse, error) {
 	rsp, err := c.ShareLinkBundlesList(ctx, params, reqEditors...)
@@ -37151,8 +39175,6 @@ func (c *ClientWithResponses) ShareLinkBundlesListWithResponse(ctx context.Conte
 // ShareLinkBundlesCreateWithBodyWithResponse performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request,
 // with any type of body and a specified content type.
 //
-// Pass a user object to serializer.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ShareLinkBundlesCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ShareLinkBundlesCreateResponse, error) {
 	rsp, err := c.ShareLinkBundlesCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -37164,8 +39186,6 @@ func (c *ClientWithResponses) ShareLinkBundlesCreateWithBodyWithResponse(ctx con
 
 // ShareLinkBundlesCreateWithResponse performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) ShareLinkBundlesCreateWithResponse(ctx context.Context, body ShareLinkBundlesCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ShareLinkBundlesCreateResponse, error) {
 	rsp, err := c.ShareLinkBundlesCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -37176,8 +39196,6 @@ func (c *ClientWithResponses) ShareLinkBundlesCreateWithResponse(ctx context.Con
 
 // ShareLinkBundlesCreateWithFormdataBodyWithResponse performs a POST /api/share_link_bundles/ (the `ShareLinkBundlesCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) ShareLinkBundlesCreateWithFormdataBodyWithResponse(ctx context.Context, body ShareLinkBundlesCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ShareLinkBundlesCreateResponse, error) {
 	rsp, err := c.ShareLinkBundlesCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -37187,8 +39205,6 @@ func (c *ClientWithResponses) ShareLinkBundlesCreateWithFormdataBodyWithResponse
 }
 
 // ShareLinkBundlesDestroyWithResponse performs a DELETE /api/share_link_bundles/{id}/ (the `ShareLinkBundlesDestroy` operationId) request.
-//
-// Pass a user object to serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ShareLinkBundlesDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ShareLinkBundlesDestroyResponse, error) {
@@ -37200,8 +39216,6 @@ func (c *ClientWithResponses) ShareLinkBundlesDestroyWithResponse(ctx context.Co
 }
 
 // ShareLinkBundlesRetrieveWithResponse performs a GET /api/share_link_bundles/{id}/ (the `ShareLinkBundlesRetrieve` operationId) request.
-//
-// Pass a user object to serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ShareLinkBundlesRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ShareLinkBundlesRetrieveResponse, error) {
@@ -37252,8 +39266,6 @@ func (c *ClientWithResponses) ShareLinkBundlesRebuildWithFormdataBodyWithRespons
 
 // ShareLinksListWithResponse performs a GET /api/share_links/ (the `ShareLinksList` operationId) request.
 //
-// Pass a user object to serializer.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ShareLinksListWithResponse(ctx context.Context, params *ShareLinksListParams, reqEditors ...RequestEditorFn) (*ShareLinksListResponse, error) {
 	rsp, err := c.ShareLinksList(ctx, params, reqEditors...)
@@ -37266,8 +39278,6 @@ func (c *ClientWithResponses) ShareLinksListWithResponse(ctx context.Context, pa
 // ShareLinksCreateWithBodyWithResponse performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request,
 // with any type of body and a specified content type.
 //
-// Pass a user object to serializer.
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ShareLinksCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ShareLinksCreateResponse, error) {
 	rsp, err := c.ShareLinksCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -37279,8 +39289,6 @@ func (c *ClientWithResponses) ShareLinksCreateWithBodyWithResponse(ctx context.C
 
 // ShareLinksCreateWithResponse performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) ShareLinksCreateWithResponse(ctx context.Context, body ShareLinksCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*ShareLinksCreateResponse, error) {
 	rsp, err := c.ShareLinksCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -37291,8 +39299,6 @@ func (c *ClientWithResponses) ShareLinksCreateWithResponse(ctx context.Context, 
 
 // ShareLinksCreateWithFormdataBodyWithResponse performs a POST /api/share_links/ (the `ShareLinksCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Pass a user object to serializer.
 func (c *ClientWithResponses) ShareLinksCreateWithFormdataBodyWithResponse(ctx context.Context, body ShareLinksCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*ShareLinksCreateResponse, error) {
 	rsp, err := c.ShareLinksCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -37302,8 +39308,6 @@ func (c *ClientWithResponses) ShareLinksCreateWithFormdataBodyWithResponse(ctx c
 }
 
 // ShareLinksDestroyWithResponse performs a DELETE /api/share_links/{id}/ (the `ShareLinksDestroy` operationId) request.
-//
-// Pass a user object to serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ShareLinksDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ShareLinksDestroyResponse, error) {
@@ -37315,8 +39319,6 @@ func (c *ClientWithResponses) ShareLinksDestroyWithResponse(ctx context.Context,
 }
 
 // ShareLinksRetrieveWithResponse performs a GET /api/share_links/{id}/ (the `ShareLinksRetrieve` operationId) request.
-//
-// Pass a user object to serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) ShareLinksRetrieveWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*ShareLinksRetrieveResponse, error) {
@@ -37355,8 +39357,6 @@ func (c *ClientWithResponses) StatusRetrieveWithResponse(ctx context.Context, re
 
 // StoragePathsListWithResponse performs a GET /api/storage_paths/ (the `StoragePathsList` operationId) request.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) StoragePathsListWithResponse(ctx context.Context, params *StoragePathsListParams, reqEditors ...RequestEditorFn) (*StoragePathsListResponse, error) {
 	rsp, err := c.StoragePathsList(ctx, params, reqEditors...)
@@ -37369,8 +39369,6 @@ func (c *ClientWithResponses) StoragePathsListWithResponse(ctx context.Context, 
 // StoragePathsCreateWithBodyWithResponse performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request,
 // with any type of body and a specified content type.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) StoragePathsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StoragePathsCreateResponse, error) {
 	rsp, err := c.StoragePathsCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -37382,8 +39380,6 @@ func (c *ClientWithResponses) StoragePathsCreateWithBodyWithResponse(ctx context
 
 // StoragePathsCreateWithResponse performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) StoragePathsCreateWithResponse(ctx context.Context, body StoragePathsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsCreateResponse, error) {
 	rsp, err := c.StoragePathsCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -37394,8 +39390,6 @@ func (c *ClientWithResponses) StoragePathsCreateWithResponse(ctx context.Context
 
 // StoragePathsCreateWithFormdataBodyWithResponse performs a POST /api/storage_paths/ (the `StoragePathsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) StoragePathsCreateWithFormdataBodyWithResponse(ctx context.Context, body StoragePathsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsCreateResponse, error) {
 	rsp, err := c.StoragePathsCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -37458,8 +39452,6 @@ func (c *ClientWithResponses) StoragePathsDestroyWithResponse(ctx context.Contex
 
 // StoragePathsRetrieveWithResponse performs a GET /api/storage_paths/{id}/ (the `StoragePathsRetrieve` operationId) request.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) StoragePathsRetrieveWithResponse(ctx context.Context, id int, params *StoragePathsRetrieveParams, reqEditors ...RequestEditorFn) (*StoragePathsRetrieveResponse, error) {
 	rsp, err := c.StoragePathsRetrieve(ctx, id, params, reqEditors...)
@@ -37472,8 +39464,6 @@ func (c *ClientWithResponses) StoragePathsRetrieveWithResponse(ctx context.Conte
 // StoragePathsPartialUpdateWithBodyWithResponse performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) StoragePathsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StoragePathsPartialUpdateResponse, error) {
 	rsp, err := c.StoragePathsPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -37485,8 +39475,6 @@ func (c *ClientWithResponses) StoragePathsPartialUpdateWithBodyWithResponse(ctx 
 
 // StoragePathsPartialUpdateWithResponse performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) StoragePathsPartialUpdateWithResponse(ctx context.Context, id int, body StoragePathsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsPartialUpdateResponse, error) {
 	rsp, err := c.StoragePathsPartialUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37497,8 +39485,6 @@ func (c *ClientWithResponses) StoragePathsPartialUpdateWithResponse(ctx context.
 
 // StoragePathsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/storage_paths/{id}/ (the `StoragePathsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) StoragePathsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body StoragePathsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsPartialUpdateResponse, error) {
 	rsp, err := c.StoragePathsPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37509,8 +39495,6 @@ func (c *ClientWithResponses) StoragePathsPartialUpdateWithFormdataBodyWithRespo
 
 // StoragePathsUpdateWithBodyWithResponse performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) StoragePathsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StoragePathsUpdateResponse, error) {
@@ -37523,8 +39507,6 @@ func (c *ClientWithResponses) StoragePathsUpdateWithBodyWithResponse(ctx context
 
 // StoragePathsUpdateWithResponse performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) StoragePathsUpdateWithResponse(ctx context.Context, id int, body StoragePathsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsUpdateResponse, error) {
 	rsp, err := c.StoragePathsUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37535,8 +39517,6 @@ func (c *ClientWithResponses) StoragePathsUpdateWithResponse(ctx context.Context
 
 // StoragePathsUpdateWithFormdataBodyWithResponse performs a PUT /api/storage_paths/{id}/ (the `StoragePathsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) StoragePathsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body StoragePathsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*StoragePathsUpdateResponse, error) {
 	rsp, err := c.StoragePathsUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37546,8 +39526,6 @@ func (c *ClientWithResponses) StoragePathsUpdateWithFormdataBodyWithResponse(ctx
 }
 
 // TagsListWithResponse performs a GET /api/tags/ (the `TagsList` operationId) request.
-//
-// Build a children map once to avoid per-parent queries in the serializer.
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) TagsListWithResponse(ctx context.Context, params *TagsListParams, reqEditors ...RequestEditorFn) (*TagsListResponse, error) {
@@ -37561,8 +39539,6 @@ func (c *ClientWithResponses) TagsListWithResponse(ctx context.Context, params *
 // TagsCreateWithBodyWithResponse performs a POST /api/tags/ (the `TagsCreate` operationId) request,
 // with any type of body and a specified content type.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) TagsCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TagsCreateResponse, error) {
 	rsp, err := c.TagsCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -37574,8 +39550,6 @@ func (c *ClientWithResponses) TagsCreateWithBodyWithResponse(ctx context.Context
 
 // TagsCreateWithResponse performs a POST /api/tags/ (the `TagsCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) TagsCreateWithResponse(ctx context.Context, body TagsCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*TagsCreateResponse, error) {
 	rsp, err := c.TagsCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -37586,8 +39560,6 @@ func (c *ClientWithResponses) TagsCreateWithResponse(ctx context.Context, body T
 
 // TagsCreateWithFormdataBodyWithResponse performs a POST /api/tags/ (the `TagsCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) TagsCreateWithFormdataBodyWithResponse(ctx context.Context, body TagsCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*TagsCreateResponse, error) {
 	rsp, err := c.TagsCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -37597,8 +39569,6 @@ func (c *ClientWithResponses) TagsCreateWithFormdataBodyWithResponse(ctx context
 }
 
 // TagsDestroyWithResponse performs a DELETE /api/tags/{id}/ (the `TagsDestroy` operationId) request.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) TagsDestroyWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*TagsDestroyResponse, error) {
@@ -37610,8 +39580,6 @@ func (c *ClientWithResponses) TagsDestroyWithResponse(ctx context.Context, id in
 }
 
 // TagsRetrieveWithResponse performs a GET /api/tags/{id}/ (the `TagsRetrieve` operationId) request.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) TagsRetrieveWithResponse(ctx context.Context, id int, params *TagsRetrieveParams, reqEditors ...RequestEditorFn) (*TagsRetrieveResponse, error) {
@@ -37625,8 +39593,6 @@ func (c *ClientWithResponses) TagsRetrieveWithResponse(ctx context.Context, id i
 // TagsPartialUpdateWithBodyWithResponse performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request,
 // with any type of body and a specified content type.
 //
-// # Mixin to add document count to queryset, permissions-aware if needed
-//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) TagsPartialUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TagsPartialUpdateResponse, error) {
 	rsp, err := c.TagsPartialUpdateWithBody(ctx, id, contentType, body, reqEditors...)
@@ -37638,8 +39604,6 @@ func (c *ClientWithResponses) TagsPartialUpdateWithBodyWithResponse(ctx context.
 
 // TagsPartialUpdateWithResponse performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) TagsPartialUpdateWithResponse(ctx context.Context, id int, body TagsPartialUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*TagsPartialUpdateResponse, error) {
 	rsp, err := c.TagsPartialUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37650,8 +39614,6 @@ func (c *ClientWithResponses) TagsPartialUpdateWithResponse(ctx context.Context,
 
 // TagsPartialUpdateWithFormdataBodyWithResponse performs a PATCH /api/tags/{id}/ (the `TagsPartialUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) TagsPartialUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body TagsPartialUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*TagsPartialUpdateResponse, error) {
 	rsp, err := c.TagsPartialUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37662,8 +39624,6 @@ func (c *ClientWithResponses) TagsPartialUpdateWithFormdataBodyWithResponse(ctx 
 
 // TagsUpdateWithBodyWithResponse performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request,
 // with any type of body and a specified content type.
-//
-// # Mixin to add document count to queryset, permissions-aware if needed
 //
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) TagsUpdateWithBodyWithResponse(ctx context.Context, id int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TagsUpdateResponse, error) {
@@ -37676,8 +39636,6 @@ func (c *ClientWithResponses) TagsUpdateWithBodyWithResponse(ctx context.Context
 
 // TagsUpdateWithResponse performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) TagsUpdateWithResponse(ctx context.Context, id int, body TagsUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*TagsUpdateResponse, error) {
 	rsp, err := c.TagsUpdate(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37688,8 +39646,6 @@ func (c *ClientWithResponses) TagsUpdateWithResponse(ctx context.Context, id int
 
 // TagsUpdateWithFormdataBodyWithResponse performs a PUT /api/tags/{id}/ (the `TagsUpdate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
-//
-// Mixin to add document count to queryset, permissions-aware if needed
 func (c *ClientWithResponses) TagsUpdateWithFormdataBodyWithResponse(ctx context.Context, id int, body TagsUpdateFormdataRequestBody, reqEditors ...RequestEditorFn) (*TagsUpdateResponse, error) {
 	rsp, err := c.TagsUpdateWithFormdataBody(ctx, id, body, reqEditors...)
 	if err != nil {
@@ -37869,6 +39825,8 @@ func (c *ClientWithResponses) TokenCreateWithFormdataBodyWithResponse(ctx contex
 
 // TrashListWithResponse performs a GET /api/trash/ (the `TrashList` operationId) request.
 //
+// List the documents in the trash.
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) TrashListWithResponse(ctx context.Context, params *TrashListParams, reqEditors ...RequestEditorFn) (*TrashListResponse, error) {
 	rsp, err := c.TrashList(ctx, params, reqEditors...)
@@ -37881,6 +39839,8 @@ func (c *ClientWithResponses) TrashListWithResponse(ctx context.Context, params 
 // TrashCreateWithBodyWithResponse performs a POST /api/trash/ (the `TrashCreate` operationId) request,
 // with any type of body and a specified content type.
 //
+// # Restore documents from the trash, or delete them permanently
+//
 // Returns a wrapper object for the known response body format(s).
 func (c *ClientWithResponses) TrashCreateWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TrashCreateResponse, error) {
 	rsp, err := c.TrashCreateWithBody(ctx, contentType, body, reqEditors...)
@@ -37892,6 +39852,8 @@ func (c *ClientWithResponses) TrashCreateWithBodyWithResponse(ctx context.Contex
 
 // TrashCreateWithResponse performs a POST /api/trash/ (the `TrashCreate` operationId) request.
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Restore documents from the trash, or delete them permanently
 func (c *ClientWithResponses) TrashCreateWithResponse(ctx context.Context, body TrashCreateJSONRequestBody, reqEditors ...RequestEditorFn) (*TrashCreateResponse, error) {
 	rsp, err := c.TrashCreate(ctx, body, reqEditors...)
 	if err != nil {
@@ -37902,6 +39864,8 @@ func (c *ClientWithResponses) TrashCreateWithResponse(ctx context.Context, body 
 
 // TrashCreateWithFormdataBodyWithResponse performs a POST /api/trash/ (the `TrashCreate` operationId) request.
 // Takes a body of the `application/x-www-form-urlencoded` content type, and returns a wrapper object for the known response body format(s).
+//
+// Restore documents from the trash, or delete them permanently
 func (c *ClientWithResponses) TrashCreateWithFormdataBodyWithResponse(ctx context.Context, body TrashCreateFormdataRequestBody, reqEditors ...RequestEditorFn) (*TrashCreateResponse, error) {
 	rsp, err := c.TrashCreateWithFormdataBody(ctx, body, reqEditors...)
 	if err != nil {
@@ -38772,17 +40736,27 @@ func ParseCorrespondentsUpdateResponse(rsp *http.Response) (*CorrespondentsUpdat
 	return response, nil
 }
 
-// ParseCustomFieldsRetrieveResponse parses an HTTP response from a CustomFieldsRetrieveWithResponse call
-func ParseCustomFieldsRetrieveResponse(rsp *http.Response) (*CustomFieldsRetrieveResponse, error) {
+// ParseCustomFieldsListResponse parses an HTTP response from a CustomFieldsListWithResponse call
+func ParseCustomFieldsListResponse(rsp *http.Response) (*CustomFieldsListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &CustomFieldsRetrieveResponse{
+	response := &CustomFieldsListResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedCustomFieldList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
@@ -38830,15 +40804,15 @@ func ParseCustomFieldsDestroyResponse(rsp *http.Response) (*CustomFieldsDestroyR
 	return response, nil
 }
 
-// ParseCustomFieldsRetrieve2Response parses an HTTP response from a CustomFieldsRetrieve2WithResponse call
-func ParseCustomFieldsRetrieve2Response(rsp *http.Response) (*CustomFieldsRetrieve2Response, error) {
+// ParseCustomFieldsRetrieveResponse parses an HTTP response from a CustomFieldsRetrieveWithResponse call
+func ParseCustomFieldsRetrieveResponse(rsp *http.Response) (*CustomFieldsRetrieveResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &CustomFieldsRetrieve2Response{
+	response := &CustomFieldsRetrieveResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -39420,6 +41394,32 @@ func ParseDocumentsRotateResponse(rsp *http.Response) (*DocumentsRotateResponse,
 	return response, nil
 }
 
+// ParseDocumentsRunZoneOcrBulkResponse parses an HTTP response from a DocumentsRunZoneOcrBulkWithResponse call
+func ParseDocumentsRunZoneOcrBulkResponse(rsp *http.Response) (*DocumentsRunZoneOcrBulkResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DocumentsRunZoneOcrBulkResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RunZoneOcrDocumentsResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseDocumentsSelectionDataCreateResponse parses an HTTP response from a DocumentsSelectionDataCreateWithResponse call
 func ParseDocumentsSelectionDataCreateResponse(rsp *http.Response) (*DocumentsSelectionDataCreateResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -39863,6 +41863,39 @@ func ParseDocumentsRootResponse(rsp *http.Response) (*DocumentsRootResponse, err
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDocumentsRunZoneOcrResponse parses an HTTP response from a DocumentsRunZoneOcrWithResponse call
+func ParseDocumentsRunZoneOcrResponse(rsp *http.Response) (*DocumentsRunZoneOcrResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DocumentsRunZoneOcrResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RunZoneOcrResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest OcrError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	}
 
@@ -40609,6 +42642,201 @@ func ParseOauthCallbackRetrieveResponse(rsp *http.Response) (*OauthCallbackRetri
 	return response, nil
 }
 
+// ParseOcrTemplatesListResponse parses an HTTP response from a OcrTemplatesListWithResponse call
+func ParseOcrTemplatesListResponse(rsp *http.Response) (*OcrTemplatesListResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OcrTemplatesListResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedOcrTemplateList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOcrTemplatesCreateResponse parses an HTTP response from a OcrTemplatesCreateWithResponse call
+func ParseOcrTemplatesCreateResponse(rsp *http.Response) (*OcrTemplatesCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OcrTemplatesCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest OcrTemplate
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOcrTemplatesDocumentPageImageRetrieveResponse parses an HTTP response from a OcrTemplatesDocumentPageImageRetrieveWithResponse call
+func ParseOcrTemplatesDocumentPageImageRetrieveResponse(rsp *http.Response) (*OcrTemplatesDocumentPageImageRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OcrTemplatesDocumentPageImageRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseOcrTemplatesTestZoneCreateResponse parses an HTTP response from a OcrTemplatesTestZoneCreateWithResponse call
+func ParseOcrTemplatesTestZoneCreateResponse(rsp *http.Response) (*OcrTemplatesTestZoneCreateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OcrTemplatesTestZoneCreateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OcrTemplateTestResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest OcrError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOcrTemplatesDestroyResponse parses an HTTP response from a OcrTemplatesDestroyWithResponse call
+func ParseOcrTemplatesDestroyResponse(rsp *http.Response) (*OcrTemplatesDestroyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OcrTemplatesDestroyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseOcrTemplatesRetrieveResponse parses an HTTP response from a OcrTemplatesRetrieveWithResponse call
+func ParseOcrTemplatesRetrieveResponse(rsp *http.Response) (*OcrTemplatesRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OcrTemplatesRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OcrTemplate
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOcrTemplatesPartialUpdateResponse parses an HTTP response from a OcrTemplatesPartialUpdateWithResponse call
+func ParseOcrTemplatesPartialUpdateResponse(rsp *http.Response) (*OcrTemplatesPartialUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OcrTemplatesPartialUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OcrTemplate
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseOcrTemplatesUpdateResponse parses an HTTP response from a OcrTemplatesUpdateWithResponse call
+func ParseOcrTemplatesUpdateResponse(rsp *http.Response) (*OcrTemplatesUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &OcrTemplatesUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OcrTemplate
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseProcessedMailListResponse parses an HTTP response from a ProcessedMailListWithResponse call
 func ParseProcessedMailListResponse(rsp *http.Response) (*ProcessedMailListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -40804,22 +43032,22 @@ func ParseProfileGenerateAuthTokenCreateResponse(rsp *http.Response) (*ProfileGe
 	return response, nil
 }
 
-// ParseProfileSocialAccountProvidersRetrieveResponse parses an HTTP response from a ProfileSocialAccountProvidersRetrieveWithResponse call
-func ParseProfileSocialAccountProvidersRetrieveResponse(rsp *http.Response) (*ProfileSocialAccountProvidersRetrieveResponse, error) {
+// ParseProfileSocialAccountProvidersListResponse parses an HTTP response from a ProfileSocialAccountProvidersListWithResponse call
+func ParseProfileSocialAccountProvidersListResponse(rsp *http.Response) (*ProfileSocialAccountProvidersListResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ProfileSocialAccountProvidersRetrieveResponse{
+	response := &ProfileSocialAccountProvidersListResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest map[string]interface{}
+		var dest []SocialAccountProvider
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -40878,7 +43106,7 @@ func ParseProfileTotpRetrieveResponse(rsp *http.Response) (*ProfileTotpRetrieveR
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest map[string]interface{}
+		var dest TotpSetup
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -40904,7 +43132,33 @@ func ParseProfileTotpCreateResponse(rsp *http.Response) (*ProfileTotpCreateRespo
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest map[string]interface{}
+		var dest TotpActivation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReleaseNotesRetrieveResponse parses an HTTP response from a ReleaseNotesRetrieveWithResponse call
+func ParseReleaseNotesRetrieveResponse(rsp *http.Response) (*ReleaseNotesRetrieveResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReleaseNotesRetrieveResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ReleaseNotes
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -40930,7 +43184,7 @@ func ParseRemoteVersionRetrieveResponse(rsp *http.Response) (*RemoteVersionRetri
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest map[string]interface{}
+		var dest RemoteVersion
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -41375,7 +43629,7 @@ func ParseStatisticsRetrieveResponse(rsp *http.Response) (*StatisticsRetrieveRes
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest map[string]interface{}
+		var dest Statistics
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -41958,6 +44212,16 @@ func ParseTrashListResponse(rsp *http.Response) (*TrashListResponse, error) {
 		HTTPResponse: rsp,
 	}
 
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest PaginatedDocumentList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
 	return response, nil
 }
 
@@ -41972,6 +44236,16 @@ func ParseTrashCreateResponse(rsp *http.Response) (*TrashCreateResponse, error) 
 	response := &TrashCreateResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TrashActionResult
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
 	}
 
 	return response, nil
